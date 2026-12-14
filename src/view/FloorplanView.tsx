@@ -361,41 +361,6 @@ export function FloorplanView({
         style={{ pointerEvents: 'none' }}
       />
 
-      {/* Subtle architectural room name labels */}
-      {Object.values(rooms).map((room) => {
-        let sumX = 0;
-        let sumY = 0;
-        let count = 0;
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (roomGrid[r][c] === room.id) {
-              sumX += padLeft + c * cell + cell / 2;
-              sumY += padTop + r * cell + cell / 2;
-              count++;
-            }
-          }
-        }
-        if (count === 0) return null;
-        const isLightFloor = room.theme === 'cream' || room.theme === 'ochre';
-        return (
-          <text
-            key={`rlabel-${room.id}`}
-            x={sumX / count}
-            y={sumY / count + 6}
-            textAnchor="middle"
-            fill={isLightFloor ? '#3B281D' : '#EFE4CE'}
-            opacity={isLightFloor ? 0.3 : 0.28}
-            fontSize={size >= 8 ? 22 : 24}
-            fontFamily="var(--font-display)"
-            fontWeight={700}
-            letterSpacing="0.16em"
-            style={{ pointerEvents: 'none' }}
-          >
-            {room.name}
-          </text>
-        );
-      })}
-
       {/* Floor Evidence items (M09) */}
       {evidence.map((ev, idx) => (
         <g key={`ev-${idx}`} style={{ pointerEvents: 'none' }}>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
 import { solveCase } from '../src/systems/grid/caseVerify';
 import { computeSmartHint } from '../src/systems/solver/smartHint';
-import { calculateStars, evaluateAccusation } from '../src/systems/verdict/verdict';
+import { calculateStars, evaluateAccusation, splitSymmetricalRows } from '../src/systems/verdict/verdict';
 
 describe('M02 Smart Hint solver', () => {
   it('test_smart_hint_on_empty_case2_deduces_moreau_at_A1', () => {
@@ -59,5 +59,15 @@ describe('M03 Verdict accusation and stars', () => {
     expect(calculateStars(0, 1)).toBe(2);
     expect(calculateStars(1, 1)).toBe(1);
     expect(calculateStars(3, 2)).toBe(1);
+  });
+});
+
+describe('M03 Symmetrical verdict portrait rows', () => {
+  it('test_symmetrical_rows_matches_exact_counts', () => {
+    expect(splitSymmetricalRows([1, 2]).map((r) => r.length)).toEqual([2]);
+    expect(splitSymmetricalRows([1, 2, 3]).map((r) => r.length)).toEqual([3]);
+    expect(splitSymmetricalRows([1, 2, 3, 4]).map((r) => r.length)).toEqual([2, 2]);
+    expect(splitSymmetricalRows([1, 2, 3, 4, 5]).map((r) => r.length)).toEqual([3, 2]);
+    expect(splitSymmetricalRows([1, 2, 3, 4, 5, 6]).map((r) => r.length)).toEqual([3, 3]);
   });
 });

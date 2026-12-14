@@ -29,6 +29,16 @@ export function calculateStars(hintsUsed: number, wrongVerdicts: number): number
   return 1;
 }
 
+export function splitSymmetricalRows<T>(items: readonly T[]): T[][] {
+  const n = items.length;
+  if (n <= 3) return [items.slice()];
+  if (n === 4) return [items.slice(0, 2), items.slice(2, 4)];
+  if (n === 5) return [items.slice(0, 3), items.slice(3, 5)];
+  if (n === 6) return [items.slice(0, 3), items.slice(3, 6)];
+  const topCount = Math.ceil(n / 2);
+  return [items.slice(0, topCount), items.slice(topCount)];
+}
+
 export function evaluateAccusation(
   caseDef: CaseDef,
   placedTokens: Record<string, string>,

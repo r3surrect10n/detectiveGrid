@@ -16,7 +16,11 @@ import {
 } from '../systems/grid/gridState';
 import type { GridTuning } from '../systems/grid/types';
 import { computeSmartHint, type SmartHint } from '../systems/solver/smartHint';
-import { evaluateAccusation, type VerdictEvaluation } from '../systems/verdict/verdict';
+import {
+  evaluateAccusation,
+  splitSymmetricalRows,
+  type VerdictEvaluation,
+} from '../systems/verdict/verdict';
 import { EvidenceSvg } from '../view/EvidenceSvg';
 import { FloorplanView, type SuspectView } from '../view/FloorplanView';
 
@@ -37,7 +41,7 @@ export function M02M03DeductionGym({
   const [tuning, setTuning] = useState<GridTuning>({ ...defaultGridTuning });
   const [showTuning, setShowTuning] = useState(false);
   const [showAllClues, setShowAllClues] = useState(false);
-  const [showBriefing, setShowBriefing] = useState(initialState !== 'accuse' && initialState !== 'hint');
+  const [showBriefing, setShowBriefing] = useState(initialState === null);
   const [board, setBoard] = useState(() => {
     if (initialState === 'accuse') {
       const sol = solveCase(M01_CASES[initialCaseIdx], 1).solutions[0];
@@ -50,8 +54,12 @@ export function M02M03DeductionGym({
     return createBoardState();
   });
 
-  const [activeSlot, setActiveSlot] = useState<'x' | string>(currentCase.suspects[0].id);
+  const startOpen = initialState === 'play' || initialState === 'hint';
+  const [activeSlot, setActiveSlot] = useState<'x' | string>(
+    startOpen ? currentCase.suspects[0].id : 'x',
+  );
   const [inspectedId, setInspectedId] = useState<string>(currentCase.suspects[0].id);
+  const [cardOpen, setCardOpen] = useState<boolean>(startOpen);
   const [checkedClues, setCheckedClues] = useState<Record<string, boolean>>({});
   const [soundOn, setSoundOn] = useState(false);
 
@@ -109,8 +117,9 @@ export function M02M03DeductionGym({
     const next = M01_CASES[nextIdx];
     setCaseIdx(nextIdx);
     setBoard(createBoardState());
-    setActiveSlot(next.suspects[0].id);
+    setActiveSlot('x');
     setInspectedId(next.suspects[0].id);
+    setCardOpen(false);
     setCheckedClues({});
     setActiveHint(null);
     setHintsLeft(defaultVerdictTuning.maxSmartHintsPerCase);
@@ -161,6 +170,7 @@ export function M02M03DeductionGym({
     if (hint.suspectId) {
       setActiveSlot(hint.suspectId);
       setInspectedId(hint.suspectId);
+      setCardOpen(true);
     }
     playSound('clue_ping');
     platform.haptic('light');
@@ -256,6 +266,11 @@ export function M02M03DeductionGym({
       } else if (e.code === 'KeyZ' && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         setBoard((prev) => undoBoard(prev));
+      } else if (e.code === 'Escape') {
+        setCardOpen(false);
+        setShowAllClues(false);
+        setShowAccusation(false);
+        setActiveHint(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -318,11 +333,12 @@ export function M02M03DeductionGym({
 
         <button
           type="button"
-          className={`icon-btn hint-btn ${activeHint ? 'active' : ''}`}
-          title="Умная лупа: показать следующий логический шаг"
-          onClick={handleSmartHint}
+          className={`icon-btn ${soundOn ? 'active' : ''}`}
+          title="Фон и звуки"
+          onClick={toggleSound}
+          aria-label="Звук"
         >
-          ЛУПА · {hintsLeft}
+          {soundOn ? '♪ ✓' : '♪'}
         </button>
       </header>
 
@@ -335,7 +351,7 @@ export function M02M03DeductionGym({
               className={`mini-tab ${idx === caseIdx ? 'active' : ''}`}
               onClick={() => switchCase(idx)}
             >
-              {c.floorplan.size}×{c.floorplan.size} · #{idx + 1}
+              {c.floorplan.size}×{c.floorplan.size}
             </button>
           ))}
         </div>
@@ -345,51 +361,16 @@ export function M02M03DeductionGym({
           </button>
           <button
             type="button"
-            className="mini-btn"
-            disabled={board.history.length === 0}
-            onClick={handleUndo}
-            title="Отменить ход (Ctrl+Z)"
-          >
-            ↶
-          </button>
-          <button
-            type="button"
             className={`mini-btn ${showAllClues ? 'active' : ''}`}
             onClick={() => setShowAllClues((v) => !v)}
           >
             Показания
-          </button>
-          <button
-            type="button"
-            className={`mini-btn ${soundOn ? 'active' : ''}`}
-            onClick={toggleSound}
-            title="Фон и звуки"
-          >
-            {soundOn ? '♪' : '♪×'}
           </button>
           <button type="button" className="mini-btn" onClick={resetCase} title="Сбросить (R)">
             ↺
           </button>
         </div>
       </div>
-
-      {/* M02 Smart Hint Callout Banner */}
-      {activeHint && (
-        <section className={`smart-hint-banner ${activeHint.kind}`} role="status">
-          <div className="smart-hint-head">
-            <span>{activeHint.title}</span>
-            <button
-              type="button"
-              className="hint-close"
-              onClick={() => setActiveHint(null)}
-              aria-label="Закрыть подсказку"
-            >
-              ✕
-            </button>
-          </div>
-          <p className="smart-hint-body">{activeHint.explanation}</p>
-        </section>
-      )}
 
       {showTuning && (
         <section className="tuning-panel">
@@ -445,6 +426,7 @@ export function M02M03DeductionGym({
                   onClick={() => {
                     setActiveSlot(s.id);
                     setInspectedId(s.id);
+                    setCardOpen(true);
                     setShowAllClues(false);
                   }}
                 >
@@ -461,6 +443,29 @@ export function M02M03DeductionGym({
       )}
 
       <section className="floorplan-stage">
+        {/* M02 Side Slide-In Smart Hint Toast (anchored to top-right of board, never pushes layout) */}
+        {activeHint && (
+          <aside className={`side-hint-toast ${activeHint.kind}`} role="status">
+            <div className="smart-hint-head">
+              <span className="hint-badge-title">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <line x1="15.5" y1="15.5" x2="21" y2="21" strokeLinecap="round" />
+                </svg>
+                {activeHint.title}
+              </span>
+              <button
+                type="button"
+                className="hint-close"
+                onClick={() => setActiveHint(null)}
+                aria-label="Закрыть подсказку"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="smart-hint-body">{activeHint.explanation}</p>
+          </aside>
+        )}
         <FloorplanView
           spec={currentCase.floorplan}
           suspects={suspectsById}
@@ -480,87 +485,215 @@ export function M02M03DeductionGym({
         />
       </section>
 
-      <section className="clue-strip" aria-live="polite">
-        <div className="clue-line">
-          <span className="clue-speaker" style={{ color: inspectedSuspect.ringColor }}>
-            [{inspectedSuspect.initial}] {inspectedSuspect.name}:
-          </span>{' '}
-          <span className="clue-text">{inspectedSuspect.clue}</span>
-        </div>
-        <div className="action-hint">
-          {activeSlot === 'x'
-            ? 'Режим ✕ — клик или проведи по клеткам, чтобы вычеркнуть'
-            : `Ставим «${suspectsById[activeSlot]?.name}» — нажми на свободную клетку (ПКМ = ✕) · ${placedCount}/${totalSuspects}`}
-        </div>
-      </section>
-
-      <section className="suspect-tray">
-        <div className="tray-split">
+      {/* Unified Dock: Round Portrait Medallions (B) + Expanding Cream Interrogation Card (C) */}
+      <section className="interrogation-dock" aria-live="polite">
+        <div className={`medallion-row ${cardOpen ? 'has-focus' : ''}`}>
           <button
             type="button"
-            className={`x-tool-card ${activeSlot === 'x' ? 'selected' : ''}`}
+            className={`medallion-btn x-medallion ${activeSlot === 'x' && !cardOpen ? 'selected' : ''} ${
+              cardOpen ? 'receded' : ''
+            }`}
             onClick={() => {
               setActiveSlot('x');
+              setCardOpen(false);
               playSound('select');
             }}
+            title="Режим ✕ — вычеркнуть клетку"
+            aria-label="Исключить клетку"
           >
-            <span className="x-glyph" aria-hidden="true">
-              ✕
-            </span>
-            <span className="x-label">ИСКЛЮЧИТЬ</span>
+            ✕
           </button>
 
-          <div className="tray-scroll">
-            {currentCase.suspects.map((s) => {
-              const isSelected = activeSlot === s.id;
-              const isPlaced = Object.values(board.placedTokens).includes(s.id);
-              const isHinted = activeHint?.suspectId === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`suspect-card ${isSelected ? 'selected' : ''} ${isPlaced ? 'placed' : ''} ${
-                    isHinted ? 'hinted' : ''
-                  }`}
-                  style={isSelected ? { borderColor: s.ringColor } : undefined}
-                  onClick={() => {
+          {currentCase.suspects.map((s) => {
+            const isFocused = cardOpen && inspectedId === s.id;
+            const isSelected = activeSlot === s.id;
+            const isReceded = cardOpen && !isFocused;
+            const isPlaced = Object.values(board.placedTokens).includes(s.id);
+            const isHinted = activeHint?.suspectId === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                className={`medallion-btn ${isFocused ? 'focused' : ''} ${
+                  isSelected && !cardOpen ? 'selected' : ''
+                } ${isReceded ? 'receded' : ''} ${isPlaced ? 'placed' : ''} ${
+                  isHinted ? 'hinted' : ''
+                }`}
+                style={{ borderColor: s.ringColor, background: s.accent }}
+                onClick={() => {
+                  if (isFocused) {
+                    setCardOpen(false);
+                    playSound('clear');
+                  } else {
                     setActiveSlot(s.id);
                     setInspectedId(s.id);
+                    setCardOpen(true);
                     playSound('select');
-                  }}
-                >
-                  <div className="card-img-wrap" style={{ background: s.accent }}>
-                    <img src={s.portrait} alt={s.name} className="card-portrait" />
-                    <span className="card-initial-badge" style={{ background: s.ringColor }}>
-                      {s.initial}
-                    </span>
-                    {s.evidenceKind && (
-                      <span className="card-ev-badge" title="Личный вещдок на плане">
-                        <svg viewBox="0 0 100 100" width="20" height="20">
-                          <EvidenceSvg kind={s.evidenceKind} x={0} y={0} ring={false} />
-                        </svg>
-                      </span>
-                    )}
-                    {s.isVictim && !isPlaced && <span className="victim-tag">ЖЕРТВА</span>}
-                    {isPlaced && <span className="placed-check">НА ПЛАНЕ</span>}
-                  </div>
-                  <span className="card-name">{s.name}</span>
-                </button>
-              );
-            })}
-          </div>
+                  }
+                }}
+                title={s.name}
+              >
+                <img src={s.portrait} alt={s.name} className="medallion-img" />
+                <span className="medallion-letter" style={{ background: s.ringColor }}>
+                  {s.initial}
+                </span>
+                {isPlaced && <span className="medallion-done">✓</span>}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="verdict-wrap">
-          <button
-            type="button"
-            className={`seal-btn ${allPlaced ? 'ready' : ''}`}
-            onClick={handleOpenVerdict}
-          >
-            ВЕРДИКТ
-          </button>
-        </div>
+        {cardOpen ? (
+          <div className="witness-spotlight unfurl" key={inspectedSuspect.id}>
+            <div className="witness-portrait-box" style={{ background: inspectedSuspect.accent }}>
+              <img
+                src={inspectedSuspect.portrait}
+                alt={inspectedSuspect.name}
+                className="card-portrait"
+              />
+              <span
+                className="card-initial-badge"
+                style={{ background: inspectedSuspect.ringColor }}
+              >
+                {inspectedSuspect.initial}
+              </span>
+              {inspectedSuspect.evidenceKind && (
+                <span className="card-ev-badge" title="Личный вещдок на плане">
+                  <svg viewBox="0 0 100 100" width="20" height="20">
+                    <EvidenceSvg kind={inspectedSuspect.evidenceKind} x={0} y={0} ring={false} />
+                  </svg>
+                </span>
+              )}
+              {currentCase.suspects.find((x) => x.id === inspectedSuspect.id)?.isVictim && (
+                <span className="victim-tag">ЖЕРТВА</span>
+              )}
+            </div>
+            <div className="witness-body">
+              <div className="witness-head">
+                <span className="witness-name">{inspectedSuspect.name}</span>
+                <div className="witness-nav">
+                  <button
+                    type="button"
+                    className={`witness-check ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}
+                    onClick={() =>
+                      setCheckedClues((p) => ({
+                        ...p,
+                        [inspectedSuspect.id]: !p[inspectedSuspect.id],
+                      }))
+                    }
+                    title="Отметить показание как учтённое"
+                  >
+                    ✓
+                  </button>
+                  <button
+                    type="button"
+                    className="witness-arrow"
+                    onClick={() => {
+                      const idx = currentCase.suspects.findIndex(
+                        (x) => x.id === inspectedSuspect.id,
+                      );
+                      const prev =
+                        currentCase.suspects[
+                          (idx + currentCase.suspects.length - 1) % currentCase.suspects.length
+                        ];
+                      setInspectedId(prev.id);
+                      setActiveSlot(prev.id);
+                      playSound('select');
+                    }}
+                    title="Предыдущий свидетель"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className="witness-arrow"
+                    onClick={() => {
+                      const idx = currentCase.suspects.findIndex(
+                        (x) => x.id === inspectedSuspect.id,
+                      );
+                      const next = currentCase.suspects[(idx + 1) % currentCase.suspects.length];
+                      setInspectedId(next.id);
+                      setActiveSlot(next.id);
+                      playSound('select');
+                    }}
+                    title="Следующий свидетель"
+                  >
+                    ›
+                  </button>
+                  <button
+                    type="button"
+                    className="witness-arrow"
+                    onClick={() => {
+                      setCardOpen(false);
+                      playSound('clear');
+                    }}
+                    title="Свернуть карточку"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <p className={`witness-quote ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}>
+                {inspectedSuspect.clue}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="dock-idle-bar">
+            <span className="dock-idle-text">
+              {activeSlot === 'x'
+                ? `Режим ✕: нажми или проведи по клеткам · ${placedCount}/${totalSuspects}`
+                : `Нажми на жетон персонажа для допроса · ${placedCount}/${totalSuspects}`}
+            </span>
+            <button
+              type="button"
+              className="slip-dossier-btn"
+              onClick={() => setShowAllClues((v) => !v)}
+            >
+              Все показания
+            </button>
+          </div>
+        )}
       </section>
+
+      {/* Unified Bottom Action Trio (Magnifying Glass Left · Verdict Seal Center · Undo Right) */}
+      <div className="verdict-trio">
+        <button
+          type="button"
+          className={`brass-round-btn ${activeHint ? 'active' : ''}`}
+          onClick={handleSmartHint}
+          title="Умная лупа — следующий логический шаг (H)"
+          aria-label={`Умная лупа, осталось ${hintsLeft}`}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.1">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <line x1="15.5" y1="15.5" x2="21" y2="21" strokeLinecap="round" />
+          </svg>
+          <span className="round-count-badge">{hintsLeft}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`seal-btn ${allPlaced ? 'ready' : ''}`}
+          onClick={handleOpenVerdict}
+        >
+          ВЕРДИКТ
+        </button>
+
+        <button
+          type="button"
+          className="brass-round-btn"
+          disabled={board.history.length === 0}
+          onClick={handleUndo}
+          title="Отменить последний ход (Ctrl+Z)"
+          aria-label="Отменить ход"
+        >
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+          </svg>
+        </button>
+      </div>
 
       {/* Case Briefing Dossier */}
       {showBriefing && (
@@ -597,30 +730,34 @@ export function M02M03DeductionGym({
             <p className="accusation-sub">
               Вспомни свой план: убийца остался в одной комнате с Бароном наедине. Выбери виновного:
             </p>
-            <div className="accusation-grid">
-              {livingSuspects.map((s) => {
-                const picked = selectedAccused === s.id;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`accuse-tile ${picked ? 'picked' : ''}`}
-                    style={picked ? { borderColor: s.ringColor } : undefined}
-                    onClick={() => {
-                      setSelectedAccused(s.id);
-                      playSound('select');
-                    }}
-                  >
-                    <div className="accuse-img-wrap" style={{ background: s.accent }}>
-                      <img src={s.portrait} alt={s.name} className="card-portrait" />
-                      <span className="card-initial-badge" style={{ background: s.ringColor }}>
-                        {s.initial}
-                      </span>
-                    </div>
-                    <span className="accuse-name">{s.name}</span>
-                  </button>
-                );
-              })}
+            <div className="accusation-rows">
+              {splitSymmetricalRows(livingSuspects).map((row, rowIdx) => (
+                <div key={rowIdx} className="accusation-row">
+                  {row.map((s) => {
+                    const picked = selectedAccused === s.id;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className={`accuse-tile ${picked ? 'picked' : ''}`}
+                        style={picked ? { borderColor: s.ringColor } : undefined}
+                        onClick={() => {
+                          setSelectedAccused(s.id);
+                          playSound('select');
+                        }}
+                      >
+                        <div className="accuse-img-wrap" style={{ background: s.accent }}>
+                          <img src={s.portrait} alt={s.name} className="card-portrait" />
+                          <span className="card-initial-badge" style={{ background: s.ringColor }}>
+                            {s.initial}
+                          </span>
+                        </div>
+                        <span className="accuse-name">{s.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
             <div className="accusation-actions">
               <button
