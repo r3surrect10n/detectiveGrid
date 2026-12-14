@@ -40,7 +40,7 @@ export function M02M03DeductionGym({
 
   const [tuning, setTuning] = useState<GridTuning>({ ...defaultGridTuning });
   const [showTuning, setShowTuning] = useState(false);
-  const [showAllClues, setShowAllClues] = useState(false);
+  const [dossierTab, setDossierTab] = useState<'story' | 'clues'>('story');
   const [showBriefing, setShowBriefing] = useState(initialState === null);
   const [board, setBoard] = useState(() => {
     if (initialState === 'accuse') {
@@ -128,6 +128,7 @@ export function M02M03DeductionGym({
     setShowAccusation(false);
     setSelectedAccused(null);
     setVerdictEval(null);
+    setDossierTab('story');
     setShowBriefing(true);
     playSound('select');
   };
@@ -268,7 +269,7 @@ export function M02M03DeductionGym({
         setBoard((prev) => undoBoard(prev));
       } else if (e.code === 'Escape') {
         setCardOpen(false);
-        setShowAllClues(false);
+        setShowBriefing(false);
         setShowAccusation(false);
         setActiveHint(null);
       }
@@ -342,39 +343,24 @@ export function M02M03DeductionGym({
         </button>
       </header>
 
-      <div className="gym-bar">
-        <div className="case-tabs">
-          {M01_CASES.map((c, idx) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`mini-tab ${idx === caseIdx ? 'active' : ''}`}
-              onClick={() => switchCase(idx)}
-            >
-              {c.floorplan.size}×{c.floorplan.size}
-            </button>
-          ))}
-        </div>
-        <div className="utility-btns">
-          <button type="button" className="mini-btn" onClick={() => setShowBriefing(true)}>
-            Досье
-          </button>
-          <button
-            type="button"
-            className={`mini-btn ${showAllClues ? 'active' : ''}`}
-            onClick={() => setShowAllClues((v) => !v)}
-          >
-            Показания
-          </button>
-          <button type="button" className="mini-btn" onClick={resetCase} title="Сбросить (R)">
-            ↺
-          </button>
-        </div>
-      </div>
-
       {showTuning && (
         <section className="tuning-panel">
-          <div className="tuning-title">Панель настройки (Tab)</div>
+          <div className="tuning-title">Настройки и выбор дела (Tab)</div>
+          <div className="tuning-cases">
+            {M01_CASES.map((c, idx) => (
+              <button
+                key={c.id}
+                type="button"
+                className={`mini-tab ${idx === caseIdx ? 'active' : ''}`}
+                onClick={() => {
+                  switchCase(idx);
+                  setShowTuning(false);
+                }}
+              >
+                Дело #{idx + 1} ({c.floorplan.size}×{c.floorplan.size})
+              </button>
+            ))}
+          </div>
           <label className="tuning-row">
             <input
               type="checkbox"
@@ -404,41 +390,6 @@ export function M02M03DeductionGym({
               Расставить верно (debug)
             </button>
           </div>
-        </section>
-      )}
-
-      {showAllClues && (
-        <section className="clues-drawer">
-          <div className="clues-intro">{currentCase.intro}</div>
-          {currentCase.suspects.map((s) => {
-            const done = Boolean(checkedClues[s.id]);
-            return (
-              <div key={s.id} className={`clue-item ${done ? 'done' : ''}`}>
-                <button
-                  type="button"
-                  className="clue-check-btn"
-                  onClick={() => setCheckedClues((p) => ({ ...p, [s.id]: !p[s.id] }))}
-                >
-                  {done ? '✓' : ''}
-                </button>
-                <div
-                  className="clue-item-body"
-                  onClick={() => {
-                    setActiveSlot(s.id);
-                    setInspectedId(s.id);
-                    setCardOpen(true);
-                    setShowAllClues(false);
-                  }}
-                >
-                  <b style={{ color: s.ringColor }}>
-                    [{s.initial}] {s.name}
-                    {s.isVictim ? ' (ЖЕРТВА)' : ''}:
-                  </b>{' '}
-                  {s.clue}
-                </div>
-              </div>
-            );
-          })}
         </section>
       )}
 
@@ -648,7 +599,11 @@ export function M02M03DeductionGym({
             <button
               type="button"
               className="slip-dossier-btn"
-              onClick={() => setShowAllClues((v) => !v)}
+              onClick={() => {
+                setDossierTab('clues');
+                setShowBriefing(true);
+                playSound('select');
+              }}
             >
               Все показания
             </button>
@@ -656,21 +611,62 @@ export function M02M03DeductionGym({
         )}
       </section>
 
-      {/* Unified Bottom Action Trio (Magnifying Glass Left · Verdict Seal Center · Undo Right) */}
-      <div className="verdict-trio">
-        <button
-          type="button"
-          className={`brass-round-btn ${activeHint ? 'active' : ''}`}
-          onClick={handleSmartHint}
-          title="Умная лупа — следующий логический шаг (H)"
-          aria-label={`Умная лупа, осталось ${hintsLeft}`}
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.1">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <line x1="15.5" y1="15.5" x2="21" y2="21" strokeLinecap="round" />
-          </svg>
-          <span className="round-count-badge">{hintsLeft}</span>
-        </button>
+      {/* Symmetrical 5-Button Bottom Action Bar: Dossier · Hint · VERDICT · Undo · Restart */}
+      <div className="verdict-bar-5">
+        <div className="bar-slot">
+          <button
+            type="button"
+            className={`brass-round-btn ${showBriefing ? 'active' : ''}`}
+            onClick={() => {
+              setDossierTab('story');
+              setShowBriefing(true);
+              playSound('select');
+            }}
+            title="Досье дела и все показания"
+            aria-label="Досье"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 4h10l4 4v12H5z" />
+              <path d="M15 4v4h4" />
+              <line x1="8.5" y1="12" x2="15.5" y2="12" />
+              <line x1="8.5" y1="15.5" x2="13.5" y2="15.5" />
+            </svg>
+          </button>
+          <span className="bar-caption">Досье</span>
+        </div>
+
+        <div className="bar-slot">
+          <button
+            type="button"
+            className={`brass-round-btn ${activeHint ? 'active' : ''}`}
+            onClick={handleSmartHint}
+            title="Умная лупа — следующий логический шаг"
+            aria-label={`Умная лупа, осталось ${hintsLeft}`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+            >
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <line x1="15.5" y1="15.5" x2="21" y2="21" strokeLinecap="round" />
+            </svg>
+            <span className="round-count-badge">{hintsLeft}</span>
+          </button>
+          <span className="bar-caption">Лупа</span>
+        </div>
 
         <button
           type="button"
@@ -680,33 +676,125 @@ export function M02M03DeductionGym({
           ВЕРДИКТ
         </button>
 
-        <button
-          type="button"
-          className="brass-round-btn"
-          disabled={board.history.length === 0}
-          onClick={handleUndo}
-          title="Отменить последний ход (Ctrl+Z)"
-          aria-label="Отменить ход"
-        >
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 14 4 9l5-5" />
-            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-          </svg>
-        </button>
+        <div className="bar-slot">
+          <button
+            type="button"
+            className="brass-round-btn"
+            disabled={board.history.length === 0}
+            onClick={handleUndo}
+            title="Отменить последний ход (Ctrl+Z)"
+            aria-label="Назад"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 14 4 9l5-5" />
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+            </svg>
+          </button>
+          <span className="bar-caption">Назад</span>
+        </div>
+
+        <div className="bar-slot">
+          <button
+            type="button"
+            className="brass-round-btn"
+            onClick={resetCase}
+            title="Начать дело заново (R)"
+            aria-label="Рестарт"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <span className="bar-caption">Рестарт</span>
+        </div>
       </div>
 
-      {/* Case Briefing Dossier */}
+      {/* Case Dossier Modal (Briefing Story + All Testimonies Checklist) */}
       {showBriefing && (
         <div className="stamp-overlay" onClick={() => setShowBriefing(false)}>
           <div className="briefing-card" onClick={(e) => e.stopPropagation()}>
             <div className="briefing-kicker">МАТЕРИАЛЫ ДЕЛА · ГРАНД-ОТЕЛЬ «МИРАЖ»</div>
             <h2 className="briefing-title">{currentCase.title}</h2>
-            <p className="briefing-body">{currentCase.intro}</p>
-            <div className="briefing-rules">
-              <span>• По 1 человеку в каждом ряду и столбце</span>
-              <span>• На кресло и диван встать можно, на стол и растение — нет</span>
-              <span>• Расставь всех, нажми «ВЕРДИКТ» и сам назови убийцу</span>
+
+            <div className="dossier-tabs">
+              <button
+                type="button"
+                className={`dossier-tab ${dossierTab === 'story' ? 'active' : ''}`}
+                onClick={() => setDossierTab('story')}
+              >
+                Сюжет дела
+              </button>
+              <button
+                type="button"
+                className={`dossier-tab ${dossierTab === 'clues' ? 'active' : ''}`}
+                onClick={() => setDossierTab('clues')}
+              >
+                Все показания ({placedCount}/{totalSuspects})
+              </button>
             </div>
+
+            {dossierTab === 'story' ? (
+              <>
+                <p className="briefing-body">{currentCase.intro}</p>
+                <div className="briefing-rules">
+                  <span>• По 1 человеку в каждом ряду и столбце</span>
+                  <span>• На кресло и диван встать можно, на стол и растение — нет</span>
+                  <span>• Расставь всех, нажми «ВЕРДИКТ» и сам назови убийцу</span>
+                </div>
+              </>
+            ) : (
+              <div className="dossier-clues-list">
+                {currentCase.suspects.map((s) => {
+                  const done = Boolean(checkedClues[s.id]);
+                  return (
+                    <div key={s.id} className={`clue-item ${done ? 'done' : ''}`}>
+                      <button
+                        type="button"
+                        className="clue-check-btn"
+                        onClick={() => setCheckedClues((p) => ({ ...p, [s.id]: !p[s.id] }))}
+                      >
+                        {done ? '✓' : ''}
+                      </button>
+                      <div
+                        className="clue-item-body"
+                        onClick={() => {
+                          setActiveSlot(s.id);
+                          setInspectedId(s.id);
+                          setCardOpen(true);
+                          setShowBriefing(false);
+                        }}
+                      >
+                        <b style={{ color: s.ringColor }}>
+                          [{s.initial}] {s.name}
+                          {s.isVictim ? ' (ЖЕРТВА)' : ''}:
+                        </b>{' '}
+                        {s.clue}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             <button
               type="button"
               className="briefing-start-btn"
@@ -715,7 +803,7 @@ export function M02M03DeductionGym({
                 playSound('select');
               }}
             >
-              Начать расследование →
+              {board.moves > 0 ? 'Вернуться к плану' : 'Начать расследование →'}
             </button>
           </div>
         </div>
