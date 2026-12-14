@@ -1,0 +1,69 @@
+{
+  "title": "Murdoku — Стиль, раунд 3 (Проверка Daily и 9×9)",
+  "subtitle": "Один стиль «Бархатный Ар-Деко макет» в трёх масштабах: Сезон 1 (6×6), Daily-кофейня (6×6) и максимум (9×9)",
+  "question": "Проверили Daily-кофейню и 9×9 — фиксируем стиль или хочешь что-то подкрутить?",
+  "mode": "single",
+  "options": [
+    {
+      "id": "r3-velvet-checks",
+      "title": "Бархатный Ар-Деко: проверка Daily (кофейня) и сетки 9×9",
+      "text": "Тест гибкости и читаемости выбранного стиля: как единая тёмно-латунная оболочка держит (1) бытовое Daily-дело в кофейне/пекарне и (2) максимальную сетку 9×9 на вертикальном экране телефона.",
+      "palette": [],
+      "tags": [
+        "R3",
+        "Daily",
+        "9x9",
+        "читаемость"
+      ],
+      "pros": [
+        "единая узнаваемая оболочка для антологии и Daily",
+        "проверяем масштаб 9x9 до начала разработки"
+      ],
+      "cons": [
+        "на 9x9 клетки мелкие — проверяем, нужен ли зум или достаточно чистых силуэтов"
+      ],
+      "media": [
+        {
+          "src": "../../refs/r3-velvet-checks/gen-1030a6b2.jpg",
+          "caption": "Сезон 1 (Гранд-Отель, 6×6): базовый ориентир — латунная оправа, 4 цветные комнаты, вещдоки в алых кольцах",
+          "source": "",
+          "credit": "image generation",
+          "license": "generated for the project",
+          "generated": true
+        },
+        {
+          "src": "../../refs/r3-velvet-checks/gen-fb6e6136.jpg",
+          "caption": "Daily-дело (Кофейня и пекарня, 6×6): бытовая современная локация и современные гости в той же фирменной оболочке",
+          "source": "",
+          "credit": "image generation",
+          "license": "generated for the project",
+          "generated": true
+        },
+        {
+          "src": "../../refs/r3-velvet-checks/gen-71df6c60.jpg",
+          "caption": "Стресс-тест сетки 9×9 (Оперный театр, A–I / 1–9): проверка читаемости клеток, мебели, вещдоков и 4 портретов на телефоне",
+          "source": "",
+          "credit": "image generation",
+          "license": "generated for the project",
+          "generated": true
+        },
+        {
+          "src": "../../refs/r3-velvet-checks/local-806d90a7.jpg",
+          "caption": "Опорный реальный реф (look-dev bar): тёмная фактура + тонкая золотая геометрия + алый акцент",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "../../refs/r3-velvet-checks/local-c05168e4.jpg",
+          "caption": "Опорный реальный реф (look-dev bar): толстые стены в разрезе и чёткие силуэты мебели сверху",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        }
+      ]
+    }
+  ]
+}

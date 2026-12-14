@@ -1,0 +1,98 @@
+{
+  "title": "Бархатный Ар-Деко: проверка Daily (кофейня) и сетки 9×9",
+  "text": "Тест гибкости и читаемости выбранного стиля: как единая тёмно-латунная оболочка держит (1) бытовое Daily-дело в кофейне/пекарне и (2) максимальную сетку 9×9 на вертикальном экране телефона.",
+  "palette": [],
+  "tags": [
+    "R3",
+    "Daily",
+    "9x9",
+    "читаемость"
+  ],
+  "items": [
+    {
+      "file": "gen-1030a6b2.jpg",
+      "url": "",
+      "page": "",
+      "title": "r2_velvet_diorama_1797231035824",
+      "credit": "image generation",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "Сезон 1 (Гранд-Отель, 6×6): базовый ориентир — латунная оправа, 4 цветные комнаты, вещдоки в алых кольцах",
+      "w": 756,
+      "h": 1344,
+      "sha1": "1030a6b2696a064d201984c1139f25fe3602c473",
+      "prompt": "Velvet Art Deco Diorama 6x6 Grand Hotel"
+    },
+    {
+      "file": "gen-fb6e6136.jpg",
+      "url": "",
+      "page": "",
+      "title": "murdoku_coffee_shop_daily_case_v2_1797231274276",
+      "credit": "image generation",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "Daily-дело (Кофейня и пекарня, 6×6): бытовая современная локация и современные гости в той же фирменной оболочке",
+      "w": 756,
+      "h": 1344,
+      "sha1": "fb6e613640cee08492e551f7aec394823aea892e",
+      "prompt": "Velvet Art Deco Diorama Daily Coffee Shop 6x6"
+    },
+    {
+      "file": "gen-71df6c60.jpg",
+      "url": "",
+      "page": "",
+      "title": "murdoku_opera_9x9_mockup_1797231254292",
+      "credit": "image generation",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "Стресс-тест сетки 9×9 (Оперный театр, A–I / 1–9): проверка читаемости клеток, мебели, вещдоков и 4 портретов на телефоне",
+      "w": 756,
+      "h": 1344,
+      "sha1": "71df6c6086fd773f87790d436f15bf1f6b8e43be",
+      "prompt": "Velvet Art Deco Diorama 9x9 Grand Opera stress test"
+    },
+    {
+      "file": "local-806d90a7.jpg",
+      "url": "",
+      "page": "",
+      "title": "openverse-806d90a7",
+      "credit": "",
+      "license": "",
+      "api": "local",
+      "query": "",
+      "generated": false,
+      "note": "Опорный реальный реф (look-dev bar): тёмная фактура + тонкая золотая геометрия + алый акцент",
+      "w": 1024,
+      "h": 578,
+      "sha1": "806d90a78c474714c4fe4c21d17ddf2c5aa2ffce"
+    },
+    {
+      "file": "local-c05168e4.jpg",
+      "url": "",
+      "page": "",
+      "title": "steam-c05168e4",
+      "credit": "",
+      "license": "",
+      "api": "local",
+      "query": "",
+      "generated": false,
+      "note": "Опорный реальный реф (look-dev bar): толстые стены в разрезе и чёткие силуэты мебели сверху",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c05168e4f3f958559a328bfe8d05fd3ed0d4f355"
+    }
+  ],
+  "pros": [
+    "единая узнаваемая оболочка для антологии и Daily",
+    "проверяем масштаб 9x9 до начала разработки"
+  ],
+  "cons": [
+    "на 9x9 клетки мелкие — проверяем, нужен ли зум или достаточно чистых силуэтов"
+  ]
+}
