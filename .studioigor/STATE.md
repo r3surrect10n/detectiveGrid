@@ -1,7 +1,7 @@
 # studioigor — Murdoku
 
 PROJECT: Murdoku
-PHASE: 4 — Environment
+PHASE: 5 — Assets and look-dev
 UPDATED: 2026-12-14 10:05
 
 ## Now
