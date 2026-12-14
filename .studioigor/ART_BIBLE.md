@@ -56,3 +56,44 @@
 - `refs/r3-velvet-checks/gen-71df6c60.jpg` *(look-dev bar, generated)* — эталон стресс-теста 9×9 («Оперный театр»): брать плотность сетки A–I / 1–9, чистоту силуэтов мебели и читаемость `X` на 6 комнатах.
 - `refs/r3-velvet-checks/local-806d90a7.jpg` *(look-dev bar, real)* — реальный переплёт ар-деко: брать соотношение тёмной фактуры, тонкой золотой геометрии и дозированного алого акцента.
 - `refs/r3-velvet-checks/local-c05168e4.jpg` *(look-dev bar, real)* — реальный геймплей PlateUp!: брать толщину среза стен, контраст полов и мгновенную читаемость мебели сверху.
+
+---
+
+## Art-Book — Generation Prompt Templates & Asset Specs
+<!-- Reusable prompt bible for generating 100% style-consistent portraits, evidence sprites, furniture, comic cutscenes, and Daily locations. -->
+
+### Approved Style Anchor Portraits (Season 1)
+All new portraits MUST match the exact line weight, flat-gouache cel shading, warm skin tones, and framing of the 6 locked portraits in `public/assets/portraits/`:
+- `clara.webp` (emerald bg `#1F4E46`, ring `#67D5B5`)
+- `chef_henri.webp` (terracotta bg `#7D4834`, ring `#FF9E6D`)
+- `lady_beatrice.webp` (burgundy bg `#5A2431`, ring `#E88DA4`)
+- `lord_ashby.webp` (ochre bg `#9E7840`, ring `#F3C969`)
+- `dr_moreau.webp` (sage bg `#3F5A45`, ring `#A8DC78`)
+- `baron_viktor.webp` (navy bg `#214663`, ring `#90C2FF`)
+
+### 1. Suspect Portrait Prompt Template (4:5 vertical, 256×320 WebP)
+```text
+Stylized 2D editorial mystery game character portrait in the style of Overboard! and 1920s Art Deco gouache book illustration. [CHARACTER DESCRIPTION: age, era/role, distinctive silhouette, expression, clothing]. Head-and-shoulders bust centered vertically with generous top headroom (top of head ~12% from top edge, shoulders filling lower third) so it crops cleanly into both a 4:5 card and a circular close-up token. Clean dark ink outlines (#1B2022), warm soft cel-shaded gouache colors, expressive eyes, zero photorealism, zero 3D render look, zero text or badges. Flat softly vignetted solid [COLOR NAME + HEX, e.g. muted emerald #1F4E46] studio background.
+```
+- **Export spec:** resize/crop to `256×320` WebP (`quality=85`, target `8–12 KB`).
+- **Circular token crop math (1:1 match across Floorplan & Dock):** `width: 127.5%`, `height: 157.5%`, `left: -13.75%`, `top: -12%`, crisp `1.5px` inner `#EFE4CE` cream rim, outer colored enamel ring + centered circular letter badge (`dominantBaseline="central"`).
+
+### 2. Floor Evidence Prop / Sprite Prompt Template (1:1 square, 128×128 / 256×256)
+```text
+Stylized 2D mystery game item icon of [ITEM, e.g. spilled crystal champagne coupe / ornate gold monocle on chain / red wax-sealed letter / brass hotel key #14 / pearl necklace], slight 3/4 top-down angle, bold clean dark ink outline (#1B2022), rich warm matte brass (#C9A462), cream (#EFE4CE), and enameled highlights in 1920s Art Deco editorial gouache style. Centered object with clear silhouette readable at 44px on mobile. Isolated on solid flat deep emerald-charcoal background (#132122) with zero text, zero frame, zero photorealism, zero emoji look.
+```
+- **In-game presentation:** rendered inside double crimson ring (`#C8323F` glow) directly on a floor tile; never overlaid on suspect portraits.
+
+### 3. Top-Down Cutaway Furniture & Map Prop Prompt Template (1:1 tile, 90° orthographic)
+```text
+Strict 90-degree orthographic top-down 2D game tile sprite of [FURNITURE, e.g. Art Deco velvet armchair / mahogany grand piano / round marble café table with espresso cups / brass bar counter with stools / potted monstera palm], matching a warm miniature architectural dollhouse diorama in 1920s Art Deco style. Clean dark ink outlines (#231812), rich walnut wood (#5E4332), matte brass accents (#C9A462), soft stylized shading, subtle short drop shadow bottom-right, strictly centered inside a square tile with 10% margin. Zero perspective distortion, zero text, isolated on solid flat magenta/transparent background for clean cutout.
+```
+
+### 4. Comic Cutscene Panel Prompt Template (CS01–CS05, 16:9 or 4:3)
+```text
+1920s Art Deco detective graphic novel panel in the style of Overboard! meets Agatha Christie Grand Hotel noir. [SCENE BEAT, e.g. Detective Arthur Blackwell in trench coat entering the Grand Hotel Mirage lobby during a rainstorm, brass chandelier casting warm amber pools on emerald carpet]. Clean expressive dark ink linework (#1B2022), rich flat-gouache color palette dominated by deep emerald (#132122), warm amber/ochre (#C9A462, #BA8E4E), walnut (#5E4332), and a single focal crimson accent (#C8323F) on [FOCAL CLUE]. Zero speech bubbles, zero text inside image.
+```
+
+### 5. Daily Everyday Location Theme Swatch (Cozy Modern inside Velvet-Brass Shell)
+- Outer UI frame ALWAYS remains `#132122` emerald velvet + `#C9A462` matte brass + `#C8323F` crimson deduction accents.
+- Inside the floorplan, everyday locations (Кофейня, Пекарня, Офис, Галерея, Библиотека, Поезд) use lighter warm daytime floor themes (`#B56C52` terracotta, `#E6D9BE` cream tile, `#3E757A` soft teal, `#9D744A` warm oak parquet, `#C99D5C` warm honey wood) with modern stylized portraits in the exact same Overboard! gouache ink style.
