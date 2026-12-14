@@ -183,7 +183,20 @@ export function EvidenceBoard({
                 </>
               ) : (
                 <>
-                  <span className="ev-lock-glyph">🔒</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="#C9A462"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="5" y="11" width="14" height="10" rx="1.5" fill="rgba(201,164,98,0.16)" />
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                  </svg>
                   <span className="ev-card-title">{node.unlockLabel}</span>
                   <span className="ev-card-cap">Раскрой дело, чтобы открыть улику</span>
                 </>

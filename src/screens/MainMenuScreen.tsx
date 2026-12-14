@@ -1,0 +1,152 @@
+import { M01_CASES } from '../content/campaigns/s01-mirage/m01_cases';
+import { SEASON1_CH1_BOARD } from '../content/campaigns/s01-mirage/evidence_board';
+import { playSound, soundEngine } from '../core/audio';
+import { getDetectiveRank, getTotalStars, type SaveData } from '../core/save';
+
+interface MainMenuScreenProps {
+  save: SaveData;
+  todayDailyName: string;
+  todayDailySolved: boolean;
+  onStartOrContinue: () => void;
+  onOpenCampaign: () => void;
+  onOpenDaily: () => void;
+  onOpenBoard: () => void;
+  onOpenSettings: () => void;
+  onOpenCredits: () => void;
+}
+
+export function MainMenuScreen({
+  save,
+  todayDailyName,
+  todayDailySolved,
+  onStartOrContinue,
+  onOpenCampaign,
+  onOpenDaily,
+  onOpenBoard,
+  onOpenSettings,
+  onOpenCredits,
+}: MainMenuScreenProps) {
+  const totalStars = getTotalStars(save);
+  const rank = getDetectiveRank(totalStars);
+  const solvedCount = M01_CASES.filter((c) => Boolean(save.solvedCases[c.id])).length;
+  const hasProgress = save.introSeen || solvedCount > 0 || Boolean(save.activeCaseProgress);
+  const hasNewLinkHint =
+    save.unlockedEvidenceIds.length >= 2 && save.foundBoardLinks.length === 0;
+
+  const ensureAudioAndGo = (fn: () => void) => {
+    soundEngine.startAmbience();
+    playSound('select');
+    fn();
+  };
+
+  return (
+    <main className="lookdev-shell menu-shell">
+      <div className="deco-corners" aria-hidden="true" />
+
+      <div className="menu-top-bar">
+        <div className="rank-chip">
+          <span className="rank-star">★ {totalStars}</span>
+          <span className="rank-title">{rank}</span>
+        </div>
+        {save.dailyStreak > 0 && <span className="streak-chip">🔥 {save.dailyStreak} дн.</span>}
+      </div>
+
+      <section className="menu-hero">
+        <div className="menu-kicker">АРХИВ СЫЩИКА · АНТОЛОГИЯ</div>
+        <h1 className="menu-logo">MURDOKU</h1>
+        <p className="menu-tagline">Детективная головоломка · 0% угадывания</p>
+
+        <div className="menu-crest-cast" aria-hidden="true">
+          <span className="crest-tok" style={{ borderColor: '#67D5B5', background: '#1F4E46' }}>
+            <img src="./assets/portraits/clara.webp" alt="" />
+          </span>
+          <span className="crest-tok center" style={{ borderColor: '#90C2FF', background: '#214663' }}>
+            <img src="./assets/portraits/baron_viktor.webp" alt="" />
+          </span>
+          <span className="crest-tok" style={{ borderColor: '#E88DA4', background: '#5A2431' }}>
+            <img src="./assets/portraits/lady_beatrice.webp" alt="" />
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className="briefing-start-btn menu-primary-cta"
+          onClick={() => ensureAudioAndGo(onStartOrContinue)}
+        >
+          {save.activeCaseProgress
+            ? 'Продолжить дело →'
+            : hasProgress
+              ? 'Продолжить Сезон 1 →'
+              : 'Начать расследование →'}
+        </button>
+      </section>
+
+      <nav className="menu-cards" aria-label="Режимы игры">
+        <button
+          type="button"
+          className="menu-card"
+          onClick={() => ensureAudioAndGo(onOpenCampaign)}
+        >
+          <div className="menu-card-left">
+            <span className="menu-card-kicker">СЕЗОН 1 · 1928</span>
+            <span className="menu-card-title">Гранд-Отель «Мираж»</span>
+          </div>
+          <span className="menu-card-badge">
+            {solvedCount}/{M01_CASES.length} дел
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="menu-card"
+          onClick={() => ensureAudioAndGo(onOpenDaily)}
+        >
+          <div className="menu-card-left">
+            <span className="menu-card-kicker">ДЕЛО ДНЯ · DAILY</span>
+            <span className="menu-card-title">{todayDailyName}</span>
+          </div>
+          <span className={`menu-card-badge ${todayDailySolved ? 'done' : 'live'}`}>
+            {todayDailySolved ? 'Раскрыто ✓' : 'Играть'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="menu-card"
+          onClick={() => ensureAudioAndGo(onOpenBoard)}
+        >
+          <div className="menu-card-left">
+            <span className="menu-card-kicker">СЮЖЕТНАЯ НИТЬ</span>
+            <span className="menu-card-title">Доска улик Блэквелла</span>
+          </div>
+          <span className={`menu-card-badge ${hasNewLinkHint ? 'alert' : ''}`}>
+            Нити {save.foundBoardLinks.length}/{SEASON1_CH1_BOARD.links.length}
+          </span>
+        </button>
+      </nav>
+
+      <footer className="menu-footer">
+        <button
+          type="button"
+          className="mini-btn"
+          onClick={() => {
+            playSound('select');
+            onOpenSettings();
+          }}
+        >
+          ⚙ Настройки
+        </button>
+        <button
+          type="button"
+          className="mini-btn"
+          onClick={() => {
+            playSound('select');
+            onOpenCredits();
+          }}
+        >
+          Титры
+        </button>
+      </footer>
+    </main>
+  );
+}

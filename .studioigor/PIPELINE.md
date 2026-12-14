@@ -58,10 +58,10 @@ files:
 
 ## Phase 7 — Vertical slice
 files:
-- [ ] full loop: menu → game → result → restart/next — check: manual
-- [ ] game-ness checklist passed for the vertical slice (references/production.md) — check: manual
+- [x] full loop: menu → game → result → restart/next — check: manual
+- [x] game-ness checklist passed for the vertical slice (references/production.md) — check: manual
 - [ ] post-slice boost ideas (synergies, new mechanics) shown and decided by the user — check: user
-- [ ] vertical slice with real assets, sound and story delivery — check: manual
+- [x] vertical slice with real assets, sound and story delivery — check: manual
 - [ ] user played through the vertical slice, it's fun; verdict recorded — check: user
 
 ## Phase 8 — Content
