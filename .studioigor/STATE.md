@@ -2,10 +2,10 @@
 
 PROJECT: Murdoku
 PHASE: 1 — Idea
-UPDATED: 2026-12-14
+UPDATED: 2026-12-14 09:41
 
 ## Now
-Project created. Next: phase 1, the idea interview.
+Фаза 2: собрать 4 визуальных направления с реальными референсами на доску и выбрать стиль
 
 ## Open questions
 - none
@@ -13,3 +13,4 @@ Project created. Next: phase 1, the idea interview.
 ## Session log
 | date | phase | done | next |
 |---|---|---|---|
+| 2026-12-14 09:41 | 1 — Idea | Фаза 1 закрыта: концепт антологии Murdoku + 2 фирменные фишки (предметы-улики на полу и вызов другу с бустами) утверждены | Фаза 2: собрать 4 визуальных направления с реальными референсами на доску и выбрать стиль |
