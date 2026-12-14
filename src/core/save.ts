@@ -27,12 +27,15 @@ export interface ActiveCaseProgress {
   wrongVerdicts: number;
 }
 
+export type ClueHighlightMode = 'auto' | 'always' | 'off';
+
 export interface GameSettings {
   musicVolume: number;
   sfxVolume: number;
   autoCrossRowCol: boolean;
   dragPaintX: boolean;
   highlightConflicts: boolean;
+  clueHighlightMode: ClueHighlightMode;
 }
 
 export interface StoryChoiceRecord {
@@ -45,6 +48,7 @@ export interface StoryChoiceRecord {
 export interface SaveData {
   schemaVersion: number;
   introSeen: boolean;
+  tutorialSeen: boolean;
   solvedCases: Record<string, SolvedCaseRecord>;
   unlockedEvidenceIds: string[];
   foundBoardLinks: string[];
@@ -66,6 +70,7 @@ export function createDefaultSave(): SaveData {
   return {
     schemaVersion: SAVE_SCHEMA_VERSION,
     introSeen: false,
+    tutorialSeen: false,
     solvedCases: {},
     unlockedEvidenceIds: [],
     foundBoardLinks: [],
@@ -78,6 +83,7 @@ export function createDefaultSave(): SaveData {
       autoCrossRowCol: true,
       dragPaintX: true,
       highlightConflicts: true,
+      clueHighlightMode: 'auto',
     },
     activeCaseProgress: null,
   };
@@ -99,6 +105,7 @@ export function parseSaveData(raw: string | null | undefined): SaveData {
     return {
       schemaVersion: SAVE_SCHEMA_VERSION,
       introSeen: Boolean(parsed.introSeen),
+      tutorialSeen: Boolean(parsed.tutorialSeen),
       solvedCases:
         parsed.solvedCases && typeof parsed.solvedCases === 'object' ? parsed.solvedCases : {},
       unlockedEvidenceIds: Array.isArray(parsed.unlockedEvidenceIds)
@@ -129,6 +136,12 @@ export function parseSaveData(raw: string | null | undefined): SaveData {
           typeof settingsRaw.highlightConflicts === 'boolean'
             ? settingsRaw.highlightConflicts
             : def.settings.highlightConflicts,
+        clueHighlightMode:
+          settingsRaw.clueHighlightMode === 'always' ||
+          settingsRaw.clueHighlightMode === 'off' ||
+          settingsRaw.clueHighlightMode === 'auto'
+            ? settingsRaw.clueHighlightMode
+            : def.settings.clueHighlightMode,
       },
       activeCaseProgress:
         parsed.activeCaseProgress && typeof parsed.activeCaseProgress === 'object'

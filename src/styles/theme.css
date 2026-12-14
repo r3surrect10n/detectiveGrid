@@ -137,7 +137,7 @@ body {
   width: 100%;
   flex: 0 1 auto;
   min-height: 0;
-  margin-top: 10px;
+  margin-top: 2px;
   display: flex;
   justify-content: center;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
@@ -146,7 +146,7 @@ body {
 .floorplan-svg {
   width: 100%;
   max-width: 410px;
-  max-height: min(46dvh, 415px);
+  max-height: min(44dvh, 400px);
   height: auto;
   display: block;
   touch-action: none;
@@ -487,8 +487,8 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 1.44;
 }
 
 .clue-item.done {
@@ -613,10 +613,9 @@ body {
 
 .briefing-body {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--cream);
-  opacity: 0.94;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: #f6efe0;
 }
 
 .briefing-rules {
@@ -685,9 +684,9 @@ body {
 }
 
 .smart-hint-body {
-  margin: 4px 0 0;
-  font-size: 12px;
-  line-height: 1.38;
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.44;
   color: var(--cream);
 }
 
@@ -711,10 +710,10 @@ body {
 
 .accusation-sub {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 13.5px;
+  line-height: 1.44;
   color: var(--cream);
-  opacity: 0.9;
+  opacity: 0.92;
   text-align: center;
 }
 
@@ -1302,8 +1301,8 @@ body {
 }
 
 .witness-portrait-box {
-  width: 82px;
-  height: 100px;
+  width: 74px;
+  height: 92px;
   flex-shrink: 0;
   position: relative;
   border: 1.5px solid var(--walnut);
@@ -1366,9 +1365,9 @@ body {
 
 .witness-quote {
   margin: 0;
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.42;
-  color: #24292b;
+  color: #161b1d;
 }
 
 .witness-quote.done {
@@ -2475,4 +2474,155 @@ body {
 
 .choice-dot.cunning {
   background: var(--crimson);
+}
+
+/* ========== PT-07 Upgrades: Room Legend Pills, Visual Tutorial, Step 2 Reminder ========== */
+.room-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.room-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  background: rgba(16, 28, 30, 0.94);
+  border: 1px solid var(--brass-soft);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+}
+
+.room-pill.active {
+  border-color: var(--brass-bright);
+  background: rgba(201, 164, 98, 0.25);
+  color: var(--brass-bright);
+  transform: scale(1.03);
+}
+
+.room-swatch {
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(239, 228, 206, 0.72);
+  flex-shrink: 0;
+}
+
+.tutorial-modal {
+  max-width: 400px;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+.tut-rules-summary {
+  padding: 10px 12px;
+  background: rgba(13, 23, 24, 0.85);
+  border-left: 3px solid var(--brass);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #f6efe0;
+}
+
+.tut-legend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tut-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(13, 23, 24, 0.82);
+  border: 1px solid var(--brass-soft);
+  font-size: 12px;
+  line-height: 1.32;
+}
+
+.tut-item.full {
+  grid-column: 1 / -1;
+}
+
+.tut-item b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--brass-bright);
+  margin-bottom: 2px;
+}
+
+.tut-item span {
+  color: #f3ead8;
+  opacity: 0.9;
+}
+
+.tut-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--brass-soft);
+}
+
+.verdict-clues-reminder {
+  padding: 9px 11px;
+  background: rgba(13, 23, 24, 0.86);
+  border: 1px solid var(--brass-soft);
+  border-left: 3px solid var(--brass-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.reminder-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--brass-bright);
+}
+
+.reminder-line {
+  font-size: 12.5px;
+  line-height: 1.38;
+  color: #f6efe0;
+}
+
+.reminder-line .clue-key {
+  color: var(--brass-bright);
+  text-decoration-color: rgba(226, 195, 130, 0.45);
+}
+
+.forensic-note {
+  font-size: 14.5px;
+  line-height: 1.48;
+}
+
+.motive-opt-btn {
+  font-size: 14px;
+  line-height: 1.42;
+}
+
+.highlight-mode-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(201, 164, 98, 0.22);
+}
+
+.highlight-mode-btns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }

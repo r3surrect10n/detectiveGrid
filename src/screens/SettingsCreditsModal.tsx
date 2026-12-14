@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { playSound } from '../core/audio';
-import type { GameSettings } from '../core/save';
+import type { ClueHighlightMode, GameSettings } from '../core/save';
 
 interface SettingsModalProps {
   settings: GameSettings;
   isInGame?: boolean;
   onChange: (next: GameSettings) => void;
   onClose: () => void;
+  onOpenTutorial?: () => void;
   onRestartCase?: () => void;
   onExitToMenu?: () => void;
   onResetSave?: () => void;
@@ -17,6 +18,7 @@ export function SettingsModal({
   isInGame = false,
   onChange,
   onClose,
+  onOpenTutorial,
   onRestartCase,
   onExitToMenu,
   onResetSave,
@@ -87,7 +89,45 @@ export function SettingsModal({
             />
             Подсвечивать конфликт ряда/столбца
           </label>
+          <div className="highlight-mode-row">
+            <span>Подчёркивать улики в тексте:</span>
+            <div className="highlight-mode-btns">
+              {(
+                [
+                  ['auto', 'Лёгкие'],
+                  ['always', 'Всегда'],
+                  ['off', 'Выкл'],
+                ] as [ClueHighlightMode, string][]
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`mini-tab ${settings.clueHighlightMode === mode ? 'active' : ''}`}
+                  onClick={() => {
+                    onChange({ ...settings, clueHighlightMode: mode });
+                    playSound('select');
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
+
+        {onOpenTutorial && (
+          <button
+            type="button"
+            className="mini-btn"
+            onClick={() => {
+              playSound('select');
+              onClose();
+              onOpenTutorial();
+            }}
+          >
+            ? Как читать план (Памятка Murdoku)
+          </button>
+        )}
 
         {isInGame && (
           <div className="pause-actions">

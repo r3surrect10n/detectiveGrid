@@ -65,6 +65,7 @@ export interface FloorplanViewProps {
   showTargetDots?: boolean;
   selectedCell?: { r: number; c: number } | null;
   highlightCells?: Record<string, boolean>;
+  highlightRoomId?: string | null;
   inspectedEvidenceKeys?: Record<string, boolean>;
   onCellClick?: (r: number, c: number) => void;
   onCellRightClick?: (r: number, c: number) => void;
@@ -91,6 +92,7 @@ export function FloorplanView({
   showTargetDots = true,
   selectedCell,
   highlightCells,
+  highlightRoomId = null,
   inspectedEvidenceKeys,
   onCellClick,
   onCellRightClick,
@@ -346,7 +348,7 @@ export function FloorplanView({
           const isBlocked = blockedSet.has(key);
           const isOccupied = Boolean(placedTokens[key]);
           const isMarkedX = Boolean(xMarks[key] || autoX[key]);
-          const isHighlighted = highlightCells?.[key];
+          const isHighlighted = highlightCells?.[key] || (highlightRoomId !== null && roomId === highlightRoomId);
           const showPlaceTarget =
             showTargetDots && activeTool === 'place' && !isBlocked && !isOccupied && !isMarkedX;
 

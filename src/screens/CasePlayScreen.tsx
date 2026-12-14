@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { playSound, soundEngine } from '../core/audio';
 import type { ActiveCaseProgress, GameSettings, StoryChoiceRecord } from '../core/save';
+import palette from '../data/palette.json';
 import defaultGridTuning from '../data/tuning/grid.json';
 import defaultVerdictTuning from '../data/tuning/verdict.json';
 import type { PlatformBridge } from '../platform/bridge';
@@ -26,18 +27,26 @@ import { EvidenceSvg } from '../view/EvidenceSvg';
 import { FloorplanView, type SuspectView } from '../view/FloorplanView';
 import { SettingsModal } from './SettingsCreditsModal';
 
-function renderNarrativeClue(text: string) {
+function renderNarrativeClue(text: string, highlight = true) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
-      return (
+      const inner = part.slice(2, -2);
+      return highlight ? (
         <strong key={i} className="clue-key">
-          {part.slice(2, -2)}
+          {inner}
         </strong>
+      ) : (
+        <span key={i}>{inner}</span>
       );
     }
     return <span key={i}>{part}</span>;
   });
+}
+
+function formatRoomPillName(raw: string): string {
+  const lower = raw.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
 
 interface CasePlayScreenProps {
@@ -50,6 +59,7 @@ interface CasePlayScreenProps {
   platform: PlatformBridge;
   hasNextCampaignCase?: boolean;
   unlockedClueNote?: string | null;
+  onOpenTutorial?: () => void;
   onChangeSettings: (next: GameSettings) => void;
   onProgressChange: (progress: ActiveCaseProgress | null) => void;
   onCaseSolved: (params: {
@@ -75,6 +85,7 @@ export function CasePlayScreen({
   platform,
   hasNextCampaignCase = false,
   unlockedClueNote = null,
+  onOpenTutorial,
   onChangeSettings,
   onProgressChange,
   onCaseSolved,
@@ -105,9 +116,30 @@ export function CasePlayScreen({
   const [checkedClues, setCheckedClues] = useState<Record<string, boolean>>({});
   const [mutedQuick, setMutedQuick] = useState(() => soundEngine.isMuted());
 
-  // Forensic floor evidence inspection state
+  // Forensic floor evidence inspection state + interactive room legend highlight
   const [inspectedEvidence, setInspectedEvidence] = useState<Record<string, boolean>>({});
   const [openEvidenceNote, setOpenEvidenceNote] = useState<FloorEvidenceNote | null>(null);
+  const [highlightedRoomId, setHighlightedRoomId] = useState<string | null>(null);
+  const roomHighlightTimerRef = useRef<number | null>(null);
+
+  const shouldHighlightClues = useMemo(() => {
+    if (settings.clueHighlightMode === 'always') return true;
+    if (settings.clueHighlightMode === 'off') return false;
+    // Auto: highlight on intro/easy cases (#01, #02, 5x5); plain prose on harder cases (#03, #04, 7x7+)
+    if (caseDef.id === 's01_c01_lobby' || caseDef.id === 's01_c02_dinner') return true;
+    return caseDef.floorplan.size <= 5;
+  }, [caseDef.floorplan.size, caseDef.id, settings.clueHighlightMode]);
+
+  const pulseRoom = (roomId: string) => {
+    playSound('select');
+    if (roomHighlightTimerRef.current !== null) {
+      window.clearTimeout(roomHighlightTimerRef.current);
+    }
+    setHighlightedRoomId((cur) => (cur === roomId ? null : roomId));
+    roomHighlightTimerRef.current = window.setTimeout(() => {
+      setHighlightedRoomId(null);
+    }, 1800);
+  };
 
   // M02 Smart Hint
   const [hintsLeft, setHintsLeft] = useState(() =>
@@ -496,6 +528,25 @@ export function CasePlayScreen({
         </button>
       </header>
 
+      {/* Compact color-coded Room Legend (tap a room pill to glow it on the map) */}
+      <div className="room-legend-bar" aria-label="Комнаты на плане">
+        {Object.values(caseDef.floorplan.rooms).map((room) => {
+          const swatch = palette.rooms[room.theme].fill;
+          const active = highlightedRoomId === room.id;
+          return (
+            <button
+              key={room.id}
+              type="button"
+              className={`room-pill ${active ? 'active' : ''}`}
+              onClick={() => pulseRoom(room.id)}
+            >
+              <span className="room-swatch" style={{ background: swatch }} />
+              <span>{formatRoomPillName(room.name)}</span>
+            </button>
+          );
+        })}
+      </div>
+
       <section className="floorplan-stage">
         {activeHint && (
           <aside className={`side-hint-toast ${activeHint.kind}`} role="status">
@@ -538,6 +589,7 @@ export function CasePlayScreen({
           activeTool={activeSlot === 'x' ? 'x' : 'place'}
           showTargetDots={defaultGridTuning.showTargetDots}
           highlightCells={hintHighlight}
+          highlightRoomId={highlightedRoomId}
           inspectedEvidenceKeys={totalEvidenceNotes > 0 ? inspectedEvidence : undefined}
           onCellPointerDown={handleCellPointerDown}
           onCellPointerEnter={handleCellPointerEnter}
@@ -677,7 +729,7 @@ export function CasePlayScreen({
                 <span className="witness-name">{inspectedSuspect.name}</span>
               </div>
               <p className={`witness-quote ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}>
-                {renderNarrativeClue(inspectedSuspect.clue)}
+                {renderNarrativeClue(inspectedSuspect.clue, shouldHighlightClues)}
               </p>
             </div>
           </div>
@@ -869,18 +921,7 @@ export function CasePlayScreen({
               </button>
             </div>
 
-            {dossierTab === 'story' && (
-              <>
-                <p className="briefing-body">{caseDef.intro}</p>
-                <div className="briefing-rules">
-                  {totalEvidenceNotes > 0 && (
-                    <span>• Нажимай на улики (!) на полу, чтобы осмотреть детали</span>
-                  )}
-                  <span>• По 1 человеку в каждом ряду и столбце</span>
-                  <span>• Расставь всех, нажми «ВЕРДИКТ» и восстанови картину убийства</span>
-                </div>
-              </>
-            )}
+            {dossierTab === 'story' && <p className="briefing-body">{caseDef.intro}</p>}
 
             {dossierTab === 'evidence' && (
               <div className="dossier-clues-list">
@@ -942,7 +983,7 @@ export function CasePlayScreen({
                           [{s.initial}] {s.name}
                           {s.isVictim ? ' (ЖЕРТВА)' : ''}:
                         </b>{' '}
-                        {renderNarrativeClue(s.clue)}
+                        {renderNarrativeClue(s.clue, shouldHighlightClues)}
                       </div>
                     </div>
                   );
@@ -1033,6 +1074,19 @@ export function CasePlayScreen({
                 <div className="briefing-kicker">ВЕРДИКТ · ШАГ 2 ИЗ 2</div>
                 <h2 className="briefing-title">Докажи обвинение</h2>
                 <p className="accusation-sub">{caseDef.motiveQuestion?.prompt}</p>
+                {caseDef.evidenceNotes && caseDef.evidenceNotes.length > 0 && (
+                  <div className="verdict-clues-reminder">
+                    <div className="reminder-kicker">УЛИКИ С МЕСТА ПРЕСТУПЛЕНИЯ:</div>
+                    {caseDef.evidenceNotes.map((note) => {
+                      const k = `${note.r},${note.c}`;
+                      return (
+                        <div key={k} className="reminder-line">
+                          <b>{note.title}:</b> {renderNarrativeClue(note.inspectionNote, true)}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
                 <div className="motive-options">
                   {caseDef.motiveQuestion?.options.map((opt) => (
                     <button
@@ -1277,6 +1331,7 @@ export function CasePlayScreen({
           isInGame
           onChange={onChangeSettings}
           onClose={() => setShowPause(false)}
+          onOpenTutorial={onOpenTutorial}
           onRestartCase={resetCase}
           onExitToMenu={onExitToMenu}
         />

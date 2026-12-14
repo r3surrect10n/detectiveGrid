@@ -26,6 +26,7 @@ import { CasePlayScreen } from './screens/CasePlayScreen';
 import { DailyScreen } from './screens/DailyScreen';
 import { MainMenuScreen } from './screens/MainMenuScreen';
 import { CreditsModal, SettingsModal } from './screens/SettingsCreditsModal';
+import { TutorialModal } from './screens/TutorialModal';
 import {
   generateDailyCase,
   getTodayDateKey,
@@ -65,6 +66,7 @@ export function App() {
   });
   const [showSettings, setShowSettings] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(args.state === 'tutorial');
 
   const todayKey = useMemo(() => getTodayDateKey(), []);
   const todayDaily = useMemo(() => generateDailyCase(todayKey), [todayKey]);
@@ -166,6 +168,13 @@ export function App() {
     }
   };
 
+  const enterCampaignCase = (caseIdx: number) => {
+    setScreen({ kind: 'play_campaign', caseIdx });
+    if (!save.tutorialSeen && caseIdx === 0) {
+      setShowTutorial(true);
+    }
+  };
+
   if (screen.kind === 'comic') {
     return (
       <main className="lookdev-shell">
@@ -175,7 +184,7 @@ export function App() {
           onFinish={() => {
             setSave((prev) => ({ ...prev, introSeen: true }));
             if (screen.nextCaseIdx !== null) {
-              setScreen({ kind: 'play_campaign', caseIdx: screen.nextCaseIdx });
+              enterCampaignCase(screen.nextCaseIdx);
             } else {
               setScreen({ kind: 'campaign' });
             }
@@ -191,7 +200,7 @@ export function App() {
         save={save}
         onBack={() => setScreen({ kind: 'menu' })}
         onPlayIntro={() => setScreen({ kind: 'comic', nextCaseIdx: null })}
-        onSelectCase={(caseIdx) => setScreen({ kind: 'play_campaign', caseIdx })}
+        onSelectCase={enterCampaignCase}
         onOpenBoard={() => setScreen({ kind: 'board' })}
       />
     );
@@ -229,63 +238,85 @@ export function App() {
     const caseDef = M01_CASES[screen.caseIdx];
     const unlockedNode = SEASON1_CH1_BOARD.nodes.find((n) => n.caseId === caseDef.id);
     return (
-      <CasePlayScreen
-        key={caseDef.id}
-        caseDef={caseDef}
-        mode="campaign"
-        initialProgress={save.activeCaseProgress}
-        existingChoice={save.storyChoices[caseDef.id] ?? null}
-        settings={save.settings}
-        platform={platform}
-        hasNextCampaignCase={screen.caseIdx + 1 < M01_CASES.length}
-        unlockedClueNote={unlockedNode?.title ?? null}
-        onChangeSettings={handleSettingsChange}
-        onProgressChange={handleProgressChange}
-        onCaseSolved={({ stars, moves }) => {
-          setSave((prev) => recordCampaignCaseSolved(prev, caseDef.id, stars, moves));
-        }}
-        onDecisionMade={(choice) => {
-          setSave((prev) => ({
-            ...prev,
-            storyChoices: { ...prev.storyChoices, [choice.caseId]: choice },
-          }));
-        }}
-        onNextCase={() => setScreen({ kind: 'play_campaign', caseIdx: screen.caseIdx + 1 })}
-        onOpenBoard={() => setScreen({ kind: 'board' })}
-        onExitToMenu={() => setScreen({ kind: 'menu' })}
-      />
+      <>
+        <CasePlayScreen
+          key={caseDef.id}
+          caseDef={caseDef}
+          mode="campaign"
+          initialProgress={save.activeCaseProgress}
+          existingChoice={save.storyChoices[caseDef.id] ?? null}
+          settings={save.settings}
+          platform={platform}
+          hasNextCampaignCase={screen.caseIdx + 1 < M01_CASES.length}
+          unlockedClueNote={unlockedNode?.title ?? null}
+          onOpenTutorial={() => setShowTutorial(true)}
+          onChangeSettings={handleSettingsChange}
+          onProgressChange={handleProgressChange}
+          onCaseSolved={({ stars, moves }) => {
+            setSave((prev) => recordCampaignCaseSolved(prev, caseDef.id, stars, moves));
+          }}
+          onDecisionMade={(choice) => {
+            setSave((prev) => ({
+              ...prev,
+              storyChoices: { ...prev.storyChoices, [choice.caseId]: choice },
+            }));
+          }}
+          onNextCase={() => setScreen({ kind: 'play_campaign', caseIdx: screen.caseIdx + 1 })}
+          onOpenBoard={() => setScreen({ kind: 'board' })}
+          onExitToMenu={() => setScreen({ kind: 'menu' })}
+        />
+        {showTutorial && (
+          <TutorialModal
+            onClose={() => {
+              setShowTutorial(false);
+              setSave((prev) => (prev.tutorialSeen ? prev : { ...prev, tutorialSeen: true }));
+            }}
+          />
+        )}
+      </>
     );
   }
 
   if (screen.kind === 'play_daily') {
     return (
-      <CasePlayScreen
-        key={screen.daily.caseDef.id}
-        caseDef={screen.daily.caseDef}
-        mode="daily"
-        dailyMeta={{
-          dateKey: screen.daily.dateKey,
-          templateName: screen.daily.templateName,
-        }}
-        initialProgress={save.activeCaseProgress}
-        settings={save.settings}
-        platform={platform}
-        onChangeSettings={handleSettingsChange}
-        onProgressChange={handleProgressChange}
-        onCaseSolved={({ stars, elapsedSeconds, hintsUsed, wrongVerdicts }) => {
-          setSave((prev) =>
-            recordDailyCaseSolved(prev, {
-              dateKey: screen.daily.dateKey,
-              templateName: screen.daily.templateName,
-              stars,
-              elapsedSeconds,
-              hintsUsed,
-              wrongVerdicts,
-            }),
-          );
-        }}
-        onExitToMenu={() => setScreen({ kind: 'daily' })}
-      />
+      <>
+        <CasePlayScreen
+          key={screen.daily.caseDef.id}
+          caseDef={screen.daily.caseDef}
+          mode="daily"
+          dailyMeta={{
+            dateKey: screen.daily.dateKey,
+            templateName: screen.daily.templateName,
+          }}
+          initialProgress={save.activeCaseProgress}
+          settings={save.settings}
+          platform={platform}
+          onOpenTutorial={() => setShowTutorial(true)}
+          onChangeSettings={handleSettingsChange}
+          onProgressChange={handleProgressChange}
+          onCaseSolved={({ stars, elapsedSeconds, hintsUsed, wrongVerdicts }) => {
+            setSave((prev) =>
+              recordDailyCaseSolved(prev, {
+                dateKey: screen.daily.dateKey,
+                templateName: screen.daily.templateName,
+                stars,
+                elapsedSeconds,
+                hintsUsed,
+                wrongVerdicts,
+              }),
+            );
+          }}
+          onExitToMenu={() => setScreen({ kind: 'daily' })}
+        />
+        {showTutorial && (
+          <TutorialModal
+            onClose={() => {
+              setShowTutorial(false);
+              setSave((prev) => (prev.tutorialSeen ? prev : { ...prev, tutorialSeen: true }));
+            }}
+          />
+        )}
+      </>
     );
   }
 
@@ -299,15 +330,26 @@ export function App() {
         onOpenCampaign={() => setScreen({ kind: 'campaign' })}
         onOpenDaily={() => setScreen({ kind: 'daily' })}
         onOpenBoard={() => setScreen({ kind: 'board' })}
+        onOpenTutorial={() => setShowTutorial(true)}
         onOpenSettings={() => setShowSettings(true)}
         onOpenCredits={() => setShowCredits(true)}
       />
+
+      {showTutorial && (
+        <TutorialModal
+          onClose={() => {
+            setShowTutorial(false);
+            setSave((prev) => (prev.tutorialSeen ? prev : { ...prev, tutorialSeen: true }));
+          }}
+        />
+      )}
 
       {showSettings && (
         <SettingsModal
           settings={save.settings}
           onChange={handleSettingsChange}
           onClose={() => setShowSettings(false)}
+          onOpenTutorial={() => setShowTutorial(true)}
           onResetSave={() => setSave(createDefaultSave())}
         />
       )}

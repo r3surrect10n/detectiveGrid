@@ -11,6 +11,7 @@ interface MainMenuScreenProps {
   onOpenCampaign: () => void;
   onOpenDaily: () => void;
   onOpenBoard: () => void;
+  onOpenTutorial: () => void;
   onOpenSettings: () => void;
   onOpenCredits: () => void;
 }
@@ -23,6 +24,7 @@ export function MainMenuScreen({
   onOpenCampaign,
   onOpenDaily,
   onOpenBoard,
+  onOpenTutorial,
   onOpenSettings,
   onOpenCredits,
 }: MainMenuScreenProps) {
@@ -126,6 +128,16 @@ export function MainMenuScreen({
       </nav>
 
       <footer className="menu-footer">
+        <button
+          type="button"
+          className="mini-btn"
+          onClick={() => {
+            playSound('select');
+            onOpenTutorial();
+          }}
+        >
+          ? Правила
+        </button>
         <button
           type="button"
           className="mini-btn"
