@@ -1,7 +1,7 @@
 # studioigor — Murdoku
 
 PROJECT: Murdoku
-PHASE: 5 — Assets and look-dev
+PHASE: 6 — Mechanics
 UPDATED: 2026-12-14 10:43
 
 ## Now

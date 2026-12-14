@@ -40,4 +40,4 @@
 |---|---|---|---|---|---|
 | Cormorant Garamond | https://fonts.google.com/specimen/Cormorant+Garamond | SIL OFL 1.1 | Christian Thalmann (Catharsis Fonts) | index.html (позже public/fonts/) | требуется уведомление OFL в титрах |
 | Manrope | https://fonts.google.com/specimen/Manrope | SIL OFL 1.1 | Mikhail Sharanda | index.html (позже public/fonts/) | требуется уведомление OFL в титрах |
-| Hero Portraits (clara, lord_ashby, lady_beatrice) | generated (Antigravity image-generator) | generated:true | generated | public/assets/portraits/ | пометка generated в титрах |
+| Hero Portraits (clara, lord_ashby, lady_beatrice, baron_viktor, chef_henri, dr_moreau) | generated (Antigravity image-generator) | generated:true | generated | public/assets/portraits/ | пометка generated в титрах |

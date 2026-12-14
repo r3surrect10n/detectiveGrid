@@ -1,0 +1,244 @@
+import { isBlockingFurniture } from '../../view/furnitureMeta';
+import type { CaseDef, CaseSuspect, ClueConstraint } from './types';
+
+export interface CellPos {
+  r: number;
+  c: number;
+}
+
+export type PlacementMap = Record<string, CellPos>;
+
+export interface SolveResult {
+  solutionCount: number;
+  solutions: PlacementMap[];
+  killerId: string | null;
+}
+
+const ORTHO_DIRS = [
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+  [0, 1],
+] as const;
+
+export function getBlockedCells(caseDef: CaseDef): Set<string> {
+  const set = new Set<string>();
+  for (const f of caseDef.floorplan.furniture) {
+    if (isBlockingFurniture(f.kind)) {
+      set.add(`${f.r},${f.c}`);
+    }
+  }
+  return set;
+}
+
+function isOrthogonalAdjacent(a: CellPos, b: CellPos): boolean {
+  return Math.abs(a.r - b.r) + Math.abs(a.c - b.c) === 1;
+}
+
+export function satisfiesUnaryConstraint(
+  caseDef: CaseDef,
+  pos: CellPos,
+  constraint: ClueConstraint,
+): boolean {
+  const { floorplan } = caseDef;
+  const { r, c } = pos;
+  const roomId = floorplan.roomGrid[r][c];
+
+  switch (constraint.type) {
+    case 'in_room':
+      return roomId === constraint.roomId;
+    case 'not_in_room':
+      return roomId !== constraint.roomId;
+    case 'on_furniture':
+      return floorplan.furniture.some((f) => f.r === r && f.c === c && f.kind === constraint.kind);
+    case 'empty_floor':
+      return !floorplan.furniture.some((f) => f.r === r && f.c === c);
+    case 'adjacent_to_furniture':
+      return ORTHO_DIRS.some(([dr, dc]) => {
+        const nr = r + dr;
+        const nc = c + dc;
+        if (nr < 0 || nc < 0 || nr >= floorplan.size || nc >= floorplan.size) return false;
+        return floorplan.furniture.some(
+          (f) => f.r === nr && f.c === nc && f.kind === constraint.kind,
+        );
+      });
+    case 'adjacent_to_window':
+      return floorplan.windows.some((w) => w.r === r && w.c === c);
+    case 'on_or_adjacent_evidence':
+      return floorplan.evidence.some(
+        (ev) =>
+          ev.kind === constraint.kind &&
+          ((ev.r === r && ev.c === c) || isOrthogonalAdjacent(pos, ev)),
+      );
+    case 'in_row':
+      return r === constraint.row;
+    case 'in_col':
+      return c === constraint.col;
+    default:
+      return true;
+  }
+}
+
+function satisfiesRelationalConstraint(
+  caseDef: CaseDef,
+  pos: CellPos,
+  constraint: ClueConstraint,
+  placed: PlacementMap,
+): boolean {
+  const { floorplan } = caseDef;
+  const roomId = floorplan.roomGrid[pos.r][pos.c];
+
+  switch (constraint.type) {
+    case 'north_of': {
+      const t = placed[constraint.targetId];
+      return !t || pos.r < t.r;
+    }
+    case 'south_of': {
+      const t = placed[constraint.targetId];
+      return !t || pos.r > t.r;
+    }
+    case 'west_of': {
+      const t = placed[constraint.targetId];
+      return !t || pos.c < t.c;
+    }
+    case 'east_of': {
+      const t = placed[constraint.targetId];
+      return !t || pos.c > t.c;
+    }
+    case 'adjacent_to_person': {
+      const t = placed[constraint.targetId];
+      return !t || isOrthogonalAdjacent(pos, t);
+    }
+    case 'same_room_as': {
+      const t = placed[constraint.targetId];
+      return !t || floorplan.roomGrid[t.r][t.c] === roomId;
+    }
+    case 'not_same_room_as': {
+      const t = placed[constraint.targetId];
+      return !t || floorplan.roomGrid[t.r][t.c] !== roomId;
+    }
+    default:
+      return true;
+  }
+}
+
+function checkGlobalRoomRules(caseDef: CaseDef, placed: PlacementMap): string | null {
+  const { floorplan, suspects } = caseDef;
+  const byRoom = new Map<string, string[]>();
+  for (const s of suspects) {
+    const p = placed[s.id];
+    if (!p) return null;
+    const roomId = floorplan.roomGrid[p.r][p.c];
+    const list = byRoom.get(roomId) ?? [];
+    list.push(s.id);
+    byRoom.set(roomId, list);
+  }
+
+  for (const s of suspects) {
+    const p = placed[s.id];
+    const roomId = floorplan.roomGrid[p.r][p.c];
+    const occupants = byRoom.get(roomId) ?? [];
+    for (const c of s.constraints) {
+      if (c.type === 'alone_in_room' && occupants.length !== 1) {
+        return null;
+      }
+      if (c.type === 'alone_with_killer' && occupants.length !== 2) {
+        return null;
+      }
+    }
+  }
+
+  const victim = suspects.find((s) => s.isVictim);
+  if (!victim) return 'no-victim';
+  const vp = placed[victim.id];
+  const vRoom = floorplan.roomGrid[vp.r][vp.c];
+  const occupants = byRoom.get(vRoom) ?? [];
+  if (occupants.length !== 2) return null;
+  const killer = occupants.find((id) => id !== victim.id) ?? null;
+  return killer;
+}
+
+export function getCandidateCells(caseDef: CaseDef, suspect: CaseSuspect): CellPos[] {
+  const blocked = getBlockedCells(caseDef);
+  const { size } = caseDef.floorplan;
+  const cells: CellPos[] = [];
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (blocked.has(`${r},${c}`)) continue;
+      const pos = { r, c };
+      const ok = suspect.constraints.every((con) => satisfiesUnaryConstraint(caseDef, pos, con));
+      if (ok) cells.push(pos);
+    }
+  }
+  return cells;
+}
+
+export function solveCase(caseDef: CaseDef, maxSolutions = 2): SolveResult {
+  const { size } = caseDef.floorplan;
+  const suspectsWithCandidates = caseDef.suspects
+    .map((s) => ({ suspect: s, candidates: getCandidateCells(caseDef, s) }))
+    .sort((a, b) => a.candidates.length - b.candidates.length);
+
+  const usedRows = new Array<boolean>(size).fill(false);
+  const usedCols = new Array<boolean>(size).fill(false);
+  const placed: PlacementMap = {};
+  const solutions: PlacementMap[] = [];
+  let killerId: string | null = null;
+
+  function backtrack(idx: number): void {
+    if (solutions.length >= maxSolutions) return;
+    if (idx === suspectsWithCandidates.length) {
+      const killer = checkGlobalRoomRules(caseDef, placed);
+      if (killer !== null) {
+        solutions.push({ ...placed });
+        if (solutions.length === 1) {
+          killerId = killer === 'no-victim' ? null : killer;
+        }
+      }
+      return;
+    }
+
+    const { suspect, candidates } = suspectsWithCandidates[idx];
+    for (const pos of candidates) {
+      if (usedRows[pos.r] || usedCols[pos.c]) continue;
+
+      // Check relational constraints in BOTH directions (suspect -> already placed, and already placed -> suspect)
+      let ok = suspect.constraints.every((con) =>
+        satisfiesRelationalConstraint(caseDef, pos, con, placed),
+      );
+      if (ok) {
+        placed[suspect.id] = pos;
+        for (let prev = 0; prev < idx; prev++) {
+          const prevSuspect = suspectsWithCandidates[prev].suspect;
+          const prevPos = placed[prevSuspect.id];
+          if (
+            !prevSuspect.constraints.every((con) =>
+              satisfiesRelationalConstraint(caseDef, prevPos, con, placed),
+            )
+          ) {
+            ok = false;
+            break;
+          }
+        }
+        delete placed[suspect.id];
+      }
+      if (!ok) continue;
+
+      usedRows[pos.r] = true;
+      usedCols[pos.c] = true;
+      placed[suspect.id] = pos;
+      backtrack(idx + 1);
+      delete placed[suspect.id];
+      usedRows[pos.r] = false;
+      usedCols[pos.c] = false;
+      if (solutions.length >= maxSolutions) return;
+    }
+  }
+
+  backtrack(0);
+  return {
+    solutionCount: solutions.length,
+    solutions,
+    killerId,
+  };
+}

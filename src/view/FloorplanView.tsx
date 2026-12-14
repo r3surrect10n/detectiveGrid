@@ -56,12 +56,19 @@ export interface FloorplanViewProps {
   spec: FloorplanSpec;
   suspects: Record<string, SuspectView>;
   xMarks: Record<string, boolean>;
+  autoX?: Record<string, boolean>;
+  autoCrossOpacity?: number;
   placedTokens: Record<string, string>;
+  conflictCells?: Record<string, boolean>;
   activeTool: 'x' | 'place';
+  showTargetDots?: boolean;
   selectedCell?: { r: number; c: number } | null;
   highlightCells?: Record<string, boolean>;
   onCellClick?: (r: number, c: number) => void;
   onCellRightClick?: (r: number, c: number) => void;
+  onCellPointerDown?: (r: number, c: number, button: number) => void;
+  onCellPointerEnter?: (r: number, c: number) => void;
+  onBoardPointerUp?: () => void;
 }
 
 const COLS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
@@ -74,12 +81,19 @@ export function FloorplanView({
   spec,
   suspects,
   xMarks,
+  autoX = {},
+  autoCrossOpacity = 0.42,
   placedTokens,
+  conflictCells = {},
   activeTool,
+  showTargetDots = true,
   selectedCell,
   highlightCells,
   onCellClick,
   onCellRightClick,
+  onCellPointerDown,
+  onCellPointerEnter,
+  onBoardPointerUp,
 }: FloorplanViewProps) {
   const { size, rooms, roomGrid, furniture, doors, windows, evidence } = spec;
   const padLeft = 36;
@@ -156,6 +170,8 @@ export function FloorplanView({
       viewBox={`0 0 ${viewW} ${viewH}`}
       role="grid"
       aria-label="План места преступления"
+      onPointerUp={() => onBoardPointerUp?.()}
+      onPointerLeave={() => onBoardPointerUp?.()}
     >
       <defs>
         <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
@@ -199,7 +215,6 @@ export function FloorplanView({
           <line x1="0" y1="25" x2="50" y2="25" stroke={palette.rooms.navy.pattern} strokeWidth="1.5" />
         </pattern>
 
-        {/* Per-cell circular clip paths for tightly zoomed face medallions */}
         {Object.entries(placedTokens).map(([key]) => {
           const [r, c] = key.split(',').map(Number);
           const cx = padLeft + c * cell + cell / 2;
@@ -267,18 +282,31 @@ export function FloorplanView({
           const key = `${r},${c}`;
           const isBlocked = blockedSet.has(key);
           const isOccupied = Boolean(placedTokens[key]);
-          const isMarkedX = Boolean(xMarks[key]);
+          const isMarkedX = Boolean(xMarks[key] || autoX[key]);
           const isHighlighted = highlightCells?.[key];
-          const showPlaceTarget = activeTool === 'place' && !isBlocked && !isOccupied && !isMarkedX;
+          const showPlaceTarget =
+            showTargetDots && activeTool === 'place' && !isBlocked && !isOccupied && !isMarkedX;
 
           return (
             <g
               key={key}
               className={isBlocked ? 'cell-blocked' : 'cell-interactive'}
-              onClick={() => !isBlocked && onCellClick?.(r, c)}
+              onClick={() => {
+                if (!onCellPointerDown && !isBlocked) onCellClick?.(r, c);
+              }}
+              onPointerDown={(e) => {
+                if (isBlocked) return;
+                if (onCellPointerDown) {
+                  e.preventDefault();
+                  onCellPointerDown(r, c, e.button);
+                }
+              }}
+              onPointerEnter={() => {
+                if (!isBlocked) onCellPointerEnter?.(r, c);
+              }}
               onContextMenu={(e) => {
                 e.preventDefault();
-                if (!isBlocked) onCellRightClick?.(r, c);
+                if (!onCellPointerDown && !isBlocked) onCellRightClick?.(r, c);
               }}
               style={{ cursor: isBlocked ? 'not-allowed' : 'pointer' }}
             >
@@ -291,14 +319,13 @@ export function FloorplanView({
                 stroke={themeColors.grid}
                 strokeWidth={1.6}
               />
-              {/* Subtle brass target dot on open cells when placing a character */}
               {showPlaceTarget && (
                 <circle
                   cx={x + 50}
                   cy={y + 50}
                   r={size >= 8 ? 6.5 : 5.5}
                   fill={palette.brassBright}
-                  opacity={0.42}
+                  opacity={0.46}
                 />
               )}
               {isHighlighted && (
@@ -307,9 +334,9 @@ export function FloorplanView({
                   y={y + 2}
                   width={cell - 4}
                   height={cell - 4}
-                  fill="rgba(226, 195, 130, 0.2)"
+                  fill="rgba(226, 195, 130, 0.22)"
                   stroke={palette.brassBright}
-                  strokeWidth={2.5}
+                  strokeWidth={3}
                 />
               )}
             </g>
@@ -324,7 +351,7 @@ export function FloorplanView({
         </g>
       ))}
 
-      {/* Warm tabletop lamp vignette across floorplan */}
+      {/* Warm lamp vignette */}
       <rect
         x={padLeft}
         y={padTop}
@@ -341,7 +368,29 @@ export function FloorplanView({
         </g>
       ))}
 
-      {/* Crimson X elimination marks */}
+      {/* Auto-crossed X marks (softer opacity so player distinguishes them from manual X) */}
+      {Object.entries(autoX).map(([key, active]) => {
+        if (!active || xMarks[key]) return null;
+        const [r, c] = key.split(',').map(Number);
+        const x = padLeft + c * cell;
+        const y = padTop + r * cell;
+        const inset = size >= 8 ? 30 : 31;
+        return (
+          <g
+            key={`ax-${key}`}
+            stroke={palette.crimson}
+            strokeWidth={size >= 8 ? 8 : 8.5}
+            strokeLinecap="round"
+            opacity={autoCrossOpacity}
+            style={{ pointerEvents: 'none' }}
+          >
+            <line x1={x + inset} y1={y + inset} x2={x + cell - inset} y2={y + cell - inset} />
+            <line x1={x + cell - inset} y1={y + inset} x2={x + inset} y2={y + cell - inset} />
+          </g>
+        );
+      })}
+
+      {/* Manual crimson X marks */}
       {Object.entries(xMarks).map(([key, active]) => {
         if (!active) return null;
         const [r, c] = key.split(',').map(Number);
@@ -362,7 +411,7 @@ export function FloorplanView({
         );
       })}
 
-      {/* Cutaway walnut-and-brass walls (drawn BEFORE tokens so large 9x9 tokens stay crystal clear) */}
+      {/* Cutaway walnut-and-brass walls */}
       <g filter="url(#softShadow)" style={{ pointerEvents: 'none' }}>
         {wallSegments.map((w, i) => (
           <g key={`wall-${i}`}>
@@ -397,7 +446,7 @@ export function FloorplanView({
         ))}
       </g>
 
-      {/* Glowing windows on outer walls */}
+      {/* Glowing windows */}
       {windows.map((win, idx) => {
         const x = padLeft + win.c * cell;
         const y = padTop + win.r * cell;
@@ -442,7 +491,7 @@ export function FloorplanView({
         );
       })}
 
-      {/* Placed circular suspect portrait medallions — tightly zoomed onto face + unique enamel ring + initial badge */}
+      {/* Placed circular suspect portrait medallions */}
       {Object.entries(placedTokens).map(([key, suspectId]) => {
         const suspect = suspects[suspectId];
         if (!suspect) return null;
@@ -453,13 +502,23 @@ export function FloorplanView({
         const zoomW = rad * 2.55;
         const zoomH = rad * 3.15;
         const badgeR = size >= 8 ? 16 : 14;
+        const isConflict = Boolean(conflictCells[key]);
         return (
           <g key={`tok-${key}`} filter="url(#tokenShadow)" style={{ pointerEvents: 'none' }}>
-            {/* High-contrast dark outer ring + character enamel color ring + brass rim */}
+            {isConflict && (
+              <circle
+                cx={cx}
+                cy={cy}
+                r={rad + 10}
+                fill="none"
+                stroke="#FF4D5A"
+                strokeWidth={5}
+                strokeDasharray="10 6"
+              />
+            )}
             <circle cx={cx} cy={cy} r={rad + 6} fill="#0B1314" />
-            <circle cx={cx} cy={cy} r={rad + 4} fill={suspect.ringColor} />
+            <circle cx={cx} cy={cy} r={rad + 4} fill={isConflict ? '#FF4D5A' : suspect.ringColor} />
             <circle cx={cx} cy={cy} r={rad} fill={suspect.accent} />
-            {/* Face-zoomed portrait inside circular clip */}
             <image
               href={suspect.portrait}
               x={cx - zoomW / 2}
@@ -470,7 +529,6 @@ export function FloorplanView({
               clipPath={`url(#cell-tok-clip-${r}-${c})`}
             />
             <circle cx={cx} cy={cy} r={rad} fill="none" stroke={palette.cream} strokeWidth={2.5} opacity={0.95} />
-            {/* Crisp monogram badge at bottom-right so characters read instantly even at 9x9 */}
             <circle
               cx={cx + rad * 0.72}
               cy={cy + rad * 0.72}

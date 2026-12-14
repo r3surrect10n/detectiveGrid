@@ -1,0 +1,8 @@
+{
+  "autoCrossRowCol": true,
+  "autoCrossOpacity": 0.42,
+  "highlightConflicts": true,
+  "showTargetDots": true,
+  "dragPaintX": true,
+  "maxUndoSteps": 100
+}
