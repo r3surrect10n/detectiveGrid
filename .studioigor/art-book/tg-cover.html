@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 640px;
+        height: 360px;
+        overflow: hidden;
+        background: #0d1718;
+        font-family: 'Manrope', system-ui, sans-serif;
+      }
+
+      .banner {
+        position: relative;
+        width: 640px;
+        height: 360px;
+        background:
+          radial-gradient(circle at 75% 50%, rgba(201, 164, 98, 0.22) 0%, transparent 55%),
+          radial-gradient(circle at 22% 72%, rgba(200, 50, 63, 0.18) 0%, transparent 48%),
+          radial-gradient(circle at 48% 36%, #1c3436 0%, #132122 54%, #0a1213 100%);
+        overflow: hidden;
+      }
+
+      /* Subtle Art Deco sunburst rays */
+      .rays {
+        position: absolute;
+        inset: 0;
+        opacity: 0.14;
+        pointer-events: none;
+      }
+
+      /* Outer brass Art Deco double frame */
+      .frame {
+        position: absolute;
+        inset: 10px;
+        border: 2px solid #c9a462;
+        outline: 1px solid rgba(201, 164, 98, 0.42);
+        outline-offset: -6px;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .corner {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border: 2px solid #e2c382;
+        z-index: 11;
+      }
+      .corner.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+      .corner.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+      .corner.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+      .corner.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+      /* Left editorial block */
+      .left {
+        position: absolute;
+        left: 26px;
+        top: 24px;
+        bottom: 24px;
+        width: 316px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 6;
+      }
+
+      .kicker {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        color: #c9a462;
+        text-transform: uppercase;
+      }
+
+      .title {
+        margin: 4px 0 0;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 0.94;
+        letter-spacing: 0.09em;
+        background: linear-gradient(180deg, #faf0d4 0%, #e2c382 52%, #b58d46 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+      }
+
+      .divider {
+        margin: 8px 0 6px;
+        height: 2px;
+        width: 220px;
+        background: linear-gradient(90deg, #c9a462 0%, rgba(201, 164, 98, 0.15) 100%);
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #efe4ce;
+        opacity: 0.94;
+      }
+
+      .subtitle b {
+        color: #f0606d;
+      }
+
+      /* 4 overlapping illustrated suspect medallions */
+      .cast-row {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin-top: 8px;
+      }
+
+      .tok {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        border: 3px solid #c9a462;
+        position: relative;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
+        margin-left: -10px;
+      }
+      .tok:first-child {
+        margin-left: 0;
+      }
+
+      .tok-clip {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        display: block;
+      }
+      .tok-clip::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.5px solid rgba(239, 228, 206, 0.92);
+      }
+      .tok-clip img {
+        position: absolute;
+        width: 127.5%;
+        height: 157.5%;
+        left: -13.75%;
+        top: -12%;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .tok-badge {
+        position: absolute;
+        right: -2px;
+        bottom: -2px;
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        border: 2px solid #0b1314;
+        color: #0b1314;
+        font-size: 10.5px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .bottom-tags {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .pill {
+        padding: 4px 10px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #e2c382;
+        background: rgba(13, 23, 24, 0.85);
+        border: 1px solid rgba(201, 164, 98, 0.55);
+      }
+
+      .pill.crimson {
+        background: rgba(200, 50, 63, 0.25);
+        border-color: #e04856;
+        color: #efe4ce;
+      }
+
+      /* Right side: real glowing cutaway hotel diorama board */
+      .board-wrap {
+        position: absolute;
+        right: 24px;
+        top: 34px;
+        width: 256px;
+        height: 256px;
+        transform: rotate(2.5deg);
+        border: 2.5px solid #c9a462;
+        box-shadow:
+          0 18px 42px rgba(0, 0, 0, 0.78),
+          0 0 28px rgba(201, 164, 98, 0.22);
+        overflow: hidden;
+        background: #132122;
+        z-index: 4;
+      }
+
+      .board-crop {
+        position: absolute;
+        width: 294px;
+        height: auto;
+        left: -24px;
+        top: -80px;
+        display: block;
+      }
+
+      /* Crimson wax seal overlapping board corner */
+      .wax-seal {
+        position: absolute;
+        right: 16px;
+        bottom: 18px;
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        border: 2px solid #f08a93;
+        outline: 1.5px dashed rgba(239, 228, 206, 0.55);
+        outline-offset: -5px;
+        background: radial-gradient(circle at 32% 28%, #eb5562, #c8323f 56%, #7d1922 100%);
+        color: #efe4ce;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-10deg);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), 0 0 22px rgba(224, 72, 86, 0.55);
+        z-index: 8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <svg class="rays" viewBox="0 0 640 360" aria-hidden="true">
+        <g stroke="#C9A462" stroke-width="1">
+          <line x1="480" y1="180" x2="0" y2="0" />
+          <line x1="480" y1="180" x2="180" y2="0" />
+          <line x1="480" y1="180" x2="340" y2="0" />
+          <line x1="480" y1="180" x2="640" y2="0" />
+          <line x1="480" y1="180" x2="0" y2="360" />
+          <line x1="480" y1="180" x2="220" y2="360" />
+          <line x1="480" y1="180" x2="640" y2="360" />
+        </g>
+      </svg>
+
+      <div class="frame"></div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <div class="left">
+        <div>
+          <div class="kicker">ГРАНД-ОТЕЛЬ «МИРАЖ» · 1928</div>
+          <h1 class="title">MURDOKU</h1>
+          <div class="divider"></div>
+          <p class="subtitle">
+            Детективная головоломка-логика.<br />
+            Допроси гостей, расставь план — <b>вычисли убийцу</b>.
+          </p>
+        </div>
+
+        <div class="cast-row">
+          <div class="tok" style="border-color: #67d5b5; background: #1f4e46; z-index: 4">
+            <span class="tok-clip"><img src="../../public/assets/portraits/clara.webp" alt="" /></span>
+            <span class="tok-badge" style="background: #67d5b5">К</span>
+          </div>
+          <div class="tok" style="border-color: #90c2ff; background: #214663; z-index: 3">
+            <span class="tok-clip"><img src="../../public/assets/portraits/baron_viktor.webp" alt="" /></span>
+            <span class="tok-badge" style="background: #90c2ff">Ж</span>
+          </div>
+          <div class="tok" style="border-color: #e88da4; background: #5a2431; z-index: 2">
+            <span class="tok-clip"><img src="../../public/assets/portraits/lady_beatrice.webp" alt="" /></span>
+            <span class="tok-badge" style="background: #e88da4">Б</span>
+          </div>
+          <div class="tok" style="border-color: #ff9e6d; background: #7d4834; z-index: 1">
+            <span class="tok-clip"><img src="../../public/assets/portraits/chef_henri.webp" alt="" /></span>
+            <span class="tok-badge" style="background: #ff9e6d">А</span>
+          </div>
+        </div>
+
+        <div class="bottom-tags">
+          <span class="pill crimson">0% угадывания</span>
+          <span class="pill">Сюжет · Daily</span>
+          <span class="pill">Доска улик</span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <img
+          class="board-crop"
+          src="../captures/mech-M02-M03/collapsed/frame_000.png"
+          alt="План этажа Murdoku"
+        />
+      </div>
+
+      <div class="wax-seal">ВЕРДИКТ</div>
+    </div>
+  </body>
+</html>

@@ -2,14 +2,32 @@ import vkBridge from '@vkontakte/vk-bridge';
 
 export type PlatformKind = 'telegram' | 'vk' | 'browser';
 
+interface TelegramSafeArea {
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+}
+
 interface TelegramWebAppLike {
   initData?: string;
+  platform?: string;
+  isExpanded?: boolean;
+  isFullscreen?: boolean;
+  viewportHeight?: number;
+  viewportStableHeight?: number;
+  safeAreaInset?: TelegramSafeArea;
+  contentSafeAreaInset?: TelegramSafeArea;
   ready(): void;
   expand(): void;
+  requestFullscreen?(): void;
+  lockOrientation?(): void;
   setHeaderColor?(color: string): void;
   setBackgroundColor?(color: string): void;
+  setBottomBarColor?(color: string): void;
   disableVerticalSwipes?(): void;
   openTelegramLink?(url: string): void;
+  onEvent?(eventType: string, handler: () => void): void;
   HapticFeedback?: {
     impactOccurred(style: 'light' | 'medium' | 'heavy'): void;
   };
@@ -29,16 +47,56 @@ export interface PlatformBridge {
   shareText(text: string): Promise<boolean>;
 }
 
+function syncTelegramLayoutVars(tg: TelegramWebAppLike) {
+  const root = document.documentElement.style;
+  const topSafe = (tg.safeAreaInset?.top ?? 0) + (tg.contentSafeAreaInset?.top ?? 0);
+  const bottomSafe = (tg.safeAreaInset?.bottom ?? 0) + (tg.contentSafeAreaInset?.bottom ?? 0);
+  if (topSafe > 0) root.setProperty('--app-safe-top', `${topSafe}px`);
+  if (bottomSafe > 0) root.setProperty('--app-safe-bottom', `${bottomSafe}px`);
+  if (tg.viewportStableHeight && tg.viewportStableHeight > 0) {
+    root.setProperty('--app-viewport-h', `${tg.viewportStableHeight}px`);
+  } else if (tg.viewportHeight && tg.viewportHeight > 0) {
+    root.setProperty('--app-viewport-h', `${tg.viewportHeight}px`);
+  }
+}
+
 export function initPlatformBridge(): PlatformBridge {
   const tg = window.Telegram?.WebApp;
-  const isRealTelegram = Boolean(tg && (tg.initData || /Telegram/i.test(navigator.userAgent)));
+  const isRealTelegram = Boolean(
+    tg &&
+      ((tg.platform && tg.platform !== 'unknown') ||
+        Boolean(tg.initData) ||
+        /Telegram/i.test(navigator.userAgent)),
+  );
+
+  if (tg) {
+    try {
+      tg.ready();
+      tg.expand();
+    } catch {
+      /* ignore */
+    }
+  }
 
   if (tg && isRealTelegram) {
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor?.('#132122');
-    tg.setBackgroundColor?.('#132122');
-    tg.disableVerticalSwipes?.();
+    try {
+      tg.setHeaderColor?.('#132122');
+      tg.setBackgroundColor?.('#132122');
+      tg.setBottomBarColor?.('#0d1718');
+      tg.disableVerticalSwipes?.();
+      // Bot API 8.0+ true edge-to-edge fullscreen (mobile + desktop Telegram)
+      tg.requestFullscreen?.();
+      if (tg.platform === 'ios' || tg.platform === 'android') {
+        tg.lockOrientation?.();
+      }
+      syncTelegramLayoutVars(tg);
+      tg.onEvent?.('viewportChanged', () => syncTelegramLayoutVars(tg));
+      tg.onEvent?.('safeAreaChanged', () => syncTelegramLayoutVars(tg));
+      tg.onEvent?.('contentSafeAreaChanged', () => syncTelegramLayoutVars(tg));
+      tg.onEvent?.('fullscreenChanged', () => syncTelegramLayoutVars(tg));
+    } catch {
+      /* ignore unsupported methods on older TG versions */
+    }
 
     return {
       kind: 'telegram',
@@ -46,7 +104,7 @@ export function initPlatformBridge(): PlatformBridge {
         try {
           tg.HapticFeedback?.impactOccurred(style);
         } catch {
-          /* ignore unsupported versions */
+          /* ignore */
         }
       },
       async shareText(text: string) {
