@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MURDOKU — Art-Book & Style Bible</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --velvet: #132122;
+        --velvet-deep: #0b1415;
+        --velvet-card: #182a2c;
+        --brass: #c9a462;
+        --brass-bright: #e2c382;
+        --brass-soft: rgba(201, 164, 98, 0.34);
+        --cream: #efe4ce;
+        --ink: #1b2022;
+        --walnut: #5e4332;
+        --crimson: #c8323f;
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 50% 10%, #1d3537 0%, var(--velvet) 48%, var(--velvet-deep) 100%);
+        color: var(--cream);
+        font-family: var(--font-ui);
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 20px 80px;
+      }
+
+      .hero {
+        position: relative;
+        padding: 36px 28px;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(24, 42, 44, 0.94), rgba(12, 22, 23, 0.98));
+        border: 2px solid var(--brass);
+        outline: 1px solid var(--brass-soft);
+        outline-offset: -8px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      .hero-kicker {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: var(--brass);
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 8px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(40px, 6vw, 62px);
+        letter-spacing: 0.16em;
+        color: var(--brass-bright);
+        line-height: 1;
+      }
+
+      .hero-sub {
+        margin: 0 auto;
+        max-width: 760px;
+        font-size: 15px;
+        color: var(--cream);
+        opacity: 0.9;
+      }
+
+      .nav-bar {
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        margin: 18px 0 28px;
+        padding: 8px 12px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(13, 23, 24, 0.92);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--brass);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      }
+
+      .nav-bar a {
+        color: var(--brass-bright);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border: 1px solid transparent;
+        transition: border-color 0.15s, background 0.15s;
+      }
+
+      .nav-bar a:hover {
+        border-color: var(--brass);
+        background: rgba(201, 164, 98, 0.16);
+      }
+
+      section {
+        margin-top: 38px;
+        padding: 26px 24px;
+        background: rgba(18, 32, 34, 0.88);
+        border: 1.5px solid var(--brass-soft);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      }
+
+      .sec-kicker {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        color: var(--brass);
+        text-transform: uppercase;
+      }
+
+      section h2 {
+        margin: 4px 0 14px;
+        font-family: var(--font-display);
+        font-size: 32px;
+        line-height: 1.1;
+        color: var(--cream);
+        border-bottom: 1px solid var(--brass-soft);
+        padding-bottom: 10px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+
+      .pillar-card {
+        padding: 16px;
+        background: rgba(12, 21, 22, 0.78);
+        border: 1px solid var(--brass-soft);
+        border-top: 3px solid var(--brass);
+      }
+
+      .pillar-card.crimson {
+        border-top-color: var(--crimson);
+      }
+
+      .pillar-card h3 {
+        margin: 0 0 6px;
+        font-family: var(--font-display);
+        font-size: 22px;
+        color: var(--brass-bright);
+      }
+
+      .pillar-card p {
+        margin: 0;
+        font-size: 13.5px;
+        opacity: 0.9;
+      }
+
+      /* Palette swatches */
+      .swatch-group-title {
+        margin: 18px 0 10px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brass-bright);
+      }
+
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 10px;
+      }
+
+      .swatch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        background: rgba(11, 20, 21, 0.85);
+        border: 1px solid var(--brass-soft);
+        cursor: pointer;
+        text-align: left;
+        color: var(--cream);
+        font-family: var(--font-ui);
+        transition: transform 0.12s, border-color 0.12s;
+      }
+
+      .swatch:hover {
+        transform: translateY(-2px);
+        border-color: var(--brass-bright);
+      }
+
+      .swatch-chip {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border: 1.5px solid rgba(239, 228, 206, 0.45);
+      }
+
+      .swatch-hex {
+        display: block;
+        font-weight: 800;
+        font-size: 13px;
+        color: var(--brass-bright);
+      }
+
+      .swatch-name {
+        display: block;
+        font-size: 11px;
+        opacity: 0.82;
+      }
+
+      /* Portraits & 1:1 token crop */
+      .portrait-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
+      .char-sheet {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 14px;
+        padding: 12px;
+        background: var(--cream);
+        color: var(--ink);
+        border: 2px solid var(--brass);
+        outline: 1px solid rgba(94, 67, 50, 0.35);
+        outline-offset: -4px;
+      }
+
+      .char-card-img {
+        width: 112px;
+        height: 140px;
+        object-fit: cover;
+        object-position: 50% 15%;
+        border: 1.5px solid var(--walnut);
+        display: block;
+      }
+
+      .char-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .char-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .char-file {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--walnut);
+      }
+
+      .char-token-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .token-preview {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        border: 3px solid var(--brass);
+        position: relative;
+        flex-shrink: 0;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+      }
+
+      .token-clip {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        display: block;
+      }
+
+      .token-clip::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.5px solid rgba(239, 228, 206, 0.92);
+      }
+
+      .token-clip img {
+        position: absolute;
+        width: 127.5%;
+        height: 157.5%;
+        left: -13.75%;
+        top: -12%;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .token-letter {
+        position: absolute;
+        right: -3px;
+        bottom: -3px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #0b1314;
+        color: #0b1314;
+        font-size: 11px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .char-codes {
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      .mini-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        vertical-align: middle;
+        border: 1px solid rgba(0, 0, 0, 0.4);
+        margin-right: 4px;
+      }
+
+      /* Gallery */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .gal-item {
+        margin: 0;
+        background: rgba(11, 20, 21, 0.9);
+        border: 1px solid var(--brass-soft);
+        overflow: hidden;
+        cursor: zoom-in;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.14s, border-color 0.14s;
+      }
+
+      .gal-item:hover {
+        transform: translateY(-3px);
+        border-color: var(--brass-bright);
+      }
+
+      .gal-item img {
+        width: 100%;
+        height: 310px;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+
+      .gal-item figcaption {
+        padding: 10px 12px;
+        font-size: 12px;
+        line-height: 1.38;
+        color: var(--cream);
+      }
+
+      .gal-tag {
+        display: inline-block;
+        margin-bottom: 4px;
+        padding: 2px 6px;
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(201, 164, 98, 0.2);
+        color: var(--brass-bright);
+      }
+
+      /* Prompts */
+      .prompt-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .prompt-box {
+        padding: 16px 18px;
+        background: rgba(11, 20, 21, 0.92);
+        border: 1px solid var(--brass);
+        border-left: 4px solid var(--brass-bright);
+      }
+
+      .prompt-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .prompt-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--brass-bright);
+      }
+
+      .prompt-spec {
+        font-size: 11.5px;
+        color: var(--cream);
+        opacity: 0.78;
+      }
+
+      .copy-btn {
+        padding: 7px 14px;
+        background: linear-gradient(180deg, #df4855 0%, var(--crimson) 100%);
+        border: 1px solid #f08a93;
+        color: var(--cream);
+        font-family: var(--font-ui);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .copy-btn:active {
+        transform: scale(0.96);
+      }
+
+      .prompt-code {
+        margin: 0;
+        padding: 12px 14px;
+        background: #091011;
+        border: 1px solid rgba(201, 164, 98, 0.24);
+        color: #f3ead8;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 12.5px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+
+      /* Rules & forbidden */
+      .rules-two {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
+      .rule-list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13.5px;
+      }
+
+      .rule-list li {
+        margin-bottom: 8px;
+      }
+
+      .forbidden-box {
+        padding: 16px 18px;
+        background: rgba(64, 22, 28, 0.45);
+        border: 1px solid rgba(200, 50, 63, 0.65);
+      }
+
+      .ok-box {
+        padding: 16px 18px;
+        background: rgba(25, 58, 52, 0.45);
+        border: 1px solid rgba(103, 213, 181, 0.5);
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 13, 14, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+        padding: 24px;
+        z-index: 100;
+        cursor: zoom-out;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: min(92vw, 900px);
+        max-height: 82vh;
+        border: 2px solid var(--brass);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      }
+
+      .lightbox-cap {
+        color: var(--brass-bright);
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 16px;
+        background: #132122;
+        border: 1.5px solid var(--brass-bright);
+        color: var(--brass-bright);
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 0.2s, transform 0.2s;
+        z-index: 200;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-kicker">MURDOKU · ОФИЦИАЛЬНЫЙ АРТ-БУК И СТАЙЛ-БИБЛИЯ</div>
+        <h1>MURDOKU</h1>
+        <p class="hero-sub">
+          <strong>«Бархатный Ар-Деко макет»</strong> — глубокий изумрудно-бархатный стол с
+          тонкой латунной геометрией 1920-х, тёплый цветной 2.5D-макет здания в разрезе,
+          выразительные гуашные портреты в духе <em>Overboard!</em> и строго зарезервированный
+          алый сургуч исключительно для дедукции и вердикта.
+        </p>
+      </header>
+
+      <nav class="nav-bar">
+        <a href="#direction">Стиль</a>
+        <a href="#palette">Палитра HEX</a>
+        <a href="#portraits">Портреты и жетоны</a>
+        <a href="#gallery">Референсы и экраны</a>
+        <a href="#prompts">Промпт-шаблоны</a>
+        <a href="#rules">Техспеки и запреты</a>
+      </nav>
+
+      <!-- 1. Direction -->
+      <section id="direction">
+        <div class="sec-kicker">01 · ВИЗУАЛЬНОЕ НАПРАВЛЕНИЕ</div>
+        <h2>Три столпа стиля</h2>
+        <div class="grid-3">
+          <div class="pillar-card">
+            <h3>Бархат и латунь Ар-Деко</h3>
+            <p>
+              Тёмный бархатный фон <code>#132122</code> с двойными ступенчатыми рамками матовой
+              латуни <code>#C9A462</code> идеально ложится в тёмную тему Telegram и VK Mini Apps,
+              создавая дорогую оправу для цветной карты.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3>Кукольный макет 90° сверху</h3>
+            <p>
+              Строгий ортографический вид сверху: толстые срезанные стены из тёмного ореха
+              <code>#5E4332</code>, контрастные полы комнат и читаемые за 0.3 сек силуэты мебели с
+              короткой тенью вниз-вправо.
+            </p>
+          </div>
+          <div class="pillar-card crimson">
+            <h3>Зарезервированный алый сургуч</h3>
+            <p>
+              Алый <code>#C8323F</code> запрещён в обычном декоре. Он появляется ТОЛЬКО в 3 ролях:
+              крестики <code>✕</code>, кольца вещдоков на полу и кульминация (печать «ВЕРДИКТ» +
+              алая нить Доски улик).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Palette -->
+      <section id="palette">
+        <div class="sec-kicker">02 · ЦВЕТОВАЯ ПАЛИТРА (КЛИК — СКОПИРОВАТЬ HEX)</div>
+        <h2>База, комнаты Сезона 1 и бытовые Daily</h2>
+
+        <div class="swatch-group-title">Основная оболочка и акценты</div>
+        <div class="swatch-grid" id="core-swatches"></div>
+
+        <div class="swatch-group-title">Полы комнат — Сезон 1 («Гранд-Отель Мираж»)</div>
+        <div class="swatch-grid" id="hotel-swatches"></div>
+
+        <div class="swatch-group-title">Дополнительные тёплые полы — Бытовые Daily (кофейня, пекарня, офис)</div>
+        <div class="swatch-grid" id="daily-swatches"></div>
+      </section>
+
+      <!-- 3. Portraits -->
+      <section id="portraits">
+        <div class="sec-kicker">03 · ЭТАЛОННЫЕ ПЕРСОНАЖИ СЕЗОНА 1</div>
+        <h2>Портреты 4:5 и 1:1 кроп круглых жетонов</h2>
+        <p style="margin-top: 0; opacity: 0.85; font-size: 13.5px">
+          Все новые персонажи кампаний и Daily генерируются строго в этой линии и плоской гуашной
+          лепке. Справа от каждого портрета — точный живой превью-жетон (кроп
+          <code>width: 127.5% · top: -12%</code> + кремовая внутренняя кромка <code>#EFE4CE</code>).
+        </p>
+        <div class="portrait-grid" id="portrait-grid"></div>
+      </section>
+
+      <!-- 4. Gallery -->
+      <section id="gallery">
+        <div class="sec-kicker">04 · ВИЗУАЛЬНЫЕ ЯКОРЯ И ЖИВОЙ БИЛД</div>
+        <h2>Утверждённые референсы и экраны игры</h2>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <!-- 5. Prompt Templates -->
+      <section id="prompts">
+        <div class="sec-kicker">05 · ГЕНЕРАЦИЯ НОВЫХ АССЕТОВ</div>
+        <h2>Готовые промпт-шаблоны для спрайтов и артов</h2>
+        <div class="prompt-list" id="prompt-list"></div>
+      </section>
+
+      <!-- 6. Tech Specs & Forbidden -->
+      <section id="rules">
+        <div class="sec-kicker">06 · ПРАВИЛА ПРОДАКШЕНА</div>
+        <h2>Технические требования и строгие запреты</h2>
+        <div class="rules-two">
+          <div class="ok-box">
+            <h3 style="margin-top: 0; font-family: var(--font-display); font-size: 24px; color: #67d5b5">
+              Обязательно соблюдать
+            </h3>
+            <ul class="rule-list">
+              <li>
+                <strong>Портреты:</strong> экспорт <code>256×320 WebP (quality=85)</code>, целевой
+                вес <code>8–12 КБ</code>; запас над головой ~12%, чтобы идеально ложилось в
+                круговой кроп жетона.
+              </li>
+              <li>
+                <strong>Мебель на карте:</strong> строгий вид сверху 90°, вписана в клетку 100×100 с
+                полем 10%; проходимая мебель (кресло, диван) визуально мягче блокирующей (стол,
+                рояль, растение, стойка).
+              </li>
+              <li>
+                <strong>Контраст узора пола:</strong> ≤ 15% внутри комнаты, чтобы крестики
+                <code>✕</code> и круглые жетоны считывались мгновенно даже на сетке 9×9.
+              </li>
+              <li>
+                <strong>Шрифты:</strong> <code>Cormorant Garamond</code> (заголовки Ар-Деко) +
+                <code>Manrope</code> (улики, UI, жирные бордовые ключевые слова в показаниях).
+              </li>
+            </ul>
+          </div>
+          <div class="forbidden-box">
+            <h3 style="margin-top: 0; font-family: var(--font-display); font-size: 24px; color: #f0606d">
+              Строго запрещено
+            </h3>
+            <ul class="rule-list">
+              <li>Никакого фотореализма, 3D-пластика и глянцевого «казуального» рендера.</li>
+              <li>Никаких сухих чёрно-белых газетных набросков и монохромных чертежей без цвета комнат.</li>
+              <li>Никакой холодной синьки (blueprint blue) и стерильно-белых фонов <code>#FFFFFF</code>.</li>
+              <li>Никаких системных эмодзи вместо кастомных латунных иконок и вещдоков.</li>
+              <li>Никаких иконок вещдоков поверх портретов персонажей (улики выделяются жирным бордовым в тексте и лежат на полу плана).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-cap" id="lb-cap"></div>
+    </div>
+
+    <div class="toast" id="toast">Скопировано!</div>
+
+    <script>
+      const CORE_SWATCHES = [
+        { hex: '#132122', name: 'Бархат стола (фон)' },
+        { hex: '#0D1718', name: 'Глубокая тень' },
+        { hex: '#C9A462', name: 'Матовая латунь' },
+        { hex: '#E2C382', name: 'Светлая латунь' },
+        { hex: '#EFE4CE', name: 'Крем карточек' },
+        { hex: '#5E4332', name: 'Орех стен' },
+        { hex: '#1B2022', name: 'Чернила текста' },
+        { hex: '#C8323F', name: 'Алый сургуч (строго 3 роли)' },
+      ];
+
+      const HOTEL_SWATCHES = [
+        { hex: '#1F534C', name: 'Изумрудный лаундж' },
+        { hex: '#6B2732', name: 'Винный бар' },
+        { hex: '#BA8E4E', name: 'Обеденный зал (охра)' },
+        { hex: '#E6D9BE', name: 'Мраморный холл' },
+        { hex: '#214663', name: 'Ночной синий салон' },
+        { hex: '#9D744A', name: 'Тёплый паркет' },
+      ];
+
+      const DAILY_SWATCHES = [
+        { hex: '#B56C52', name: 'Терракота (кофейня)' },
+        { hex: '#3E757A', name: 'Мягкая бирюза (веранда)' },
+        { hex: '#C99D5C', name: 'Медовый дуб (пекарня)' },
+        { hex: '#E6D9BE', name: 'Светлая плитка (приёмная)' },
+      ];
+
+      const PORTRAITS = [
+        {
+          name: 'Клара',
+          initial: 'К',
+          file: 'clara.webp',
+          src: '../../public/assets/portraits/clara.webp',
+          bg: '#1F4E46',
+          ring: '#67D5B5',
+        },
+        {
+          name: 'Шеф Анри',
+          initial: 'А',
+          file: 'chef_henri.webp',
+          src: '../../public/assets/portraits/chef_henri.webp',
+          bg: '#7D4834',
+          ring: '#FF9E6D',
+        },
+        {
+          name: 'Беатрис',
+          initial: 'Б',
+          file: 'lady_beatrice.webp',
+          src: '../../public/assets/portraits/lady_beatrice.webp',
+          bg: '#5A2431',
+          ring: '#E88DA4',
+        },
+        {
+          name: 'Эшби',
+          initial: 'Э',
+          file: 'lord_ashby.webp',
+          src: '../../public/assets/portraits/lord_ashby.webp',
+          bg: '#9E7840',
+          ring: '#F3C969',
+        },
+        {
+          name: 'Док Моро',
+          initial: 'М',
+          file: 'dr_moreau.webp',
+          src: '../../public/assets/portraits/dr_moreau.webp',
+          bg: '#3F5A45',
+          ring: '#A8DC78',
+        },
+        {
+          name: 'Барон Виктор',
+          initial: 'Ж',
+          file: 'baron_viktor.webp',
+          src: '../../public/assets/portraits/baron_viktor.webp',
+          bg: '#214663',
+          ring: '#90C2FF',
+        },
+      ];
+
+      const GALLERY = [
+        {
+          tag: 'Эталон 6×6',
+          src: '../refs/r3-velvet-checks/gen-1030a6b2.jpg',
+          cap: 'Концепт Сезона 1 («Гранд-Отель Мираж»): бархат, латунь, 4 цветные комнаты, вещдоки в алых кольцах',
+        },
+        {
+          tag: 'Эталон Daily',
+          src: '../refs/r3-velvet-checks/gen-fb6e6136.jpg',
+          cap: 'Адаптация под бытовое Daily-дело («Кофейня и пекарня») в той же бархатно-латунной оправе',
+        },
+        {
+          tag: 'Стресс-тест 9×9',
+          src: '../refs/r3-velvet-checks/gen-71df6c60.jpg',
+          cap: 'Большой план 9×9 («Оперный театр»): читаемость 6 комнат, силуэтов мебели и X на мобильном',
+        },
+        {
+          tag: 'Живой UI · Свёрнуто',
+          src: '../captures/mech-M02-M03/collapsed/frame_000.png',
+          cap: 'Утверждённый экран: 2 симметричных ряда крупных жетонов 1:1 + 5-кнопочная нижняя панель',
+        },
+        {
+          tag: 'Живой UI · Допрос',
+          src: '../captures/mech-M02-M03/expanded/frame_000.png',
+          cap: 'Открытая кремовая карточка допроса с угловым крестиком ✕ и жирными бордовыми уликами в тексте',
+        },
+        {
+          tag: 'Живой UI · Вердикт',
+          src: '../captures/ui-concepts/verdict/frame_000.png',
+          cap: 'Симметричная раскладка портретов обвинения (3+2 по центру, 2×2 для 4, 3×2 для 6)',
+        },
+        {
+          tag: 'Живой UI · Комикс',
+          src: '../captures/mech-M04/comic/frame_000.png',
+          cap: 'Комикс-вступление CS01: короткие кадры ≤ 3 строк + пропуск в 1 тап',
+        },
+        {
+          tag: 'Живой UI · Доска улик',
+          src: '../captures/mech-M04/board/frame_000.png',
+          cap: 'Интерактивная Доска улик с латунными булавками и натяжением алой нити',
+        },
+      ];
+
+      const PROMPTS = [
+        {
+          title: '1. Портрет подозреваемого (4:5 · 256×320 WebP)',
+          spec: 'Для новых персонажей Сезона 1–2 и современных героев Daily (под кроп жетонов 127.5% / -12%)',
+          text: `Stylized 2D editorial mystery game character portrait in the style of Overboard! and 1920s Art Deco gouache book illustration. [ОПИСАНИЕ ПЕРСОНАЖА: возраст, эпоха/профессия, характерный силуэт, выражение лица, одежда]. Head-and-shoulders bust centered vertically with generous top headroom (top of head ~12% from top edge, shoulders filling lower third) so it crops cleanly into both a 4:5 card and a circular close-up token. Clean dark ink outlines (#1B2022), warm soft cel-shaded gouache colors, expressive eyes, zero photorealism, zero 3D render look, zero text or badges. Flat softly vignetted solid [ЦВЕТ ФОНА + HEX, напр. muted emerald #1F4E46] studio background.`,
+        },
+        {
+          title: '2. Вещдок / предмет-улика на пол (1:1 · 256×256)',
+          spec: 'Бокал, монокль, ключ, роза, бинокль, чашка латте, письмо — читаемо на 44px в алом кольце',
+          text: `Stylized 2D mystery game item icon of [ПРЕДМЕТ: напр. spilled crystal champagne coupe / ornate gold monocle on chain / brass hotel key #14 / ceramic espresso cup with spill], slight 3/4 top-down angle, bold clean dark ink outline (#1B2022), rich warm matte brass (#C9A462), cream (#EFE4CE), and enameled highlights in 1920s Art Deco editorial gouache style. Centered object with clear silhouette readable at 44px on mobile. Isolated on solid flat deep emerald-charcoal background (#132122) with zero text, zero frame, zero photorealism, zero emoji look.`,
+        },
+        {
+          title: '3. Мебель и реквизит на карту (1:1 · строго сверху 90°)',
+          spec: 'Кресло, диван, рояль, стол, барная стойка, витрина кофейни, растение — строго в клетке 100×100',
+          text: `Strict 90-degree orthographic top-down 2D game tile sprite of [МЕБЕЛЬ: напр. Art Deco velvet armchair / mahogany grand piano / round marble cafe table / brass bar counter with stools / potted palm], matching a warm miniature architectural dollhouse diorama in 1920s Art Deco style. Clean dark ink outlines (#231812), rich walnut wood (#5E4332), matte brass accents (#C9A462), soft stylized shading, subtle short drop shadow bottom-right, strictly centered inside a square tile with 10% margin. Zero perspective distortion, zero text, isolated on solid flat neutral background for clean cutout.`,
+        },
+        {
+          title: '4. Кадр комикс-катсцены CS01–CS05 (16:9 или 4:3)',
+          spec: 'Иллюстрация без бабблов и текста — реплики накладываются поверх игровым UI',
+          text: `1920s Art Deco detective graphic novel panel in the style of Overboard! meets Agatha Christie Grand Hotel noir. [СЦЕНА: напр. Detective Arthur Blackwell in trench coat entering Grand Hotel Mirage lobby during rainstorm, brass chandelier casting warm amber light on emerald carpet]. Clean expressive dark ink linework (#1B2022), rich flat-gouache color palette dominated by deep emerald (#132122), warm amber/ochre (#C9A462, #BA8E4E), walnut (#5E4332), and a single focal crimson accent (#C8323F) on [ФОКУСНАЯ УЛИКА]. Zero speech bubbles, zero text inside image.`,
+        },
+        {
+          title: '5. Новая локация для Daily или Сезона 2 (9:16 макет)',
+          spec: 'Бытовая кофейня, пекарня, ночной экспресс, оперный театр — внутри тёмно-бархатной рамки',
+          text: `Vertical 9:16 mobile mystery puzzle game concept screen in 1920s Art Deco editorial gouache style. Deep emerald-charcoal velvet backdrop (#132122) with thin matte brass Art Deco stepped double border (#C9A462). Center: strict 90-degree top-down cutaway architectural floorplan of [ЛОКАЦИЯ: напр. cozy modern coffee shop and bakery / luxury 1920s night express train / Art Deco opera house] divided into 4–5 distinct warm color-coded rooms with thick walnut walls (#5E4332) and readable top-down furniture. Crimson (#C8323F) reserved strictly for deduction X marks, glowing evidence rings on empty tiles, and a round wax seal button at bottom. Clean stylized illustration, zero photorealism, zero readable gibberish text.`,
+        },
+      ];
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      async function copyText(str, label) {
+        try {
+          await navigator.clipboard.writeText(str);
+          showToast(`Скопировано: ${label}`);
+        } catch {
+          showToast('Выдели текст вручную для копирования');
+        }
+      }
+
+      function renderSwatches(targetId, list) {
+        const root = document.getElementById(targetId);
+        list.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch';
+          btn.innerHTML = `<span class="swatch-chip" style="background:${s.hex}"></span><span><span class="swatch-hex">${s.hex}</span><span class="swatch-name">${s.name}</span></span>`;
+          btn.onclick = () => copyText(s.hex, s.hex);
+          root.appendChild(btn);
+        });
+      }
+
+      renderSwatches('core-swatches', CORE_SWATCHES);
+      renderSwatches('hotel-swatches', HOTEL_SWATCHES);
+      renderSwatches('daily-swatches', DAILY_SWATCHES);
+
+      const pGrid = document.getElementById('portrait-grid');
+      PORTRAITS.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'char-sheet';
+        card.innerHTML = `
+          <img class="char-card-img" src="${p.src}" alt="${p.name}" style="background:${p.bg}" />
+          <div class="char-info">
+            <div>
+              <h3 class="char-name">${p.name}</h3>
+              <div class="char-file">public/assets/portraits/${p.file}</div>
+            </div>
+            <div class="char-token-row">
+              <div class="token-preview" style="border-color:${p.ring};background:${p.bg}">
+                <span class="token-clip"><img src="${p.src}" alt="${p.name} жетон" /></span>
+                <span class="token-letter" style="background:${p.ring}">${p.initial}</span>
+              </div>
+              <div class="char-codes">
+                <div><span class="mini-dot" style="background:${p.bg}"></span>Фон: <b>${p.bg}</b></div>
+                <div><span class="mini-dot" style="background:${p.ring}"></span>Ободок: <b>${p.ring}</b></div>
+                <div>Буква: <b>${p.initial}</b> · 256×320 WebP</div>
+              </div>
+            </div>
+          </div>
+        `;
+        pGrid.appendChild(card);
+      });
+
+      const gGrid = document.getElementById('gallery-grid');
+      GALLERY.forEach((g) => {
+        const fig = document.createElement('figure');
+        fig.className = 'gal-item';
+        fig.innerHTML = `
+          <img src="${g.src}" alt="${g.tag}" />
+          <figcaption><span class="gal-tag">${g.tag}</span><br />${g.cap}</figcaption>
+        `;
+        fig.onclick = () => {
+          document.getElementById('lb-img').src = g.src;
+          document.getElementById('lb-cap').textContent = `${g.tag} — ${g.cap}`;
+          document.getElementById('lightbox').classList.add('open');
+        };
+        gGrid.appendChild(fig);
+      });
+
+      const prList = document.getElementById('prompt-list');
+      PROMPTS.forEach((pr, idx) => {
+        const box = document.createElement('div');
+        box.className = 'prompt-box';
+        box.innerHTML = `
+          <div class="prompt-head">
+            <div>
+              <div class="prompt-title">${pr.title}</div>
+              <div class="prompt-spec">${pr.spec}</div>
+            </div>
+            <button type="button" class="copy-btn" data-idx="${idx}">Скопировать промпт</button>
+          </div>
+          <pre class="prompt-code"></pre>
+        `;
+        box.querySelector('.prompt-code').textContent = pr.text;
+        box.querySelector('.copy-btn').onclick = () => copyText(pr.text, pr.title);
+        prList.appendChild(box);
+      });
+    </script>
+  </body>
+</html>
