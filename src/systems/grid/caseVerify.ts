@@ -64,6 +64,8 @@ export function satisfiesUnaryConstraint(
       });
     case 'adjacent_to_window':
       return floorplan.windows.some((w) => w.r === r && w.c === c);
+    case 'not_adjacent_to_window':
+      return !floorplan.windows.some((w) => w.r === r && w.c === c);
     case 'on_or_adjacent_evidence':
       return floorplan.evidence.some(
         (ev) =>

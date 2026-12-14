@@ -3,17 +3,17 @@ import type { CaseDef } from '../../../systems/grid/types';
 export const M01_CASES: CaseDef[] = [
   {
     id: 's01_c01_lobby',
-    title: 'Дело #01 · Выстрел в лобби',
-    subtitle: 'Разминка 5×5 · Классический Murdoku',
+    title: 'Дело #01 · Тёмная минута в «Мираже»',
+    subtitle: 'Разминка 5×5 · Гранд-Отель «Мираж»',
     intro:
-      'В Гранд-Отеле «Мираж» погас свет. Когда люстры вспыхнули вновь, Барон Виктор лежал бездыханным. Расставь всех пятерых по плану (по 1 человеку в каждом ряду и столбце) — убийца был с Бароном в одной комнате наедине.',
+      '22:15. На благотворительном вечере в «Мираже» кто-то дёрнул рубильник. Через сорок секунд люстры вспыхнули — Барон Виктор лежал мёртвым в Винном баре. Инспектор Гроувз записал показания гостей: восстанови, кто где был в момент выстрела (по 1 человеку в каждом ряду и столбце). Убийца находился в комнате с Бароном наедине.',
     floorplan: {
       size: 5,
       rooms: {
-        lounge: { id: 'lounge', name: 'Изумрудный лаундж', theme: 'emerald' },
-        bar: { id: 'bar', name: 'Винный бар', theme: 'burgundy' },
-        dining: { id: 'dining', name: 'Обеденный зал', theme: 'ochre' },
-        hall: { id: 'hall', name: 'Мраморный холл', theme: 'cream' },
+        lounge: { id: 'lounge', name: 'ЛАУНДЖ', theme: 'emerald' },
+        bar: { id: 'bar', name: 'БАР', theme: 'burgundy' },
+        dining: { id: 'dining', name: 'ЗАЛ', theme: 'ochre' },
+        hall: { id: 'hall', name: 'ХОЛЛ', theme: 'cream' },
       },
       roomGrid: [
         ['lounge', 'lounge', 'lounge', 'bar', 'bar'],
@@ -55,7 +55,7 @@ export const M01_CASES: CaseDef[] = [
         accent: '#1F4E46',
         ringColor: '#67D5B5',
         evidenceKind: 'champagne',
-        clue: '«Я сидела в мягком кресле в Изумрудном лаундже — прямо над моим пролитым бокалом.»',
+        clue: '«Когда погас свет, кто-то в панике смахнул мой бокал! Сама я никуда не бегала — как сидела в кресле в Лаундже, так и осталась.»',
         constraints: [
           { type: 'in_room', roomId: 'lounge' },
           { type: 'on_furniture', kind: 'armchair' },
@@ -68,10 +68,11 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/chef_henri.webp',
         accent: '#7D4834',
         ringColor: '#FF9E6D',
-        clue: '«Я заглянул в Винный бар и стоял прямо у окна — проверял поставки.»',
+        clue: '«На кухне нечем дышать — я вышел к окну подышать ночным воздухом. В Лаундж и Обеденный зал я в тот вечер даже не заглядывал.»',
         constraints: [
-          { type: 'in_room', roomId: 'bar' },
           { type: 'adjacent_to_window' },
+          { type: 'not_in_room', roomId: 'lounge' },
+          { type: 'not_in_room', roomId: 'dining' },
         ],
       },
       {
@@ -81,7 +82,7 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/lady_beatrice.webp',
         accent: '#5A2431',
         ringColor: '#E88DA4',
-        clue: '«Ноги уже не те — я отдыхала на диване в Обеденном зале.»',
+        clue: '«В моём возрасте в потёмках не гуляют, инспектор. Я спокойно отдыхала на диване в Обеденном зале.»',
         constraints: [
           { type: 'in_room', roomId: 'dining' },
           { type: 'on_furniture', kind: 'sofa' },
@@ -94,7 +95,7 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/lord_ashby.webp',
         accent: '#9E7840',
         ringColor: '#F3C969',
-        clue: '«Я был в одной комнате с Леди Беатрис, строго южнее её дивана.»',
+        clue: '«Я слышал, как в темноте чертыхалась Леди Беатрис — мы были в одном зале, но её диван оставался севернее меня (выше по плану).»',
         constraints: [
           { type: 'same_room_as', targetId: 'beatrice' },
           { type: 'south_of', targetId: 'beatrice' },
@@ -108,7 +109,7 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/baron_viktor.webp',
         accent: '#214663',
         ringColor: '#90C2FF',
-        clue: 'ЖЕРТВА: тело Барона нашли в Винном баре наедине с убийцей.',
+        clue: 'ОСМОТР ТЕЛА: Барон погиб в Винном баре. В момент убийства в комнате с ним был ровно один человек.',
         constraints: [
           { type: 'in_room', roomId: 'bar' },
           { type: 'alone_with_killer' },
@@ -118,17 +119,17 @@ export const M01_CASES: CaseDef[] = [
   },
   {
     id: 's01_c02_dinner',
-    title: 'Дело #02 · Полуночный коктейль',
-    subtitle: 'Дело 6×6 · Вещдоки и логические связки',
+    title: 'Дело #02 · Полуночный тост',
+    subtitle: 'Дело 6×6 · Цепочка дедукции без подсказок в лоб',
     intro:
-      'Полночь в «Мираже». На полу остались пролитый бокал и золотой монокль. Сопоставь все 6 алиби — убийца остался наедине с Бароном в одной комнате.',
+      'Полночь. За ужином Барон Виктор пригрозил обнародовать старые долги гостей. Через десять минут раздался звон хрусталя и глухой удар. На полу остались пролитый бокал и золотой монокль. Сложи все шесть показаний воедино — каждое из них правдиво, и только одно лицо осталось наедине с жертвой.',
     floorplan: {
       size: 6,
       rooms: {
-        lounge: { id: 'lounge', name: 'Изумрудный лаундж', theme: 'emerald' },
-        bar: { id: 'bar', name: 'Винный бар', theme: 'burgundy' },
-        dining: { id: 'dining', name: 'Обеденный зал', theme: 'ochre' },
-        hall: { id: 'hall', name: 'Мраморный холл', theme: 'cream' },
+        lounge: { id: 'lounge', name: 'ЛАУНДЖ', theme: 'emerald' },
+        bar: { id: 'bar', name: 'БАР', theme: 'burgundy' },
+        dining: { id: 'dining', name: 'ЗАЛ', theme: 'ochre' },
+        hall: { id: 'hall', name: 'ХОЛЛ', theme: 'cream' },
       },
       roomGrid: [
         ['lounge', 'lounge', 'lounge', 'bar', 'bar', 'bar'],
@@ -177,17 +178,30 @@ export const M01_CASES: CaseDef[] = [
     },
     suspects: [
       {
+        id: 'moreau',
+        name: 'Док Моро',
+        initial: 'М',
+        portrait: './assets/portraits/dr_moreau.webp',
+        accent: '#3F5A45',
+        ringColor: '#A8DC78',
+        clue: '«У меня скверная простуда — от окон я держусь подальше! Весь вечер просидел в кресле в Изумрудном лаундже.»',
+        constraints: [
+          { type: 'in_room', roomId: 'lounge' },
+          { type: 'on_furniture', kind: 'armchair' },
+          { type: 'not_adjacent_to_window' },
+        ],
+      },
+      {
         id: 'henri',
         name: 'Шеф Анри',
         initial: 'А',
         portrait: './assets/portraits/chef_henri.webp',
         accent: '#7D4834',
         ringColor: '#FF9E6D',
-        clue: '«Я был один в Винном баре и смотрел в восточное окно (справа).»',
+        clue: '«Я зашёл в Винный бар и стоял у окна, любуясь дождём. В баре кроме меня не было ни единой души.»',
         constraints: [
           { type: 'in_room', roomId: 'bar' },
           { type: 'adjacent_to_window' },
-          { type: 'in_col', col: 5 },
           { type: 'alone_in_room' },
         ],
       },
@@ -198,27 +212,11 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/lord_ashby.webp',
         accent: '#9E7840',
         ringColor: '#F3C969',
-        clue: '«Я ужинал один в Обеденном зале — сидел у южного окна (внизу) между столами.»',
+        clue: '«Я не выношу сплетен — стоял у окна в Обеденном зале в полном одиночестве.»',
         constraints: [
           { type: 'in_room', roomId: 'dining' },
           { type: 'adjacent_to_window' },
-          { type: 'in_row', row: 5 },
           { type: 'alone_in_room' },
-        ],
-      },
-      {
-        id: 'moreau',
-        name: 'Док Моро',
-        initial: 'М',
-        portrait: './assets/portraits/dr_moreau.webp',
-        accent: '#3F5A45',
-        ringColor: '#A8DC78',
-        clue: '«Я сидел в угловом кресле Изумрудного лаунджа, но НЕ у окна.»',
-        constraints: [
-          { type: 'in_room', roomId: 'lounge' },
-          { type: 'on_furniture', kind: 'armchair' },
-          { type: 'in_col', col: 0 },
-          { type: 'in_row', row: 0 },
         ],
       },
       {
@@ -229,11 +227,10 @@ export const M01_CASES: CaseDef[] = [
         accent: '#1F4E46',
         ringColor: '#67D5B5',
         evidenceKind: 'champagne',
-        clue: '«Я была в Изумрудном лаундже рядом со своим пролитым бокалом (строго южнее него).»',
+        clue: '«Бокал выскользнул из рук прямо в Изумрудном лаундже — я едва успела отступить на соседнюю клетку (или осталась рядом с осколками).»',
         constraints: [
           { type: 'in_room', roomId: 'lounge' },
           { type: 'on_or_adjacent_evidence', kind: 'champagne' },
-          { type: 'south_of', targetId: 'henri' },
         ],
       },
       {
@@ -244,11 +241,10 @@ export const M01_CASES: CaseDef[] = [
         accent: '#5A2431',
         ringColor: '#E88DA4',
         evidenceKind: 'monocle',
-        clue: '«Мой монокль выпал у бара — я стояла прямо под ним (на клетку южнее), уже в Мраморном холле.»',
+        clue: '«От звона стекла я вздрогнула и уронила монокль на пороге Бара — сама я уже шагнула в Мраморный холл, прямо рядом с ним.»',
         constraints: [
           { type: 'in_room', roomId: 'hall' },
           { type: 'on_or_adjacent_evidence', kind: 'monocle' },
-          { type: 'in_col', col: 4 },
         ],
       },
       {
@@ -259,7 +255,7 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/baron_viktor.webp',
         accent: '#214663',
         ringColor: '#90C2FF',
-        clue: 'ЖЕРТВА: Барон остался наедине с убийцей в одной из комнат.',
+        clue: 'ОСМОТР ТЕЛА: Барон Виктор погиб в одной из комнат — в тот миг наедине с ним находился только убийца.',
         constraints: [{ type: 'alone_with_killer' }],
       },
     ],

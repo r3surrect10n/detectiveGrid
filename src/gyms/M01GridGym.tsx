@@ -29,6 +29,7 @@ export function M01GridGym({ platform, initialCaseIdx = 0 }: M01GridGymProps) {
   const [tuning, setTuning] = useState<GridTuning>({ ...defaultTuning });
   const [showTuning, setShowTuning] = useState(false);
   const [showAllClues, setShowAllClues] = useState(false);
+  const [showBriefing, setShowBriefing] = useState(true);
   const [board, setBoard] = useState(() => createBoardState());
   const [activeSlot, setActiveSlot] = useState<'x' | string>(currentCase.suspects[0].id);
   const [inspectedId, setInspectedId] = useState<string>(currentCase.suspects[0].id);
@@ -76,6 +77,7 @@ export function M01GridGym({ platform, initialCaseIdx = 0 }: M01GridGymProps) {
     setInspectedId(next.suspects[0].id);
     setCheckedClues({});
     setVerdictResult(null);
+    setShowBriefing(true);
     playSound('select');
   };
 
@@ -277,18 +279,26 @@ export function M01GridGym({ platform, initialCaseIdx = 0 }: M01GridGymProps) {
           <button
             type="button"
             className="mini-btn"
+            onClick={() => setShowBriefing(true)}
+            title="Открыть завязку дела"
+          >
+            Досье
+          </button>
+          <button
+            type="button"
+            className="mini-btn"
             disabled={board.history.length === 0}
             onClick={handleUndo}
             title="Отменить ход (Ctrl+Z)"
           >
-            ↶ Отмена
+            ↶
           </button>
           <button
             type="button"
             className={`mini-btn ${showAllClues ? 'active' : ''}`}
             onClick={() => setShowAllClues((v) => !v)}
           >
-            Улики ({totalSuspects})
+            Показания ({totalSuspects})
           </button>
           <button type="button" className="mini-btn" onClick={resetCase} title="Сбросить (R)">
             ↺
@@ -484,6 +494,31 @@ export function M01GridGym({ platform, initialCaseIdx = 0 }: M01GridGymProps) {
           </button>
         </div>
       </section>
+
+      {showBriefing && (
+        <div className="stamp-overlay" onClick={() => setShowBriefing(false)}>
+          <div className="briefing-card" onClick={(e) => e.stopPropagation()}>
+            <div className="briefing-kicker">МАТЕРИАЛЫ ДЕЛА · ГРАНД-ОТЕЛЬ «МИРАЖ»</div>
+            <h2 className="briefing-title">{currentCase.title}</h2>
+            <p className="briefing-body">{currentCase.intro}</p>
+            <div className="briefing-rules">
+              <span>• По 1 человеку в каждом ряду и столбце</span>
+              <span>• На кресло и диван встать можно, на стол и растение — нет</span>
+              <span>• Все показания правдивы; убийца был наедине с жертвой</span>
+            </div>
+            <button
+              type="button"
+              className="briefing-start-btn"
+              onClick={() => {
+                setShowBriefing(false);
+                playSound('select');
+              }}
+            >
+              Начать расследование →
+            </button>
+          </div>
+        </div>
+      )}
 
       {verdictResult && (
         <div className="stamp-overlay" onClick={() => setVerdictResult(null)}>

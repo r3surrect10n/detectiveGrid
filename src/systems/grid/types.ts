@@ -9,6 +9,7 @@ export type ClueConstraint =
   | { type: 'empty_floor' }
   | { type: 'adjacent_to_furniture'; kind: FurnitureKind }
   | { type: 'adjacent_to_window' }
+  | { type: 'not_adjacent_to_window' }
   | { type: 'on_or_adjacent_evidence'; kind: EvidenceKind }
   | { type: 'in_row'; row: number }
   | { type: 'in_col'; col: number }
