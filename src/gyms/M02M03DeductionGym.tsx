@@ -14,7 +14,7 @@ import {
   toggleManualXAt,
   undoBoard,
 } from '../systems/grid/gridState';
-import type { GridTuning } from '../systems/grid/types';
+import type { CaseDef, GridTuning } from '../systems/grid/types';
 import { computeSmartHint, type SmartHint } from '../systems/solver/smartHint';
 import {
   evaluateAccusation,
@@ -41,15 +41,23 @@ interface M02M03DeductionGymProps {
   platform: PlatformBridge;
   initialCaseIdx?: number;
   initialState?: string | null;
+  externalCase?: CaseDef;
+  onSolved?: (result: VerdictEvaluation, hintsUsed: number, wrongVerdicts: number) => void;
+  onBack?: () => void;
+  onSwitchGym?: (gym: 'M02' | 'M04' | 'M07') => void;
 }
 
 export function M02M03DeductionGym({
   platform,
   initialCaseIdx = 0,
   initialState = null,
+  externalCase,
+  onSolved,
+  onBack,
+  onSwitchGym,
 }: M02M03DeductionGymProps) {
   const [caseIdx, setCaseIdx] = useState(initialCaseIdx);
-  const currentCase = M01_CASES[caseIdx];
+  const currentCase = externalCase ?? M01_CASES[caseIdx];
 
   const [tuning, setTuning] = useState<GridTuning>({ ...defaultGridTuning });
   const [showTuning, setShowTuning] = useState(false);
@@ -248,6 +256,8 @@ export function M02M03DeductionGym({
     );
     if (!result.ok) {
       setWrongVerdicts((w) => w + 1);
+    } else {
+      onSolved?.(result, hintsUsed, wrongVerdicts);
     }
     setShowAccusation(false);
     setVerdictEval(result);
@@ -331,14 +341,28 @@ export function M02M03DeductionGym({
       <div className="deco-corners" aria-hidden="true" />
 
       <header className="deco-header">
-        <button
-          type="button"
-          className={`icon-btn ${showTuning ? 'active' : ''}`}
-          title="Настройки гима (Tab)"
-          onClick={() => setShowTuning((v) => !v)}
-        >
-          ⚙
-        </button>
+        {onBack ? (
+          <button
+            type="button"
+            className="icon-btn"
+            title="Назад к Daily"
+            onClick={() => {
+              playSound('clear');
+              onBack();
+            }}
+          >
+            ← Назад
+          </button>
+        ) : (
+          <button
+            type="button"
+            className={`icon-btn ${showTuning ? 'active' : ''}`}
+            title="Настройки гима (Tab)"
+            onClick={() => setShowTuning((v) => !v)}
+          >
+            ⚙
+          </button>
+        )}
 
         <div className="header-center">
           <h1 className="brand-title">MURDOKU</h1>
@@ -358,22 +382,42 @@ export function M02M03DeductionGym({
 
       {showTuning && (
         <section className="tuning-panel">
-          <div className="tuning-title">Настройки и выбор дела (Tab)</div>
-          <div className="tuning-cases">
-            {M01_CASES.map((c, idx) => (
-              <button
-                key={c.id}
-                type="button"
-                className={`mini-tab ${idx === caseIdx ? 'active' : ''}`}
-                onClick={() => {
-                  switchCase(idx);
-                  setShowTuning(false);
-                }}
-              >
-                Дело #{idx + 1} ({c.floorplan.size}×{c.floorplan.size})
-              </button>
-            ))}
-          </div>
+          <div className="tuning-title">Настройки и тестовые сцены (Tab)</div>
+          {!externalCase && (
+            <div className="tuning-cases">
+              {M01_CASES.map((c, idx) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`mini-tab ${idx === caseIdx ? 'active' : ''}`}
+                  onClick={() => {
+                    switchCase(idx);
+                    setShowTuning(false);
+                  }}
+                >
+                  Дело #{idx + 1} ({c.floorplan.size}×{c.floorplan.size})
+                </button>
+              ))}
+              {onSwitchGym && (
+                <>
+                  <button
+                    type="button"
+                    className="mini-tab"
+                    onClick={() => onSwitchGym('M04')}
+                  >
+                    M04: Комикс и Доска
+                  </button>
+                  <button
+                    type="button"
+                    className="mini-tab"
+                    onClick={() => onSwitchGym('M07')}
+                  >
+                    M07: Daily и Генератор
+                  </button>
+                </>
+              )}
+            </div>
+          )}
           <label className="tuning-row">
             <input
               type="checkbox"
