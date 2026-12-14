@@ -68,6 +68,7 @@ export function CampaignScreen({
 
         {M01_CASES.map((c, idx) => {
           const solved = save.solvedCases[c.id];
+          const choice = save.storyChoices[c.id];
           const isInProgress = save.activeCaseProgress?.caseId === c.id;
           return (
             <button
@@ -85,14 +86,17 @@ export function CampaignScreen({
                     {c.floorplan.size}×{c.floorplan.size}
                   </span>
                   {isInProgress && <span className="case-progress-pill">В процессе</span>}
+                  {choice && (
+                    <span className={`case-choice-pill ${choice.tag}`}>
+                      {choice.tag === 'order' ? 'По закону' : 'Хитрость'}
+                    </span>
+                  )}
                 </div>
                 <div className="case-row-title">{c.title}</div>
                 <div className="case-row-sub">
                   {solved
                     ? `Раскрыто · лучший счёт: ${solved.bestMoves} ходов`
-                    : idx === 0
-                      ? 'Вводное расследование · классические показания'
-                      : 'Цепочка дедукции · 6 гостей и вещдоки на полу'}
+                    : c.subtitle}
                 </div>
               </div>
               <div className="case-row-stars">

@@ -65,6 +65,7 @@ export interface FloorplanViewProps {
   showTargetDots?: boolean;
   selectedCell?: { r: number; c: number } | null;
   highlightCells?: Record<string, boolean>;
+  inspectedEvidenceKeys?: Record<string, boolean>;
   onCellClick?: (r: number, c: number) => void;
   onCellRightClick?: (r: number, c: number) => void;
   onCellPointerDown?: (r: number, c: number, button: number) => void;
@@ -90,6 +91,7 @@ export function FloorplanView({
   showTargetDots = true,
   selectedCell,
   highlightCells,
+  inspectedEvidenceKeys,
   onCellClick,
   onCellRightClick,
   onCellPointerDown,
@@ -412,12 +414,42 @@ export function FloorplanView({
         style={{ pointerEvents: 'none' }}
       />
 
-      {/* Floor Evidence items (M09) */}
-      {evidence.map((ev, idx) => (
-        <g key={`ev-${idx}`} style={{ pointerEvents: 'none' }}>
-          <EvidenceSvg kind={ev.kind} x={padLeft + ev.c * cell} y={padTop + ev.r * cell} />
-        </g>
-      ))}
+      {/* Floor Evidence items (M09 + interactive inspection indicator) */}
+      {evidence.map((ev, idx) => {
+        const evKey = `${ev.r},${ev.c}`;
+        const ex = padLeft + ev.c * cell;
+        const ey = padTop + ev.r * cell;
+        const isInspected = Boolean(inspectedEvidenceKeys?.[evKey]);
+        return (
+          <g key={`ev-${idx}`} style={{ pointerEvents: 'none' }}>
+            <EvidenceSvg kind={ev.kind} x={ex} y={ey} />
+            {inspectedEvidenceKeys && (
+              <g>
+                <circle
+                  cx={ex + 78}
+                  cy={ey + 22}
+                  r={11.5}
+                  fill={isInspected ? '#1F534C' : '#C8323F'}
+                  stroke="#EFE4CE"
+                  strokeWidth={2}
+                />
+                <text
+                  x={ex + 78}
+                  y={ey + 22}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#EFE4CE"
+                  fontSize={12}
+                  fontWeight={800}
+                  fontFamily="var(--font-ui)"
+                >
+                  {isInspected ? '✓' : '!'}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
 
       {/* Auto-crossed X marks (softer opacity so player distinguishes them from manual X) */}
       {Object.entries(autoX).map(([key, active]) => {

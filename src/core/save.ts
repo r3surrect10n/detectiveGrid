@@ -35,12 +35,20 @@ export interface GameSettings {
   highlightConflicts: boolean;
 }
 
+export interface StoryChoiceRecord {
+  caseId: string;
+  optionId: string;
+  title: string;
+  tag: 'order' | 'cunning';
+}
+
 export interface SaveData {
   schemaVersion: number;
   introSeen: boolean;
   solvedCases: Record<string, SolvedCaseRecord>;
   unlockedEvidenceIds: string[];
   foundBoardLinks: string[];
+  storyChoices: Record<string, StoryChoiceRecord>;
   dailyRecords: DailySaveRecord[];
   dailyStreak: number;
   settings: GameSettings;
@@ -61,6 +69,7 @@ export function createDefaultSave(): SaveData {
     solvedCases: {},
     unlockedEvidenceIds: [],
     foundBoardLinks: [],
+    storyChoices: {},
     dailyRecords: [],
     dailyStreak: 0,
     settings: {
@@ -98,6 +107,8 @@ export function parseSaveData(raw: string | null | undefined): SaveData {
       foundBoardLinks: Array.isArray(parsed.foundBoardLinks)
         ? parsed.foundBoardLinks.filter((x): x is string => typeof x === 'string')
         : [],
+      storyChoices:
+        parsed.storyChoices && typeof parsed.storyChoices === 'object' ? parsed.storyChoices : {},
       dailyRecords: Array.isArray(parsed.dailyRecords) ? parsed.dailyRecords.slice(0, 14) : [],
       dailyStreak:
         typeof parsed.dailyStreak === 'number' && parsed.dailyStreak >= 0

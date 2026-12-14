@@ -59,6 +59,8 @@ export function App() {
     if (args.state === 'daily') return { kind: 'daily' };
     if (args.state === 'comic') return { kind: 'comic', nextCaseIdx: 0 };
     if (args.state === 'play') return { kind: 'play_campaign', caseIdx: 0 };
+    if (args.state === 'case3') return { kind: 'play_campaign', caseIdx: 2 };
+    if (args.state === 'case4') return { kind: 'play_campaign', caseIdx: 3 };
     return { kind: 'menu' };
   });
   const [showSettings, setShowSettings] = useState(false);
@@ -232,6 +234,7 @@ export function App() {
         caseDef={caseDef}
         mode="campaign"
         initialProgress={save.activeCaseProgress}
+        existingChoice={save.storyChoices[caseDef.id] ?? null}
         settings={save.settings}
         platform={platform}
         hasNextCampaignCase={screen.caseIdx + 1 < M01_CASES.length}
@@ -240,6 +243,12 @@ export function App() {
         onProgressChange={handleProgressChange}
         onCaseSolved={({ stars, moves }) => {
           setSave((prev) => recordCampaignCaseSolved(prev, caseDef.id, stars, moves));
+        }}
+        onDecisionMade={(choice) => {
+          setSave((prev) => ({
+            ...prev,
+            storyChoices: { ...prev.storyChoices, [choice.caseId]: choice },
+          }));
         }}
         onNextCase={() => setScreen({ kind: 'play_campaign', caseIdx: screen.caseIdx + 1 })}
         onOpenBoard={() => setScreen({ kind: 'board' })}

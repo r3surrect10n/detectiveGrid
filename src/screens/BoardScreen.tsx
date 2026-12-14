@@ -18,6 +18,9 @@ export function BoardScreen({
 }: BoardScreenProps) {
   const unlockedSet = new Set(save.unlockedEvidenceIds);
   const foundSet = new Set(save.foundBoardLinks);
+  const choices = Object.values(save.storyChoices);
+  const orderCount = choices.filter((c) => c.tag === 'order').length;
+  const cunningCount = choices.filter((c) => c.tag === 'cunning').length;
 
   return (
     <main className="lookdev-shell">
@@ -56,6 +59,23 @@ export function BoardScreen({
         foundLinks={foundSet}
         onLinkFound={onLinkFound}
       />
+
+      {choices.length > 0 && (
+        <div className="choices-ledger">
+          <div className="choices-ledger-head">
+            <span>Решения Блэквелла</span>
+            <span>
+              Закон: <b>{orderCount}</b> · Хитрость: <b>{cunningCount}</b>
+            </span>
+          </div>
+          {choices.map((ch) => (
+            <div key={ch.caseId} className="choice-ledger-row">
+              <span className={`choice-dot ${ch.tag}`} />
+              <span>{ch.title}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </main>
   );
 }

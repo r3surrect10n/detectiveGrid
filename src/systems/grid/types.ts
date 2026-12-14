@@ -29,6 +29,40 @@ export interface CaseSuspect extends SuspectView {
   constraints: ClueConstraint[];
 }
 
+export interface FloorEvidenceNote {
+  r: number;
+  c: number;
+  kind: EvidenceKind;
+  title: string;
+  inspectionNote: string;
+}
+
+export interface MotiveOption {
+  id: string;
+  label: string;
+  correct: boolean;
+  wrongFeedback: string;
+}
+
+export interface CaseMotiveQuestion {
+  prompt: string;
+  options: MotiveOption[];
+}
+
+export interface DetectiveChoiceOption {
+  id: string;
+  title: string;
+  subtitle: string;
+  effectText: string;
+  tag: 'order' | 'cunning';
+}
+
+export interface DetectiveDecision {
+  kicker: string;
+  prompt: string;
+  options: [DetectiveChoiceOption, DetectiveChoiceOption];
+}
+
 export interface CaseDef {
   id: string;
   title: string;
@@ -36,6 +70,9 @@ export interface CaseDef {
   intro: string;
   floorplan: FloorplanSpec;
   suspects: CaseSuspect[];
+  evidenceNotes?: FloorEvidenceNote[];
+  motiveQuestion?: CaseMotiveQuestion;
+  decision?: DetectiveDecision;
 }
 
 export interface GridTuning {

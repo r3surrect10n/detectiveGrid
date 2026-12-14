@@ -2277,3 +2277,202 @@ body {
 .stamp-btns.wrap {
   flex-wrap: wrap;
 }
+
+/* ========== Story Reconstruction: Forensic Inspection, 2-Step Verdict & Choices ========== */
+.forensic-card {
+  text-align: center;
+  align-items: center;
+}
+
+.forensic-icon-wrap {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(13, 23, 24, 0.88);
+  border: 1.5px solid var(--brass);
+  display: grid;
+  place-items: center;
+}
+
+.forensic-note {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--brass);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.dossier-tabs.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.forensic-dossier-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(13, 23, 24, 0.8);
+  border: 1px solid var(--brass-soft);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+}
+
+.forensic-dossier-item.seen {
+  border-color: rgba(103, 213, 181, 0.55);
+}
+
+.forensic-dossier-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.forensic-dossier-text b {
+  color: var(--brass-bright);
+  font-size: 12.5px;
+}
+
+.motive-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.motive-opt-btn {
+  padding: 10px 12px;
+  background: rgba(13, 23, 24, 0.85);
+  border: 1.5px solid var(--brass-soft);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.38;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.motive-opt-btn.picked {
+  border-color: var(--crimson);
+  background: rgba(200, 50, 63, 0.24);
+  box-shadow: 0 0 0 1px var(--crimson);
+}
+
+.motive-error-box {
+  padding: 8px 10px;
+  background: rgba(200, 50, 63, 0.2);
+  border-left: 3px solid var(--crimson);
+  color: #f8b4ba;
+  font-size: 12px;
+  line-height: 1.38;
+}
+
+.decision-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.decision-choice-btn {
+  padding: 12px;
+  background: rgba(13, 23, 24, 0.88);
+  border: 1.5px solid var(--brass);
+  border-left: 4px solid var(--brass-bright);
+  color: var(--cream);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.decision-choice-btn.cunning {
+  border-left-color: var(--crimson);
+}
+
+.decision-choice-btn b {
+  font-size: 13.5px;
+  color: var(--cream);
+}
+
+.decision-choice-btn small {
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+
+.decision-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--brass-bright);
+}
+
+.decision-outcome {
+  padding: 12px;
+  background: rgba(13, 23, 24, 0.85);
+  border: 1px solid var(--brass);
+  border-left: 3.5px solid var(--crimson);
+}
+
+.decision-outcome p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--cream);
+}
+
+.case-choice-pill {
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  border: 1px solid var(--brass-soft);
+  color: var(--brass-bright);
+}
+
+.case-choice-pill.cunning {
+  border-color: var(--crimson);
+  color: #f08a93;
+}
+
+.choices-ledger {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(16, 28, 30, 0.94);
+  border: 1px solid var(--brass-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+}
+
+.choices-ledger-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--brass-bright);
+  font-weight: 700;
+}
+
+.choice-ledger-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cream);
+}
+
+.choice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass-bright);
+  flex-shrink: 0;
+}
+
+.choice-dot.cunning {
+  background: var(--crimson);
+}
