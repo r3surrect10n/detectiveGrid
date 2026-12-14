@@ -1,0 +1,46 @@
+{
+  "velvetBg": "#132122",
+  "velvetDeep": "#0D1718",
+  "velvetCard": "#182A2C",
+  "brass": "#C9A462",
+  "brassBright": "#E2C382",
+  "brassDim": "#8B6F3E",
+  "cream": "#EFE4CE",
+  "ink": "#1B2022",
+  "walnut": "#5E4332",
+  "walnutDark": "#3B281D",
+  "crimson": "#C8323F",
+  "crimsonBright": "#E04856",
+  "rooms": {
+    "emerald": {
+      "fill": "#1F534C",
+      "pattern": "#18433D",
+      "grid": "rgba(239, 228, 206, 0.16)"
+    },
+    "burgundy": {
+      "fill": "#6B2732",
+      "pattern": "#561E27",
+      "grid": "rgba(239, 228, 206, 0.16)"
+    },
+    "ochre": {
+      "fill": "#BA8E4E",
+      "pattern": "#A47B40",
+      "grid": "rgba(59, 40, 29, 0.18)"
+    },
+    "cream": {
+      "fill": "#E6D9BE",
+      "pattern": "#D7C6A5",
+      "grid": "rgba(94, 67, 50, 0.22)"
+    },
+    "navy": {
+      "fill": "#214663",
+      "pattern": "#193850",
+      "grid": "rgba(239, 228, 206, 0.16)"
+    },
+    "parquet": {
+      "fill": "#8F6741",
+      "pattern": "#7B5634",
+      "grid": "rgba(239, 228, 206, 0.16)"
+    }
+  }
+}
