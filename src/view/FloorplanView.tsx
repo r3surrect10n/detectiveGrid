@@ -539,10 +539,11 @@ export function FloorplanView({
             />
             <text
               x={cx + rad * 0.72}
-              y={cy + rad * 0.72 + (size >= 8 ? 6 : 5.5)}
+              y={cy + rad * 0.72}
               textAnchor="middle"
+              dominantBaseline="central"
               fill="#0B1314"
-              fontSize={size >= 8 ? 18 : 16}
+              fontSize={size >= 8 ? 17 : 15}
               fontWeight={800}
               fontFamily="var(--font-ui)"
             >

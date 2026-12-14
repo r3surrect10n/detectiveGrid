@@ -43,8 +43,8 @@ body,
   padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 10px;
   position: relative;
 }
 
@@ -117,6 +117,8 @@ body,
 
 .floorplan-stage {
   width: 100%;
+  flex-shrink: 0;
+  margin-top: 2px;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
 }
 
@@ -245,17 +247,22 @@ body,
 
 .card-initial-badge {
   position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 20px;
-  height: 20px;
+  left: 4px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 1.5px solid #0b1314;
+  border: 2px solid #0b1314;
   color: #0b1314;
+  font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 800;
-  display: grid;
-  place-items: center;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .card-ev-badge {
@@ -811,11 +818,13 @@ body,
 }
 
 .verdict-bar-5 {
+  margin-top: auto;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 2px 4px 0;
+  padding: 4px 4px 0;
 }
 
 .bar-slot {
@@ -989,8 +998,11 @@ body,
 
 /* Unified Interrogation Dock: Medallions (B) + Expanding Cream Card (C) */
 .interrogation-dock {
+  flex: 1 1 auto;
+  min-height: 192px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -1081,59 +1093,60 @@ body,
   position: absolute;
   right: -3px;
   bottom: -3px;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 1.5px solid #0b1314;
+  border: 2px solid #0b1314;
   color: #0b1314;
+  font-family: var(--font-ui);
   font-size: 10px;
   font-weight: 800;
-  display: grid;
-  place-items: center;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .medallion-done {
   position: absolute;
   left: -3px;
   top: -3px;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #132122;
   border: 1.5px solid var(--brass-bright);
   color: var(--brass-bright);
   font-size: 10px;
   font-weight: 800;
-  display: grid;
-  place-items: center;
-}
-
-.dock-idle-bar {
+  line-height: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 11px;
-  background: linear-gradient(180deg, #1b2f31 0%, #122123 100%);
-  border: 1px solid var(--brass-soft);
-  border-left: 3px solid var(--brass);
+  justify-content: center;
 }
 
-.dock-idle-text {
+.dock-whisper {
+  margin: 0;
+  text-align: center;
   font-size: 11.5px;
-  color: var(--cream);
-  opacity: 0.88;
+  letter-spacing: 0.03em;
+  color: var(--brass-bright);
+  opacity: 0.68;
 }
 
-.slip-dossier-btn {
-  padding: 4px 8px;
-  flex-shrink: 0;
-  background: rgba(201, 164, 98, 0.16);
-  border: 1px solid var(--brass);
+.clue-key {
+  font-weight: 800;
+  color: #7c1c25;
+  text-decoration: underline;
+  text-decoration-color: rgba(124, 28, 37, 0.32);
+  text-underline-offset: 2px;
+}
+
+.dossier-clues-list .clue-key {
   color: var(--brass-bright);
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
+  text-decoration-color: rgba(226, 195, 130, 0.45);
 }
 
 .witness-spotlight {

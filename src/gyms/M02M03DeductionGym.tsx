@@ -21,8 +21,21 @@ import {
   splitSymmetricalRows,
   type VerdictEvaluation,
 } from '../systems/verdict/verdict';
-import { EvidenceSvg } from '../view/EvidenceSvg';
 import { FloorplanView, type SuspectView } from '../view/FloorplanView';
+
+function renderNarrativeClue(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} className="clue-key">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
 
 interface M02M03DeductionGymProps {
   platform: PlatformBridge;
@@ -508,13 +521,6 @@ export function M02M03DeductionGym({
               >
                 {inspectedSuspect.initial}
               </span>
-              {inspectedSuspect.evidenceKind && (
-                <span className="card-ev-badge" title="Личный вещдок на плане">
-                  <svg viewBox="0 0 100 100" width="20" height="20">
-                    <EvidenceSvg kind={inspectedSuspect.evidenceKind} x={0} y={0} ring={false} />
-                  </svg>
-                </span>
-              )}
               {currentCase.suspects.find((x) => x.id === inspectedSuspect.id)?.isVictim && (
                 <span className="victim-tag">ЖЕРТВА</span>
               )}
@@ -585,29 +591,16 @@ export function M02M03DeductionGym({
                 </div>
               </div>
               <p className={`witness-quote ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}>
-                {inspectedSuspect.clue}
+                {renderNarrativeClue(inspectedSuspect.clue)}
               </p>
             </div>
           </div>
         ) : (
-          <div className="dock-idle-bar">
-            <span className="dock-idle-text">
-              {activeSlot === 'x'
-                ? `Режим ✕: нажми или проведи по клеткам · ${placedCount}/${totalSuspects}`
-                : `Нажми на жетон персонажа для допроса · ${placedCount}/${totalSuspects}`}
-            </span>
-            <button
-              type="button"
-              className="slip-dossier-btn"
-              onClick={() => {
-                setDossierTab('clues');
-                setShowBriefing(true);
-                playSound('select');
-              }}
-            >
-              Все показания
-            </button>
-          </div>
+          <p className="dock-whisper">
+            {activeSlot === 'x'
+              ? `Режим ✕ · отмечай пустые клетки (${placedCount}/${totalSuspects})`
+              : `Выбери жетон персонажа для допроса (${placedCount}/${totalSuspects})`}
+          </p>
         )}
       </section>
 
@@ -787,7 +780,7 @@ export function M02M03DeductionGym({
                           [{s.initial}] {s.name}
                           {s.isVictim ? ' (ЖЕРТВА)' : ''}:
                         </b>{' '}
-                        {s.clue}
+                        {renderNarrativeClue(s.clue)}
                       </div>
                     </div>
                   );
