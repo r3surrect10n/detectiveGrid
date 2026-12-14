@@ -135,27 +135,23 @@ body {
 
 .floorplan-stage {
   width: 100%;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
   margin-top: 2px;
   display: flex;
   justify-content: center;
+  align-items: center;
+  position: relative;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
 }
 
 .floorplan-svg {
-  width: 100%;
-  max-width: 400px;
-  max-height: min(41dvh, 382px);
+  width: auto;
+  max-width: min(100%, 388px);
+  max-height: min(38.5dvh, 368px);
   height: auto;
   display: block;
   touch-action: none;
-}
-
-.floorplan-svg {
-  width: 100%;
-  height: auto;
-  display: block;
 }
 
 .clue-strip {
@@ -2501,13 +2497,13 @@ body {
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 7px;
+  gap: 3px;
+  padding: 2.5px 4.5px;
   background: rgba(16, 28, 30, 0.94);
   border: 1px solid var(--brass-soft);
   color: var(--cream);
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   cursor: pointer;
   transition: border-color 0.14s, background 0.14s, transform 0.1s;
@@ -2521,8 +2517,8 @@ body {
 }
 
 .room-swatch {
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   border: 1px solid rgba(239, 228, 206, 0.72);
   flex-shrink: 0;
 }
