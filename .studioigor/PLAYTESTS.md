@@ -60,3 +60,13 @@ One session — one section. The user's feedback — verbatim. The first questio
   - зафиксировать M02 и M03 (`locked`, теги `mech/M02`, `mech/M03`);
   - расширить `.studioigor/ART_BIBLE.md` полноценными промпт-шаблонами и техспеками (Art-Book);
   - перенести финальную полировку UI и раунд стилей спрайтов в `BACKLOG.md` (Фаза 8–9) и двигаться к M04 (комикс-вступление + Доска улик) и M07 (генератор бытовых дел + Daily).
+
+## PT-05 — 2026-12-14 — Telegram Mini App тест + фиксация M04 и M07
+- build: 479b8af · run: Telegram Mini App (`https://r3surrect10n.github.io/detectiveGrid/`) + local `http://localhost:5173/`
+- what we tried: запуск в реальном Telegram Mini App на телефоне (fullscreen, safe-area, свайп `✕` линией одним пальцем), комикс CS01 + Доска улик M04, Daily генератор M07
+- is it fun? Да — после фикса fullscreen, 1px-скролла и свайпа `✕` через `getScreenCTM()` пользователь подтвердил переход к сборке цельной игры (Фаза 7)
+- feedback (verbatim):
+  - "да, теперь экран хорошо раскрывается, но все равно скроллится где-то на пиксель туда-обратно; также, если я выбираю крестик - то не могу за одно нажатие провести линию" → исправлено в 479b8af
+  - "так, продолжаем дальше, что у нас по плану?" → выбрано: "Фиксируем M04 и M07 и сразу собираем Фазу 7 — цельную игру с Главным меню, Кампанией, Daily, сохранениями и деплоем в Telegram"
+- self-check: OBSERVED, `.studioigor/captures/mech-M04/{comic,board}`, `.studioigor/captures/mech-M07/hub`, `.studioigor/captures/tg-mobile-check`
+- findings → actions: зафиксировать M04 и M07 (`locked`), закрыть Фазу 6 и собрать Вертикальный срез (Фаза 7).
