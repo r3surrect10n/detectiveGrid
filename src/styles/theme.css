@@ -26,7 +26,9 @@ body,
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: var(--app-viewport-h, var(--tg-viewport-stable-height, 100dvh));
+  height: var(--app-viewport-h, var(--tg-viewport-stable-height, 100dvh));
+  max-height: var(--app-viewport-h, var(--tg-viewport-stable-height, 100dvh));
+  overflow: hidden;
   background: radial-gradient(circle at 50% 36%, #1b3133 0%, var(--velvet-bg) 52%, var(--velvet-deep) 100%);
   color: var(--cream);
   font-family: var(--font-ui);
@@ -37,10 +39,17 @@ body,
   overscroll-behavior: none;
 }
 
+body {
+  position: fixed;
+  inset: 0;
+}
+
 .lookdev-shell {
   width: 100%;
   max-width: 460px;
-  min-height: var(--app-viewport-h, var(--tg-viewport-stable-height, 100dvh));
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
   margin: 0 auto;
   padding: max(
       10px,
@@ -48,11 +57,11 @@ body,
       calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)),
       env(safe-area-inset-top)
     )
-    14px max(12px, var(--app-safe-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px), env(safe-area-inset-bottom));
+    14px max(10px, var(--app-safe-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px), env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 8px;
   position: relative;
 }
 
@@ -125,9 +134,21 @@ body,
 
 .floorplan-stage {
   width: 100%;
-  flex-shrink: 0;
-  margin-top: 14px;
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+}
+
+.floorplan-svg {
+  width: 100%;
+  max-width: 410px;
+  max-height: min(46dvh, 415px);
+  height: auto;
+  display: block;
+  touch-action: none;
 }
 
 .floorplan-svg {
@@ -1006,12 +1027,12 @@ body,
 
 /* Unified Interrogation Dock: Multi-row big medallions when closed; 1-row scrollable strip + Cream Card when open */
 .interrogation-dock {
-  flex: 1 1 auto;
-  min-height: 204px;
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .medallion-grid-box {
@@ -1498,6 +1519,8 @@ body,
 
 .ev-board-shell {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1665,6 +1688,8 @@ body,
 /* ========== M07: Daily Hub & Endless Everyday Archive ========== */
 .daily-hub {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;

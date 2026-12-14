@@ -1,3 +1,4 @@
+import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import palette from '../data/palette.json';
 import { EvidenceSvg, type EvidenceKind } from './EvidenceSvg';
 import { FurnitureSvg } from './FurnitureSvg';
@@ -164,14 +165,74 @@ export function FloorplanView({
     }
   }
 
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const draggingRef = useRef(false);
+  const lastCellRef = useRef<string | null>(null);
+
+  const clientToCell = (clientX: number, clientY: number): { r: number; c: number } | null => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const local = pt.matrixTransform(ctm.inverse());
+    const c = Math.floor((local.x - padLeft) / cell);
+    const r = Math.floor((local.y - padTop) / cell);
+    if (r < 0 || r >= size || c < 0 || c >= size) return null;
+    return { r, c };
+  };
+
+  const handleSvgPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
+    const pos = clientToCell(e.clientX, e.clientY);
+    if (!pos) return;
+    const key = `${pos.r},${pos.c}`;
+    draggingRef.current = true;
+    lastCellRef.current = key;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
+    if (blockedSet.has(key)) return;
+    if (onCellPointerDown) {
+      e.preventDefault();
+      onCellPointerDown(pos.r, pos.c, e.button);
+    }
+  };
+
+  const handleSvgPointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (!draggingRef.current) return;
+    const pos = clientToCell(e.clientX, e.clientY);
+    if (!pos) return;
+    const key = `${pos.r},${pos.c}`;
+    if (key === lastCellRef.current) return;
+    lastCellRef.current = key;
+    if (!blockedSet.has(key)) {
+      onCellPointerEnter?.(pos.r, pos.c);
+    }
+  };
+
+  const endDrag = () => {
+    draggingRef.current = false;
+    lastCellRef.current = null;
+    onBoardPointerUp?.();
+  };
+
   return (
     <svg
+      ref={svgRef}
       className="floorplan-svg"
       viewBox={`0 0 ${viewW} ${viewH}`}
       role="grid"
       aria-label="План места преступления"
-      onPointerUp={() => onBoardPointerUp?.()}
-      onPointerLeave={() => onBoardPointerUp?.()}
+      style={{ touchAction: 'none' }}
+      onPointerDown={handleSvgPointerDown}
+      onPointerMove={handleSvgPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onLostPointerCapture={endDrag}
     >
       <defs>
         <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
@@ -293,16 +354,6 @@ export function FloorplanView({
               className={isBlocked ? 'cell-blocked' : 'cell-interactive'}
               onClick={() => {
                 if (!onCellPointerDown && !isBlocked) onCellClick?.(r, c);
-              }}
-              onPointerDown={(e) => {
-                if (isBlocked) return;
-                if (onCellPointerDown) {
-                  e.preventDefault();
-                  onCellPointerDown(r, c, e.button);
-                }
-              }}
-              onPointerEnter={() => {
-                if (!isBlocked) onCellPointerEnter?.(r, c);
               }}
               onContextMenu={(e) => {
                 e.preventDefault();

@@ -224,12 +224,21 @@ export function M02M03DeductionGym({
   };
 
   const handleCellPointerEnter = (r: number, c: number) => {
-    if (dragModeRef.current === null || !tuning.dragPaintX) return;
+    if (!tuning.dragPaintX) return;
     const key = `${r},${c}`;
+    if (dragModeRef.current === null) {
+      if (activeSlot !== 'x') return;
+      dragModeRef.current = !board.manualX[key];
+    }
+    const mode = dragModeRef.current;
     if (board.placedTokens[key]) return;
-    if (Boolean(board.manualX[key]) === dragModeRef.current) return;
-    setBoard((prev) => setManualXAt(prev, r, c, dragModeRef.current as boolean, tuning.maxUndoSteps));
-    playSound(dragModeRef.current ? 'mark_x' : 'clear');
+    if (Boolean(board.manualX[key]) === mode) return;
+    setBoard((prev) => {
+      if (prev.placedTokens[key] || Boolean(prev.manualX[key]) === mode) return prev;
+      return setManualXAt(prev, r, c, mode, tuning.maxUndoSteps);
+    });
+    playSound(mode ? 'mark_x' : 'clear');
+    platform.haptic('light');
   };
 
   const handleOpenVerdict = () => {
