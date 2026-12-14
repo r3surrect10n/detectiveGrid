@@ -1,7 +1,7 @@
 # studioigor — Murdoku
 
 PROJECT: Murdoku
-PHASE: 0 — Start
+PHASE: 1 — Idea
 UPDATED: 2026-12-14
 
 ## Now
