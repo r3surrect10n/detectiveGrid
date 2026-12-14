@@ -449,29 +449,43 @@ export function M02M03DeductionGym({
         />
       </section>
 
-      {/* Unified Dock: Round Portrait Medallions (B) + Expanding Cream Card (C) */}
+      {/* Unified Dock: Multi-row big medallions when closed; 1-row scrollable strip + Cream Card when open */}
       <section className="interrogation-dock" aria-live="polite">
-        <div
-          className={`medallion-row ${cardOpen ? 'has-focus' : 'is-expanded'}`}
-          data-count={currentCase.suspects.length + 1}
-        >
-          <button
-            type="button"
-            className={`medallion-btn x-medallion ${activeSlot === 'x' && !cardOpen ? 'selected' : ''} ${
-              cardOpen ? 'receded' : ''
-            }`}
-            onClick={() => {
-              setActiveSlot('x');
-              setCardOpen(false);
-              playSound('select');
-            }}
-            title="Режим ✕ — вычеркнуть клетку"
-            aria-label="Исключить клетку"
-          >
-            ✕
-          </button>
+        {(() => {
+          type DockItem =
+            | { kind: 'x'; key: string }
+            | { kind: 'suspect'; key: string; suspect: (typeof currentCase.suspects)[number] };
+          const allItems: DockItem[] = [
+            { kind: 'x', key: 'x-tool' },
+            ...currentCase.suspects.map((suspect) => ({
+              kind: 'suspect' as const,
+              key: suspect.id,
+              suspect,
+            })),
+          ];
 
-          {currentCase.suspects.map((s) => {
+          const renderItem = (item: DockItem) => {
+            if (item.kind === 'x') {
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={`medallion-btn x-medallion ${
+                    activeSlot === 'x' && !cardOpen ? 'selected' : ''
+                  } ${cardOpen ? 'receded' : ''}`}
+                  onClick={() => {
+                    setActiveSlot('x');
+                    setCardOpen(false);
+                    playSound('select');
+                  }}
+                  title="Режим ✕ — вычеркнуть клетку"
+                  aria-label="Исключить клетку"
+                >
+                  ✕
+                </button>
+              );
+            }
+            const s = item.suspect;
             const isFocused = cardOpen && inspectedId === s.id;
             const isSelected = activeSlot === s.id;
             const isReceded = cardOpen && !isFocused;
@@ -479,7 +493,7 @@ export function M02M03DeductionGym({
             const isHinted = activeHint?.suspectId === s.id;
             return (
               <button
-                key={s.id}
+                key={item.key}
                 type="button"
                 className={`medallion-btn ${isFocused ? 'focused' : ''} ${
                   isSelected && !cardOpen ? 'selected' : ''
@@ -509,8 +523,27 @@ export function M02M03DeductionGym({
                 {isPlaced && <span className="medallion-done">✓</span>}
               </button>
             );
-          })}
-        </div>
+          };
+
+          if (cardOpen) {
+            return (
+              <div className="medallion-row has-focus" data-count={allItems.length}>
+                {allItems.map(renderItem)}
+              </div>
+            );
+          }
+
+          const rows = splitSymmetricalRows(allItems);
+          return (
+            <div className="medallion-grid-box" data-count={allItems.length}>
+              {rows.map((row, rIdx) => (
+                <div key={rIdx} className="medallion-grid-row">
+                  {row.map(renderItem)}
+                </div>
+              ))}
+            </div>
+          );
+        })()}
 
         {cardOpen ? (
           <div className="witness-spotlight unfurl" key={inspectedSuspect.id}>
