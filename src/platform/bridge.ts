@@ -3,8 +3,13 @@ import vkBridge from '@vkontakte/vk-bridge';
 export type PlatformKind = 'telegram' | 'vk' | 'browser';
 
 interface TelegramWebAppLike {
+  initData?: string;
   ready(): void;
   expand(): void;
+  setHeaderColor?(color: string): void;
+  setBackgroundColor?(color: string): void;
+  disableVerticalSwipes?(): void;
+  openTelegramLink?(url: string): void;
   HapticFeedback?: {
     impactOccurred(style: 'light' | 'medium' | 'heavy'): void;
   };
@@ -21,17 +26,36 @@ declare global {
 export interface PlatformBridge {
   kind: PlatformKind;
   haptic(style?: 'light' | 'medium' | 'heavy'): void;
+  shareText(text: string): Promise<boolean>;
 }
 
 export function initPlatformBridge(): PlatformBridge {
   const tg = window.Telegram?.WebApp;
-  if (tg) {
+  const isRealTelegram = Boolean(tg && (tg.initData || /Telegram/i.test(navigator.userAgent)));
+
+  if (tg && isRealTelegram) {
     tg.ready();
     tg.expand();
+    tg.setHeaderColor?.('#132122');
+    tg.setBackgroundColor?.('#132122');
+    tg.disableVerticalSwipes?.();
+
     return {
       kind: 'telegram',
       haptic(style = 'light') {
-        tg.HapticFeedback?.impactOccurred(style);
+        try {
+          tg.HapticFeedback?.impactOccurred(style);
+        } catch {
+          /* ignore unsupported versions */
+        }
+      },
+      async shareText(text: string) {
+        if (tg.openTelegramLink) {
+          const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(text)}`;
+          tg.openTelegramLink(shareUrl);
+          return true;
+        }
+        return false;
       },
     };
   }
@@ -44,11 +68,27 @@ export function initPlatformBridge(): PlatformBridge {
       haptic(style = 'light') {
         void vkBridge.send('VKWebAppTapticImpactOccurred', { style }).catch(() => {});
       },
+      async shareText(text: string) {
+        try {
+          await vkBridge.send('VKWebAppCopyText', { text });
+          return true;
+        } catch {
+          return false;
+        }
+      },
     };
   }
 
   return {
     kind: 'browser',
     haptic() {},
+    async shareText(text: string) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        return false;
+      }
+    },
   };
 }

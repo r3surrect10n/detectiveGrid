@@ -128,11 +128,7 @@ export function M07DailyGym({ platform, onSwitchGym }: M07DailyGymProps) {
         hintsUsed: 0,
         wrongVerdicts: 0,
       });
-    try {
-      await navigator.clipboard.writeText(sample);
-    } catch {
-      /* fallback silent */
-    }
+    await platform.shareText(sample);
     setCopied(true);
     playSound('clue_ping');
   };
