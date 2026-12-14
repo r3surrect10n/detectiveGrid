@@ -449,9 +449,12 @@ export function M02M03DeductionGym({
         />
       </section>
 
-      {/* Unified Dock: Round Portrait Medallions (B) + Expanding Cream Interrogation Card (C) */}
+      {/* Unified Dock: Round Portrait Medallions (B) + Expanding Cream Card (C) */}
       <section className="interrogation-dock" aria-live="polite">
-        <div className={`medallion-row ${cardOpen ? 'has-focus' : ''}`}>
+        <div
+          className={`medallion-row ${cardOpen ? 'has-focus' : 'is-expanded'}`}
+          data-count={currentCase.suspects.length + 1}
+        >
           <button
             type="button"
             className={`medallion-btn x-medallion ${activeSlot === 'x' && !cardOpen ? 'selected' : ''} ${
@@ -497,7 +500,9 @@ export function M02M03DeductionGym({
                 }}
                 title={s.name}
               >
-                <img src={s.portrait} alt={s.name} className="medallion-img" />
+                <span className="medallion-face-clip">
+                  <img src={s.portrait} alt={s.name} className="medallion-img" />
+                </span>
                 <span className="medallion-letter" style={{ background: s.ringColor }}>
                   {s.initial}
                 </span>
@@ -509,6 +514,18 @@ export function M02M03DeductionGym({
 
         {cardOpen ? (
           <div className="witness-spotlight unfurl" key={inspectedSuspect.id}>
+            <button
+              type="button"
+              className="witness-corner-close"
+              onClick={() => {
+                setCardOpen(false);
+                playSound('clear');
+              }}
+              title="Закрыть показание"
+              aria-label="Закрыть показание"
+            >
+              ✕
+            </button>
             <div className="witness-portrait-box" style={{ background: inspectedSuspect.accent }}>
               <img
                 src={inspectedSuspect.portrait}
@@ -528,67 +545,6 @@ export function M02M03DeductionGym({
             <div className="witness-body">
               <div className="witness-head">
                 <span className="witness-name">{inspectedSuspect.name}</span>
-                <div className="witness-nav">
-                  <button
-                    type="button"
-                    className={`witness-check ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}
-                    onClick={() =>
-                      setCheckedClues((p) => ({
-                        ...p,
-                        [inspectedSuspect.id]: !p[inspectedSuspect.id],
-                      }))
-                    }
-                    title="Отметить показание как учтённое"
-                  >
-                    ✓
-                  </button>
-                  <button
-                    type="button"
-                    className="witness-arrow"
-                    onClick={() => {
-                      const idx = currentCase.suspects.findIndex(
-                        (x) => x.id === inspectedSuspect.id,
-                      );
-                      const prev =
-                        currentCase.suspects[
-                          (idx + currentCase.suspects.length - 1) % currentCase.suspects.length
-                        ];
-                      setInspectedId(prev.id);
-                      setActiveSlot(prev.id);
-                      playSound('select');
-                    }}
-                    title="Предыдущий свидетель"
-                  >
-                    ‹
-                  </button>
-                  <button
-                    type="button"
-                    className="witness-arrow"
-                    onClick={() => {
-                      const idx = currentCase.suspects.findIndex(
-                        (x) => x.id === inspectedSuspect.id,
-                      );
-                      const next = currentCase.suspects[(idx + 1) % currentCase.suspects.length];
-                      setInspectedId(next.id);
-                      setActiveSlot(next.id);
-                      playSound('select');
-                    }}
-                    title="Следующий свидетель"
-                  >
-                    ›
-                  </button>
-                  <button
-                    type="button"
-                    className="witness-arrow"
-                    onClick={() => {
-                      setCardOpen(false);
-                      playSound('clear');
-                    }}
-                    title="Свернуть карточку"
-                  >
-                    ✕
-                  </button>
-                </div>
               </div>
               <p className={`witness-quote ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}>
                 {renderNarrativeClue(inspectedSuspect.clue)}

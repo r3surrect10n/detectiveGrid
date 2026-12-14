@@ -1010,11 +1010,11 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  gap: 4px;
-  padding: 9px 6px;
+  gap: 5px;
+  padding: 18px 8px;
   border: 1.5px solid var(--brass);
   background: rgba(16, 28, 30, 0.94);
-  transition: padding 0.2s ease, border-color 0.2s ease;
+  transition: padding 0.22s ease, border-color 0.2s ease;
 }
 
 .medallion-row.has-focus {
@@ -1023,8 +1023,8 @@ body,
 }
 
 .medallion-btn {
-  width: clamp(44px, 11.4vw, 51px);
-  height: clamp(44px, 11.4vw, 51px);
+  width: clamp(50px, 13.4vw, 59px);
+  height: clamp(50px, 13.4vw, 59px);
   flex: 0 0 auto;
   padding: 0;
   border-radius: 50%;
@@ -1032,8 +1032,18 @@ body,
   position: relative;
   cursor: pointer;
   overflow: visible;
-  transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1), opacity 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: width 0.22s ease, height 0.22s ease,
+    transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1), opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.medallion-row[data-count='7'] .medallion-btn {
+  width: clamp(46px, 12vw, 53px);
+  height: clamp(46px, 12vw, 53px);
+}
+
+.medallion-row.has-focus .medallion-btn {
+  width: clamp(44px, 11.2vw, 49px);
+  height: clamp(44px, 11.2vw, 49px);
 }
 
 .medallion-btn.selected {
@@ -1080,12 +1090,21 @@ body,
   place-items: center;
 }
 
-.medallion-img {
+.medallion-face-clip {
   width: 100%;
   height: 100%;
   border-radius: 50%;
+  overflow: hidden;
+  display: block;
+}
+
+.medallion-img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 12%;
+  object-position: 50% 10%;
+  transform: scale(1.42);
+  transform-origin: 50% 14%;
   display: block;
 }
 
@@ -1150,15 +1169,44 @@ body,
 }
 
 .witness-spotlight {
+  position: relative;
   display: flex;
   gap: 12px;
-  padding: 10px;
+  padding: 10px 14px 10px 10px;
   background: var(--cream);
   color: var(--ink);
   border: 2px solid var(--brass);
   outline: 1px solid rgba(94, 67, 50, 0.45);
   outline-offset: -4px;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+}
+
+.witness-corner-close {
+  position: absolute;
+  top: -11px;
+  right: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--brass-bright);
+  background: var(--crimson);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  z-index: 4;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.witness-corner-close:active {
+  transform: scale(0.9);
 }
 
 .witness-spotlight.unfurl {
