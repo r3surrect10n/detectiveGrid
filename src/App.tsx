@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { parseDebugArgs } from './core/debugArgs';
 import { LookDevScene } from './gyms/LookDevScene';
 import { M01GridGym } from './gyms/M01GridGym';
+import { M02M03DeductionGym } from './gyms/M02M03DeductionGym';
 import { initPlatformBridge } from './platform/bridge';
 
 export function App() {
@@ -17,10 +18,15 @@ export function App() {
     );
   }
 
+  if (args.gym === 'M01') {
+    return <M01GridGym platform={platform} initialCaseIdx={args.state === 'case2' ? 1 : 0} />;
+  }
+
   return (
-    <M01GridGym
+    <M02M03DeductionGym
       platform={platform}
-      initialCaseIdx={args.state === 'case2' ? 1 : 0}
+      initialCaseIdx={args.state === 'case2' || args.state === 'accuse' || args.state === 'hint' ? 1 : 0}
+      initialState={args.state}
     />
   );
 }

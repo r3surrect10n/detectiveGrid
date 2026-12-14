@@ -68,6 +68,8 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/chef_henri.webp',
         accent: '#7D4834',
         ringColor: '#FF9E6D',
+        confession:
+          '«Барон грозился опозорить мою кухню в утренних газетах... Никто не оскорбляет шефа Анри безнаказанно!»',
         clue: '«На кухне нечем дышать — я вышел к окну подышать ночным воздухом. В Лаундж и Обеденный зал я в тот вечер даже не заглядывал.»',
         constraints: [
           { type: 'adjacent_to_window' },
@@ -241,6 +243,8 @@ export const M01_CASES: CaseDef[] = [
         accent: '#5A2431',
         ringColor: '#E88DA4',
         evidenceKind: 'monocle',
+        confession:
+          '«Двадцать лет назад Виктор обманом забрал поместье моей семьи. В ту минуту в холле я лишь закрыла старый счёт!»',
         clue: '«От звона стекла я вздрогнула и уронила монокль на пороге Бара — сама я уже шагнула в Мраморный холл, прямо рядом с ним.»',
         constraints: [
           { type: 'in_room', roomId: 'hall' },

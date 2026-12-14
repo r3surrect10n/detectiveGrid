@@ -610,3 +610,201 @@ body,
 .briefing-start-btn:active {
   transform: scale(0.97);
 }
+
+.hint-btn {
+  min-width: 68px;
+  font-size: 10px;
+}
+
+.smart-hint-banner {
+  background: linear-gradient(180deg, rgba(44, 62, 46, 0.96), rgba(20, 34, 30, 0.98));
+  border: 1.5px solid var(--brass-bright);
+  padding: 8px 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.smart-hint-banner.fix_mistake {
+  background: linear-gradient(180deg, rgba(72, 26, 32, 0.96), rgba(32, 16, 18, 0.98));
+  border-color: #f0606d;
+}
+
+.smart-hint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--brass-bright);
+}
+
+.hint-close {
+  background: none;
+  border: none;
+  color: var(--cream);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+.smart-hint-body {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--cream);
+}
+
+.suspect-card.hinted {
+  box-shadow: 0 0 0 2px var(--brass-bright), 0 0 18px rgba(226, 195, 130, 0.75);
+}
+
+.accusation-card {
+  max-width: 390px;
+  width: 100%;
+  padding: 18px 16px;
+  background: linear-gradient(180deg, #1b2f31 0%, #101d1f 100%);
+  border: 2px solid var(--brass);
+  outline: 1px solid var(--brass-soft);
+  outline-offset: -6px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.accusation-sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--cream);
+  opacity: 0.9;
+  text-align: center;
+}
+
+.accusation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.accuse-tile {
+  padding: 4px;
+  background: var(--cream);
+  border: 2px solid var(--brass);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.accuse-tile.picked {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 3px var(--crimson), 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+.accuse-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  position: relative;
+}
+
+.accuse-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: center;
+}
+
+.accusation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.accuse-submit {
+  flex: 1;
+  margin-top: 0;
+}
+
+.accuse-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stamp-ring.slam {
+  animation: stampSlam 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes stampSlam {
+  0% {
+    transform: scale(1.85) rotate(-14deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(-5deg);
+    opacity: 1;
+  }
+}
+
+.stars-row {
+  margin-top: 10px;
+  font-size: 28px;
+  letter-spacing: 6px;
+}
+
+.star {
+  color: rgba(239, 228, 206, 0.22);
+}
+
+.star.lit {
+  color: #f3c969;
+  text-shadow: 0 0 12px rgba(243, 201, 105, 0.65);
+}
+
+.killer-banner {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 8px 10px;
+  background: rgba(13, 23, 24, 0.72);
+  border: 1px solid var(--brass-soft);
+}
+
+.killer-avatar {
+  width: 54px;
+  height: 64px;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border: 2px solid var(--crimson);
+}
+
+.killer-room {
+  font-size: 11px;
+  color: var(--cream);
+  opacity: 0.8;
+}
+
+.killer-confession {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.42;
+  color: var(--cream);
+  background: rgba(200, 50, 63, 0.12);
+  border-left: 2.5px solid var(--crimson);
+  text-align: left;
+}
+
+.verdict-stats {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--brass-bright);
+}

@@ -1,0 +1,7 @@
+{
+  "maxSmartHintsPerCase": 3,
+  "highlightCellOnHint": true,
+  "stars3MaxMistakes": 0,
+  "stars2MaxMistakes": 1,
+  "stampDurationMs": 260
+}

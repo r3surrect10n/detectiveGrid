@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
+import { solveCase } from '../src/systems/grid/caseVerify';
+import { computeSmartHint } from '../src/systems/solver/smartHint';
+import { calculateStars, evaluateAccusation } from '../src/systems/verdict/verdict';
+
+describe('M02 Smart Hint solver', () => {
+  it('test_smart_hint_on_empty_case2_deduces_moreau_at_A1', () => {
+    const case2 = M01_CASES[1];
+    const hint = computeSmartHint(case2, {});
+    expect(hint.kind).toBe('deduce_next');
+    expect(hint.suspectId).toBe('moreau');
+    expect(hint.cell).toEqual({ r: 0, c: 0 });
+  });
+
+  it('test_smart_hint_detects_wrongly_placed_suspect', () => {
+    const case2 = M01_CASES[1];
+    const hint = computeSmartHint(case2, { '0,1': 'moreau' });
+    expect(hint.kind).toBe('fix_mistake');
+    expect(hint.suspectId).toBe('moreau');
+  });
+
+  it('test_smart_hint_reports_ready_when_board_is_solved', () => {
+    const case1 = M01_CASES[0];
+    const sol = solveCase(case1, 1).solutions[0];
+    const tokens: Record<string, string> = {};
+    for (const [id, pos] of Object.entries(sol)) {
+      tokens[`${pos.r},${pos.c}`] = id;
+    }
+    const hint = computeSmartHint(case1, tokens);
+    expect(hint.kind).toBe('ready_for_verdict');
+  });
+});
+
+describe('M03 Verdict accusation and stars', () => {
+  it('test_verdict_distinguishes_wrong_killer_on_correct_board', () => {
+    const case2 = M01_CASES[1];
+    const solved = solveCase(case2, 1);
+    const tokens: Record<string, string> = {};
+    for (const [id, pos] of Object.entries(solved.solutions[0])) {
+      tokens[`${pos.r},${pos.c}`] = id;
+    }
+    // Accuse someone innocent (clara) instead of the true killer (beatrice)
+    const wrong = evaluateAccusation(case2, tokens, 'clara', 0, 0);
+    expect(wrong.ok).toBe(false);
+    expect(wrong.reason).toBe('wrong_killer');
+
+    // Accuse the real killer (beatrice)
+    const right = evaluateAccusation(case2, tokens, 'beatrice', 0, 0);
+    expect(right.ok).toBe(true);
+    expect(right.reason).toBe('solved');
+    expect(right.stars).toBe(3);
+    expect(right.confession).toBeTruthy();
+  });
+
+  it('test_stars_formula_respects_tuning_thresholds', () => {
+    expect(calculateStars(0, 0)).toBe(3);
+    expect(calculateStars(1, 0)).toBe(2);
+    expect(calculateStars(0, 1)).toBe(2);
+    expect(calculateStars(1, 1)).toBe(1);
+    expect(calculateStars(3, 2)).toBe(1);
+  });
+});

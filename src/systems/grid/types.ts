@@ -25,6 +25,7 @@ export type ClueConstraint =
 
 export interface CaseSuspect extends SuspectView {
   isVictim?: boolean;
+  confession?: string;
   constraints: ClueConstraint[];
 }
 
