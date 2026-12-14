@@ -1,0 +1,293 @@
+{
+  "title": "Макет в разрезе (Уэс Андерсон)",
+  "text": "Правило: карта выглядит как раскрашенный кукольный макет здания сверху с объёмными стенами в разрезе и крошечными тенями от мебели и фишек-гостей. Свет: тёплый мягкий дневной свет сверху-сбоку, уютная глубина. Форма: толстые стены в разрезе, дружелюбные объёмные силуэты мебели, фишки как эмалевые фигурки настолки. Цвет: пыльно-розовый, горчичный, мятный, терракота комнат + кремовый пол + винный акцент.",
+  "palette": [],
+  "tags": [
+    "2.5D-вид сверху",
+    "тактильный",
+    "настолка",
+    "тёплый"
+  ],
+  "items": [
+    {
+      "file": "steam-2b653f85.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_9b358510285a4b70e446237de5996bc434415c01.1920x1080.jpg?t=1789426289",
+      "page": "https://store.steampowered.com/app/1135690/",
+      "title": "Unpacking — screenshot 2",
+      "credit": "Witch Beam",
+      "license": "© Witch Beam — moodboard only",
+      "api": "steam",
+      "query": "Unpacking",
+      "generated": false,
+      "note": "Берём толстый срез светлых стен кукольного домика, уютную пастельную палитру и тактильную миниатюрную мебель.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "2b653f85d6ea2e7c7768e604737daa712151eead"
+    },
+    {
+      "file": "steam-45c902f9.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127500/ss_605e3ca3cea0ce5dd5d784e51afd7a1b681f9443.1920x1080.jpg?t=1796092230",
+      "page": "https://store.steampowered.com/app/1127500/",
+      "title": "Mini Motorways — screenshot 1",
+      "credit": "Dinosaur Polo Club",
+      "license": "© Dinosaur Polo Club — moodboard only",
+      "api": "steam",
+      "query": "Mini Motorways",
+      "generated": false,
+      "note": "Берём чистый вид сверху на тёпло-кремовом поле, мягкие длинные падающие тени и пастельное цветокодирование блоков (роза, горчица, мята).",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "45c902f924ce6eced08acba0368eea8378c3fd1e"
+    },
+    {
+      "file": "steam-e0a8e73e.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/ss_a49e5fcc5301e8a05a1da7ce233a5377cf680e98.1920x1080.jpg?t=1786951108",
+      "page": "https://store.steampowered.com/app/1455840/",
+      "title": "Dorfromantik — screenshot 1",
+      "credit": "Toukana Interactive",
+      "license": "© Toukana Interactive — moodboard only",
+      "api": "steam",
+      "query": "Dorfromantik",
+      "generated": false,
+      "note": "Берём пастельно-розовый фон диорамы, тёплую терракоту крыш и мягкий масштаб настольного макета.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "e0a8e73e34a789b927c80d44b0c63dec9659b949"
+    },
+    {
+      "file": "steam-c05168e4.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1599600/ss_8c944c593113598b6446b6b5d07962a10fe79ec6.1920x1080.jpg?t=1796928077",
+      "page": "https://store.steampowered.com/app/1599600/",
+      "title": "PlateUp! — screenshot 1",
+      "credit": "It's happening",
+      "license": "© It's happening — moodboard only",
+      "api": "steam",
+      "query": "PlateUp!",
+      "generated": false,
+      "note": "Берём top-down планировку с толстыми срезанными стенами, контрастом полов по комнатам и читаемые фигурки-фишки среди мебели.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c05168e4f3f958559a328bfe8d05fd3ed0d4f355"
+    },
+    {
+      "file": "arena-509abb99.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxMTYyNjgwMy9vcmlnaW5hbF8zYmEyZDFhMzA0OWVjMTIwNzQ2NTY0OWQwMzdiNjBmNi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "page": "https://www.are.na/block/11626803",
+      "title": "Are.na",
+      "credit": "MJ00 Kim · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "pastel architectural scale model interior",
+      "generated": false,
+      "note": "Берём эстетику архитектурного макета из светлого дерева на пыльно-мятном фоне с мягким студийным светом и яркой мини-мебелью.",
+      "w": 1800,
+      "h": 1216,
+      "sha1": "509abb991885fa83b7b320f6814f1f54b79f6c31"
+    },
+    {
+      "file": "artstation-7cfeec2d.webp",
+      "url": "https://cdna.artstation.com/p/assets/images/images/100/949/160/original/iryna-stovbchata-render.webp?1784620808",
+      "page": "https://www.artstation.com/artwork/eg0Blb",
+      "title": " Blooming 3D Room",
+      "credit": "Iryna Stovbchata",
+      "license": "© the author — moodboard only",
+      "api": "artstation",
+      "query": "miniature room diorama pastel",
+      "generated": false,
+      "note": "Берём мягкие округлые формы мини-мебели, тёплый рассеянный свет с мягкими тенями и палитру пыльной розы, крема и шалфея.",
+      "w": 1920,
+      "h": 2400,
+      "sha1": "7cfeec2d48b80036a42f5e55fa3b91d6246c298e"
+    },
+    {
+      "file": "arena-aa786198.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxMzM4MzQxL29yaWdpbmFsX2IyZDI0MWYxMWY2OGQwYWZiYzI4YWI4ZWY5OGYyZDE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTgwMCwiaGVpZ2h0IjoxODAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19?bc=1",
+      "page": "https://www.are.na/block/1338341",
+      "title": "Grand Budapest Hotel",
+      "credit": "Robin Mendoza · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "grand budapest hotel",
+      "generated": false,
+      "note": "Берём симметрию Уэса Андерсона, сочетание горчичного и оливкового с глубоким бордовым акцентом и схему этажа в центре кадра.",
+      "w": 1200,
+      "h": 800,
+      "sha1": "aa786198113a156cfdf3ed7ea32d0080ae80e850"
+    },
+    {
+      "file": "arena-095ee467.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxNzg3MTg3NS9vcmlnaW5hbF81OTNkY2Y1NjY4ODU0Mzc5MzAxNzFkNmFjYzAzYWE4MS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "page": "https://www.are.na/block/17871875",
+      "title": "Are.na",
+      "credit": "emily wenthome · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "dollhouse miniature rooms",
+      "generated": false,
+      "note": "Берём сетку комнат-ячеек кукольного дома с толстыми перегородками и разным цветом каждой комнаты (мята, охра, кремовая плитка, терракота).",
+      "w": 1720,
+      "h": 1290,
+      "sha1": "095ee4677dbe862d95d19c264496afbcd7bb13aa"
+    },
+    {
+      "file": "arena-69a874fe.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyNTE4NzQwMi9vcmlnaW5hbF85ZTJjM2ZjYTAyYjAxMGU4MmYxMWY4ZDBkY2ZmNDRiMi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "page": "https://www.are.na/block/25187402",
+      "title": "19th Century Parcheesi Board",
+      "credit": "tess murdoch · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "vintage board game board",
+      "generated": false,
+      "note": "Берём строгую симметрию top-down настольного поля в деревянной рамке и тактильные цветные фишки (пыльная роза, горчица, терракота).",
+      "w": 1800,
+      "h": 1201,
+      "sha1": "69a874fe6f166f9d94f210aa69657e5f3d186c91"
+    }
+  ],
+  "pros": [
+    "сразу вызывает улыбку и ощущение дорогой настольной игры",
+    "отлично работает и для отеля, и для бытовых кофеен/пекарен в Daily"
+  ],
+  "cons": [
+    "дороже в отрисовке спрайтов мебели",
+    "при 9x9 нужно следить, чтобы тени не съедали читаемость"
+  ],
+  "dropped": [
+    {
+      "file": "steam-1f5b2825.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_b32bfdd3f68e1f9e264bd37e10a464629ca034f8.1920x1080.jpg?t=1789426289",
+      "sha1": "1f5b28256bc2c2b0e3320d2fc474bb73f10f22af"
+    },
+    {
+      "file": "steam-ebbf46de.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_8ad1858b98d2a04212a44b65ce2ae199e02a87cd.1920x1080.jpg?t=1789426289",
+      "sha1": "ebbf46def16a23a47f1f89d127ed9e690cbbcb1d"
+    },
+    {
+      "file": "steam-7eebaacd.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127500/ss_7a57d11fd0d3a097b02645f96b49f81793b6ac7f.1920x1080.jpg?t=1796092230",
+      "sha1": "7eebaacdc1bf9399cd5c366cd145a16355db907d"
+    },
+    {
+      "file": "steam-64c1e4cd.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/ss_5388583373f0895184a83c4db492e6f6dff5af2d.1920x1080.jpg?t=1786951108",
+      "sha1": "64c1e4cd849f847f0e0a50d2a2b780d498e68460"
+    },
+    {
+      "file": "steam-876affc1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1599600/ss_2fb45e66d1b4e8c3d8fe6743fad278bcc082c2d5.1920x1080.jpg?t=1796928077",
+      "sha1": "876affc117771a3bca6f4df276bc8cb411f58376"
+    },
+    {
+      "file": "arena-e561fea1.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxMDQzMjU3NS9vcmlnaW5hbF9kNTIzN2FmOGZhYTUzODg0ZTQ3MmUxOWYyNmZhZmJiOC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "e561fea1456475affcf29983abdd85ddcf152eee"
+    },
+    {
+      "file": "openverse-5f4ff2cf.jpg",
+      "url": "https://live.staticflickr.com/5081/5257598060_579ae69473.jpg",
+      "sha1": "5f4ff2cf6d92570b51c13a250201e7fe7bebf724"
+    },
+    {
+      "file": "openverse-480e64a4.jpg",
+      "url": "https://live.staticflickr.com/3518/3459536923_aab8575779_b.jpg",
+      "sha1": "480e64a40196e2cfab4ced03f2636f81bb36391d"
+    },
+    {
+      "file": "openverse-decba0f5.jpg",
+      "url": "https://live.staticflickr.com/5098/5488556482_c1cce1c821.jpg",
+      "sha1": "decba0f5eae6de4f9a5bdaeab3bbca2a067682c4"
+    },
+    {
+      "file": "arena-2cb54bff.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI5MzU4MTU5L29yaWdpbmFsXzUzNDdhZTdiYmVmZWU4MjRlNmYzZTk2NDY2N2I4NzA3LnBuZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTgwMCwiaGVpZ2h0IjoxODAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19?bc=0",
+      "sha1": "2cb54bffc664cd76a44ab247546e53b4ebe2dc16"
+    },
+    {
+      "file": "arena-4e000005.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0MjI0MjE5L29yaWdpbmFsXzczYjRjYmUwZDM3NjMxMzQxY2NjY2YwNjlkMGI3MjkwLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTgwMCwiaGVpZ2h0IjoxODAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19?bc=1",
+      "sha1": "4e000005e088c804f61702454945b6d3ef96f06e"
+    },
+    {
+      "file": "arena-157177bc.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyMTA5NjA5Ni9vcmlnaW5hbF82N2Q5MjQxMzJmYjcyZDU2M2M4ZTk0NDNjZWI0MGE0NS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "157177bc5b7a2471008ac334ca21f4fca160d200"
+    },
+    {
+      "file": "arena-fcd3b78c.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyMDUyMDM2NS9vcmlnaW5hbF9kNTAxMWQzOTY0NGUwMGY0NDdkN2FkZmYwNjFhNWNmZC5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "fcd3b78c93c9ea739979815dc190fa8d14c80ebd"
+    },
+    {
+      "file": "arena-eeec97f0.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxMzEzODg4OS9vcmlnaW5hbF8wYmFhN2E5NDY3MGE1NWE4Mjg1OWMxYmFiMzQwZTdiZC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "eeec97f0e911d9877befa68f3a546b065f87dc5c"
+    },
+    {
+      "file": "arena-959d43b4.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyNzQ4MzcyMS9vcmlnaW5hbF80ZmNlZDg1M2M1Yzc4NjFiNTU3Mjc2YjdlYWM2ZTIwOS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "959d43b482577c3daa83ca4219dc732d84364b40"
+    },
+    {
+      "file": "openverse-3e56a102.jpg",
+      "url": "https://live.staticflickr.com/49/188635418_4e19d84653_b.jpg",
+      "sha1": "3e56a102d8d6735b484b3b98866b0f54c2e1b911"
+    },
+    {
+      "file": "openverse-c974f270.jpg",
+      "url": "https://live.staticflickr.com/2686/4163852798_f128d7db2b_b.jpg",
+      "sha1": "c974f270a5448eccb7892d11ad8ce3824ee2b3c4"
+    },
+    {
+      "file": "openverse-a3126976.jpg",
+      "url": "https://live.staticflickr.com/3077/3124490515_0b60f19524_b.jpg",
+      "sha1": "a31269762e651ef49892a2e0e71ceba71ded650a"
+    },
+    {
+      "file": "openverse-a4582fea.jpg",
+      "url": "https://live.staticflickr.com/5092/5417083039_2a558040f7_b.jpg",
+      "sha1": "a4582feae8fb13c78f5a9d8733b8c18a4116af67"
+    },
+    {
+      "file": "openverse-e5fed201.jpg",
+      "url": "https://live.staticflickr.com/5180/5417691934_b48c6484d3_b.jpg",
+      "sha1": "e5fed201955b9a5b4cfaf7637e1a5b311734a222"
+    },
+    {
+      "file": "openverse-368bc843.jpg",
+      "url": "https://live.staticflickr.com/5252/5417691448_904a51c898_b.jpg",
+      "sha1": "368bc843ef79da7596b3742e07f5a0b31529ea18"
+    },
+    {
+      "file": "arena-6807de4c.gif",
+      "url": "https://d2w9rnfcy7mm78.cloudfront.net/10547173/original_94d862c2d53fe8037a05c7c3d3f3a5b7.gif?1612299250?bc=0",
+      "sha1": "6807de4c7d48c991b99e22fab0b6a0bc3b5582a9"
+    },
+    {
+      "file": "arena-eb497564.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxMjAzNDUxNS9vcmlnaW5hbF83MTQwZjZjY2M0ZjAyZGQwN2M1OTAzMmVjMTg2MGFkNS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "eb497564c607520e17575f6aa4a7f9f8ba83ac7c"
+    },
+    {
+      "file": "arena-d2291647.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxNjAyMTAwOS9vcmlnaW5hbF9jYjM4ODJkMWY2ZjFmNjdiMDQ3ZGNlMzQzNTkzNTUxZC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "d22916479ae2551dfcff246f0210c8965387df73"
+    },
+    {
+      "file": "arena-ba5f3c5d.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyNTg4MTYwOC9vcmlnaW5hbF81OGU4MTkwYTBjOWU3MTgxNzhhMDQ2NGJjMTFhMDYyYS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "ba5f3c5d4ade3626fc735c2ae7d8fb805ffb21b3"
+    },
+    {
+      "file": "arena-cc7b484c.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxNTg1NDkxNy9vcmlnaW5hbF9mMTA1MmU1YTk2Mzc0ZjU1MDhiZjZlYTc0NjVjZjMzZi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "cc7b484c9f01aa025ebe08041cb3b40d8772f207"
+    },
+    {
+      "file": "arena-c6cc358b.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyOTM3NzY1OC9vcmlnaW5hbF9lM2MwMzI5NDE4ZmU0Njc3ZjA0MTE3ODAzYTJkNjUzNi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "c6cc358b0004c790cf494f8876b266ac2c773c4a"
+    }
+  ]
+}

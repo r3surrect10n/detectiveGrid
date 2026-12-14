@@ -1,0 +1,326 @@
+{
+  "title": "Газетная тушь и бумага детектива",
+  "text": "Правило: живая книжная иллюстрация на кремовой бумаге — чёткие линии тушью, мягкие акварельные комнаты и один алый цвет сургуча для вещдоков и вердикта. Свет: чистый дневной, высокий контраст без тёмных теней. Форма: тонкие архитектурные планы + выразительные карикатурные портреты. Цвет: слоновая кость, угольная тушь, приглушённые пастели комнат, алый штамп.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "дневной свет",
+    "SVG/Canvas",
+    "книжный Murdoku"
+  ],
+  "items": [
+    {
+      "file": "steam-2809ca65.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359510/ss_71f91f6608d659261243390fccb8bbf9e5e08f34.1920x1080.jpg?t=1771579217",
+      "page": "https://store.steampowered.com/app/359510/",
+      "title": "Tangle Tower — screenshot 1",
+      "credit": "SFB Games",
+      "license": "© SFB Games — moodboard only",
+      "api": "steam",
+      "query": "Tangle Tower",
+      "generated": false,
+      "note": "Чёткий чёрный тушевой контур портрета с белой бумажной обводкой и точечным алым акцентом улики на тёплом интерьере",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "2809ca65086b7c3d9769d1d3c7ec306229c11df3"
+    },
+    {
+      "file": "steam-3c133c45.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359510/ss_46e3af092c6eb947a6dbe97f312a5ecd48c318f0.1920x1080.jpg?t=1771579217",
+      "page": "https://store.steampowered.com/app/359510/",
+      "title": "Tangle Tower — screenshot 3",
+      "credit": "SFB Games",
+      "license": "© SFB Games — moodboard only",
+      "api": "steam",
+      "query": "Tangle Tower",
+      "generated": false,
+      "note": "Чистые белые карточки улик и подозреваемых с тушевыми иконками, алым акцентом и наглядной сеткой дедукции",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "3c133c458b759694c3826358f700ffdf7f7ab19f"
+    },
+    {
+      "file": "steam-57dd2611.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1546920/ss_cd060d7a463f78e707173e18370f54adb55ef181.1920x1080.jpg?t=1741784169",
+      "page": "https://store.steampowered.com/app/1546920/",
+      "title": "Overboard! — screenshot 1",
+      "credit": "inkle Ltd",
+      "license": "© inkle Ltd — moodboard only",
+      "api": "steam",
+      "query": "Overboard!",
+      "generated": false,
+      "note": "Выразительные дневные портреты с графичной цветовой лепкой, алым акцентом платья и круглыми иконками улик",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "57dd2611fd67cba402abb421278816d6725d2b32"
+    },
+    {
+      "file": "steam-605c6f40.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1546920/ss_6624a85fa17a278fe06f1dd888e04cf5e4e4dcfd.1920x1080.jpg?t=1741784169",
+      "page": "https://store.steampowered.com/app/1546920/",
+      "title": "Overboard! — screenshot 2",
+      "credit": "inkle Ltd",
+      "license": "© inkle Ltd — moodboard only",
+      "api": "steam",
+      "query": "Overboard!",
+      "generated": false,
+      "note": "Схематичный план комнат с цветовым выделением активной зоны, силуэтами персонажей и мгновенной читаемостью подписей",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "605c6f40d424fffacc4a67e80122d3610697f55a"
+    },
+    {
+      "file": "arena-c13c9a9e.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MzQzNzMxNy9vcmlnaW5hbF8wZGRkNDA0NmZkYzUxZDMyMmM3ZThkZGM0MzQ3ZDJmNy5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "page": "https://www.are.na/block/53437317",
+      "title": "image",
+      "credit": "Hadar Barak · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "editorial ink illustration",
+      "generated": false,
+      "note": "Газетная карикатура чёрной тушью на тёплой бумаге: выразительная переменная линия и характерный силуэт без лишних теней",
+      "w": 1200,
+      "h": 1069,
+      "sha1": "c13c9a9ede7414dd8547eccd434060f5cd0eef0d"
+    },
+    {
+      "file": "openverse-87b02108.jpg",
+      "url": "https://images.metmuseum.org/CRDImages/dp/original/DP-44855-001.jpg",
+      "page": "https://www.metmuseum.org/art/collection/search/640398",
+      "title": "Lyndhurst for George Merritt, Tarrytown, New York (first floor plan)",
+      "credit": "Alexander Jackson Davis",
+      "license": "CC0",
+      "api": "openverse",
+      "query": "architectural floor plan drawing watercolor",
+      "generated": false,
+      "note": "Архитектурный план особняка на тёплой кремовой бумаге: жирные чёрные стены, нежная акварельная заливка комнат и засечная типографика",
+      "w": 3922,
+      "h": 1883,
+      "sha1": "87b0210886315dff7fcb4c23d82fcb377f122761",
+      "source": "met",
+      "attribution": "\"Lyndhurst for George Merritt, Tarrytown, New York (first floor plan)\" by Alexander Jackson Davis is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/."
+    },
+    {
+      "file": "arena-f31da6f2.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjY1ODA4OS9vcmlnaW5hbF8yMTk5ZGNiYWExZWRhMTEzOTc4YjU4ZjY1YmFjOWQ3Mi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "page": "https://www.are.na/block/52658089",
+      "title": "December 1982",
+      "credit": "Thy Dodo · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "new yorker ink watercolor illustration",
+      "generated": false,
+      "note": "Журнальная иллюстрация тушью с лёгкими акварельными пятнами на чистом светлом листе и единым алым заголовком",
+      "w": 1212,
+      "h": 1628,
+      "sha1": "f31da6f2f9d5554e8f0bcf98f166a13c19c44b7d"
+    },
+    {
+      "file": "arena-709a7288.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxMTM2MjA0NC9vcmlnaW5hbF8yNTA5NWNiZjlmMGRlODVmMTc3YjA3NDY5YmFmZTM0Ny5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "page": "https://www.are.na/block/11362044",
+      "title": "Are.na",
+      "credit": "Yiou Wang · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "chris ware architectural",
+      "generated": false,
+      "note": "Линь-клер архитектурная графика, тёплая бумага и газетная вёрстка колонок с чёткой модульной сеткой и подписями",
+      "w": 1580,
+      "h": 1363,
+      "sha1": "709a7288b82a4331a1eaecbb061763cf6000d8ec"
+    },
+    {
+      "file": "arena-edd1e98d.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIzMjc0NDc5NC9vcmlnaW5hbF83MTQ4YTQ1OGYyYjdiZTA1NWE0NDRmOTNhYzgzMmY4NC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "page": "https://www.are.na/block/32744794",
+      "title": "Are.na",
+      "credit": "Benjamin Hallam · Are.na",
+      "license": "unknown (repost) — moodboard only",
+      "api": "arena",
+      "query": "red wax seal paper",
+      "generated": false,
+      "note": "Материальность глубокого алого сургуча с газетным штампом на фактурной бумаге — эталон акцентного цвета вердикта и улики",
+      "w": 736,
+      "h": 920,
+      "sha1": "edd1e98d10a9f2fbaec268a76b719cbec366271e"
+    }
+  ],
+  "pros": [
+    "мгновенная читаемость на телефоне даже на солнце",
+    "легчайшая графика для mini-apps",
+    "прямая преемственность с Murdoku"
+  ],
+  "cons": [
+    "меньше вау-эффекта в тёмной теме Telegram",
+    "требует классной графики портретов, иначе покажется суховатым"
+  ],
+  "dropped": [
+    {
+      "file": "steam-e9bbf898.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359510/ss_67355c72d325287de0fee7fbeac87a265bb2f7ac.1920x1080.jpg?t=1771579217",
+      "sha1": "e9bbf8981ae4a2135622283c5c16744e7e9a2931"
+    },
+    {
+      "file": "steam-08866b00.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1709880/ss_0d4db517869c1760c344d6a136ee97f4b7efebfb.1920x1080.jpg?t=1794958716",
+      "sha1": "08866b0038cec4b5aac061cf8d2b525db902b2d8"
+    },
+    {
+      "file": "steam-19f0615d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1709880/ss_2b91f9d8034d75d6ef9972916c1fbbfa7a05e39e.1920x1080.jpg?t=1794958716",
+      "sha1": "19f0615d833ced923813550a1d547705ed084456"
+    },
+    {
+      "file": "steam-11e190df.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1709880/ss_2dcad33ed9e7dbf3b9fd775f2b898d4a1381d9eb.1920x1080.jpg?t=1794958716",
+      "sha1": "11e190dfd80061014dee04cf24891269c9a6d1cf"
+    },
+    {
+      "file": "steam-95f0d4b9.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1546920/ss_c9a97a87c917fa41097531fffd191f3c85d5866d.1920x1080.jpg?t=1741784169",
+      "sha1": "95f0d4b9c1fcb758af3f9e3572a424c2fc048436"
+    },
+    {
+      "file": "arena-077fe443.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1NDE5NzQyMS9vcmlnaW5hbF8wMDMxZWQ1NTlkMTQ4ZTdmOGNhNmRkM2EyMGU3M2E1My5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "077fe443f761567df7137e2e4c4a51291f9bcdc9"
+    },
+    {
+      "file": "arena-a6de7c00.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MzY3NTg4Mi9vcmlnaW5hbF81OWMyZmYwOTFhZDU0YzM3ODE3NjM5MTExMzE0OGJmNy5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "a6de7c0008ad6495cb2de72691ec5214fff3a903"
+    },
+    {
+      "file": "arena-3bb4f2b2.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIxNDkzNzMvb3JpZ2luYWxfY2Q4NDBlN2Y5YjY2N2ZlYmM5MjdjZGIzMGJiZWU3MjkuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxODAwLCJoZWlnaHQiOjE4MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=?bc=1",
+      "sha1": "3bb4f2b28178a7804fbdf7e3544ba4c57e773283"
+    },
+    {
+      "file": "wikimedia-d485348f.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Sherlock_Holmes_Portrait_Paget.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "sha1": "d485348f92a04ab84c32a547bfac0e991638188e"
+    },
+    {
+      "file": "wikimedia-7d407e97.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Sidney_Paget_-_Original_illustration_of_The_Death_of_Sherlock_Holmes%2C_1893.png/1280px-Sidney_Paget_-_Original_illustration_of_The_Death_of_Sherlock_Holmes%2C_1893.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "7d407e977384f9892d0fd4bc8488c80b9fe12750"
+    },
+    {
+      "file": "arena-4c3f9a8a.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MTMzMjA1Mi9vcmlnaW5hbF9mOTVlYmMwYjkyYTEwYzFmZTQ4MDBmYmFiMTlmMmVkZS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "4c3f9a8a408b9570c6d9fdd8a6df3a15983cbaa6"
+    },
+    {
+      "file": "arena-9c75d5ba.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjkzNDEwMi9vcmlnaW5hbF84Y2NiNmQ5ZWM0MGQwYTdkZTZjNTAyYjQ3YTRjOTg3MS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "9c75d5ba0e034e3363b0eaba9cb731c6c79a34d9"
+    },
+    {
+      "file": "wikimedia-fddb9432.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Library_of_Congress%2C_Washington%2C_D.C._Partial_floor_plan_LCCN2002709225.tif/lossy-page1-1280px-Library_of_Congress%2C_Washington%2C_D.C._Partial_floor_plan_LCCN2002709225.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "fddb9432c722d3c7b82e4789843b1ae9e6b9a51a"
+    },
+    {
+      "file": "wikimedia-d5e1890f.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Portrait_of_Sherlock_Holmes_by_Sidney_Paget-Cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "sha1": "d5e1890ff2c64cc4e69ae4fb3c765034b6d4f66c"
+    },
+    {
+      "file": "wikimedia-022073c5.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Second_Floor_plan_%281988_Drawing%2C_The_Newport_Collaborative%2C_architects%29._-_Army_and_Navy_Young_Mens%27_Christian_Association_%28YMCA%29%2C_50_Washington_Street%2C_Newport%2C_Newport_County%2C_HABS_RI%2C3-NEWP%2C79-25.tif/lossy-page1-1280px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "022073c52ba38727804475984d93528ec9cc2020"
+    },
+    {
+      "file": "wikimedia-a9a1d7e3.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Third_Floor_plan_%281988_Drawing%2C_The_Newport_Collaborative%2C_architects%29._-_Army_and_Navy_Young_Mens%27_Christian_Association_%28YMCA%29%2C_50_Washington_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C79-26.tif/lossy-page1-1280px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "a9a1d7e3d518d2d867dd1b5ab8b0e3f14c3fa371"
+    },
+    {
+      "file": "wikimedia-d7235bb3.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/First_Floor_Plan_-_Samuel_Findley_School%2C_Tallmadge_and_Cuyahoga_Streets%2C_Akron%2C_Summit_County%2C_OH_HABS_OH-2480_%28sheet_4_of_12%29.png/1280px-First_Floor_Plan_-_Samuel_Findley_School%2C_Tallmadge_and_Cuyahoga_Streets%2C_Akron%2C_Summit_County%2C_OH_HABS_OH-2480_%28sheet_4_of_12%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "d7235bb3a90f9b35c5c1e9e673150cd8309c1a3f"
+    },
+    {
+      "file": "openverse-1be80075.jpg",
+      "url": "https://images.metmuseum.org/CRDImages/dp/original/DP244882.jpg",
+      "sha1": "1be80075636541b94b7308e21f6bbf40f8bce64c"
+    },
+    {
+      "file": "arena-ac3bf352.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjQ0MTM4Ni9vcmlnaW5hbF83NjEwZDljY2RiOGE3OWZkMTdkMzc3NjRmYWQzNTFhMS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "ac3bf3526972c07ebdc110c3ac8c7234fddca311"
+    },
+    {
+      "file": "arena-b8217b5d.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1Mjc5MDEwNS9vcmlnaW5hbF9kNjg4OGY1NmRjYWI1ZDVkYzI3NjE3OGQ1MTMyMDRiYi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "b8217b5df49a9b6d162280c8c511b32c8db9e7ef"
+    },
+    {
+      "file": "arena-0738adb3.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIzNzY3NjEzNi9vcmlnaW5hbF82NDUzNzAzN2RiYzU0ODkzMmQ4ZTY4ZTIyZmNhODUwNC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "0738adb37641fbeb28ee1e59fbae2b15bd43bf46"
+    },
+    {
+      "file": "arena-4e42df67.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0ODUxOTY2Ny9vcmlnaW5hbF9lZGMwNzdlMjcwYWQ5NmJkYzEwY2JkMjA1NzI4MGExYi5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxODAwLCJoZWlnaHQiOjE4MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=?bc=0",
+      "sha1": "4e42df67473350dbd26544d20e571448549af41e"
+    },
+    {
+      "file": "arena-58a435c9.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0NTc4MzcyNi9vcmlnaW5hbF9hZjVhMzA3ODQ0OTM3OWQxMzNmY2RlZmI2OWNkMjQ1Mi5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxODAwLCJoZWlnaHQiOjE4MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=?bc=0",
+      "sha1": "58a435c91c540e8c25f1380a28a87e3168c71d4b"
+    },
+    {
+      "file": "arena-893a1652.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0NzAwNDk0MS9vcmlnaW5hbF9mMjNkZGQ5MzQ2Mjg0MDIzMzQ2MTc4NGZmNTI1NzQzZS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "893a1652cf2121aa3f1806a95c9a87204d880a61"
+    },
+    {
+      "file": "arena-a7d53d8d.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIzNzkxMDY4MS9vcmlnaW5hbF9hNDY5ODI2NGYxN2Q0MjcyMjFmMTAwMjYxMjExNmE0Mi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "a7d53d8d323edad1d11dd5820c1719ee583b5703"
+    },
+    {
+      "file": "arena-cf375044.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIzNzkxMDY4Mi9vcmlnaW5hbF85NTQ0ZmNlMDdmNTJmOGExMWE3OWViODY1OGQ0Njg4OC5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "cf3750448249a6ca66065fe8fa3d863b403ebdca"
+    },
+    {
+      "file": "arena-f493a32e.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1NDE5NzQ0Ni9vcmlnaW5hbF9mYTQxYzgwYTExYjA4ODMxZTg4ODhhMDdmN2ZiZDc3ZS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "f493a32ed692b606356b71a175f6e5fbdc194abe"
+    },
+    {
+      "file": "arena-a8ea0ada.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyMDY0NzYwL29yaWdpbmFsX2RiM2JhZWI3NzcyZmY4MzYwNTQ5MmNmMDkwMjdiNzBmLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTgwMCwiaGVpZ2h0IjoxODAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19?bc=1",
+      "sha1": "a8ea0ada88d6bcf622ee30f9b15972679c67837e"
+    },
+    {
+      "file": "openverse-61cb7972.jpg",
+      "url": "https://live.staticflickr.com/3187/3059523841_47921609c2_b.jpg",
+      "sha1": "61cb7972f74a7173b7d79bb5d89c4c8288ab3100"
+    },
+    {
+      "file": "openverse-eb85f694.jpg",
+      "url": "https://live.staticflickr.com/2236/2049368918_3da037733e_b.jpg",
+      "sha1": "eb85f6947c7a0d8c2b9bb3e44db987617f74c554"
+    },
+    {
+      "file": "openverse-5ad0cb17.jpg",
+      "url": "https://live.staticflickr.com/3663/3439532360_97111db192.jpg",
+      "sha1": "5ad0cb17b48e4c3097881e8c769a21ab9c6ef3e9"
+    },
+    {
+      "file": "arena-afcd25a3.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MTA4NDk0NC9vcmlnaW5hbF81ZGVmNmQ1MjdkZTcyMjQ2OThmMGQzMzI0ZGY4YWU2Mi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "afcd25a315716258400d69aa9239f350cc380508"
+    },
+    {
+      "file": "arena-61152a16.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIzMDQ5MjExOS9vcmlnaW5hbF8xZGRkNjg3ZjNmNmRlNWY3MzkzOTIzMGExZDMzMDU5NC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "61152a1693a3c97f1bc5e71189f2adaecd628f38"
+    }
+  ]
+}

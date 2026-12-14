@@ -1,0 +1,267 @@
+{
+  "title": "Ар-деко: чёрный бархат и латунь",
+  "text": "Правило: план помещения — тёмный ювелирный чертёж, где стены и мебель светятся тёплой латунью на глубоком графите, а алый цвет загорается только на уликах и вердикте. Свет: ночная настольная лампа, мягкое свечение золота. Форма: строгая геометрия ар-деко, двойные рамки, чёткие силуэты без мультяшности. Цвет: глубокий графит/изумруд, тёплая латунь, слоновая кость, алый акцент.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "тёмная тема",
+    "ар-деко",
+    "премиум"
+  ],
+  "items": [
+    {
+      "file": "steam-e57e9c57.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/316790/ss_e57e9c5775d7f3b6748dea9388df83a0201155c8.1920x1080.jpg?t=1793138379",
+      "page": "https://store.steampowered.com/app/316790/",
+      "title": "Grim Fandango Remastered — screenshot 1",
+      "credit": "Double Fine Productions, Shiny Shoe",
+      "license": "© Double Fine Productions, Shiny Shoe — moodboard only",
+      "api": "steam",
+      "query": "Grim Fandango Remastered",
+      "generated": false,
+      "note": "глубокий изумрудный интерьер ар-деко с латунной люстрой и матово-чёрной геометрической рамкой по краям экрана",
+      "w": 1280,
+      "h": 720,
+      "sha1": "e57e9c5775d7f3b6748dea9388df83a0201155c8"
+    },
+    {
+      "file": "steam-c775e73d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/735290/ss_11d445b0e6014d4903876bf61e1859ae86ee4184.1920x1080.jpg?t=1789950035",
+      "page": "https://store.steampowered.com/app/735290/",
+      "title": "Genesis Noir — screenshot 1",
+      "credit": "Feral Cat Den",
+      "license": "© Feral Cat Den — moodboard only",
+      "api": "steam",
+      "query": "Genesis Noir",
+      "generated": false,
+      "note": "угольно-бархатный фон, тонкие светящиеся контуры силуэтов и минимальный золотой акцент на ключевых объектах",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c775e73d72a90d38bbdd6664d8eace24c783c9e1"
+    },
+    {
+      "file": "steam-947c4c40.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/735290/ss_9cebd7e389311f8bc20114b7edf301340434e052.1920x1080.jpg?t=1789950035",
+      "page": "https://store.steampowered.com/app/735290/",
+      "title": "Genesis Noir — screenshot 3",
+      "credit": "Feral Cat Den",
+      "license": "© Feral Cat Den — moodboard only",
+      "api": "steam",
+      "query": "Genesis Noir",
+      "generated": false,
+      "note": "контрастный силуэт детектива и тёплое круговое свечение фокуса на матово-чёрном поле",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "947c4c40f2c2946b959ee94872e2809a61b5ae42"
+    },
+    {
+      "file": "steam-35cd0abf.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/475550/ss_35cd0abff26d8b4c1fdae2c11c5dd5a726059532.1920x1080.jpg?t=1794572346",
+      "page": "https://store.steampowered.com/app/475550/",
+      "title": "Beholder — screenshot 2",
+      "credit": "Alawar Stargaze (Warm Lamp Games)",
+      "license": "© Alawar Stargaze (Warm Lamp Games) — moodboard only",
+      "api": "steam",
+      "query": "Beholder",
+      "generated": false,
+      "note": "тёмный план-срез комнат с тёплыми пятнами лампового света, силуэтами подозреваемых и точечными алыми метками",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "35cd0abff26d8b4c1fdae2c11c5dd5a726059532"
+    },
+    {
+      "file": "wikimedia-97143659.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Chrysler_Building_%281%29_11.jpg/1280px-Chrysler_Building_%281%29_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Chrysler_Building_(1)_11.jpg",
+      "title": "Chrysler Building (1) 11",
+      "credit": "PortableNYCTours",
+      "license": "CC BY-SA 4.0",
+      "api": "wikimedia",
+      "query": "Chrysler Building elevator doors",
+      "generated": false,
+      "note": "тёмное дерево с резкой латунной графикой веера и лучей как образец орнамента для карточек и заголовков",
+      "w": 1280,
+      "h": 1707,
+      "sha1": "971436599c156345cb559d8d39a2d0956c402783"
+    },
+    {
+      "file": "wikimedia-ad1f61cb.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Art_Deco_entrance_of_the_H%C3%B4tel_Clarendon%2C_rue_Sainte-Anne%2C_Quebec_City.jpg/1280px-Art_Deco_entrance_of_the_H%C3%B4tel_Clarendon%2C_rue_Sainte-Anne%2C_Quebec_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Art_Deco_entrance_of_the_H%C3%B4tel_Clarendon,_rue_Sainte-Anne,_Quebec_City.jpg",
+      "title": "Art Deco entrance of the Hôtel Clarendon, rue Sainte-Anne, Quebec City",
+      "credit": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "api": "wikimedia",
+      "query": "Art Deco brass doors",
+      "generated": false,
+      "note": "латунная геометрическая типографика на чёрной плашке, ажурные решётки дверей и одинокий алый щит-акцент",
+      "w": 1280,
+      "h": 673,
+      "sha1": "ad1f61cb438d5810d8f6c54ffab1ea36c481c3a8"
+    },
+    {
+      "file": "wikimedia-18553b6e.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Chicago_carbide_and_carbon_building%2C_1929%2C_ingresso_04_porte.jpg/1280px-Chicago_carbide_and_carbon_building%2C_1929%2C_ingresso_04_porte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Chicago_carbide_and_carbon_building,_1929,_ingresso_04_porte.jpg",
+      "title": "Chicago carbide and carbon building, 1929, ingresso 04 porte",
+      "credit": "Sailko",
+      "license": "Public domain",
+      "api": "wikimedia",
+      "query": "Art Deco brass doors",
+      "generated": false,
+      "note": "тёплый блеск матовой латуни, ступенчатые прямоугольные рамки ар-деко и контрастный стык с чёрным мрамором",
+      "w": 1280,
+      "h": 2385,
+      "sha1": "18553b6ede14d352d52a32efb0b4737860f3df6a"
+    },
+    {
+      "file": "openverse-806d90a7.jpg",
+      "url": "https://live.staticflickr.com/3613/3573510434_d3c297abee_b.jpg",
+      "page": "https://www.flickr.com/photos/24029425@N06/3573510434",
+      "title": "Les Pastorales de Longus, ou Daphnis et Chloe",
+      "credit": "Boston Public Library",
+      "license": "CC BY 2.0",
+      "api": "openverse",
+      "query": "art deco geometric gold black",
+      "generated": false,
+      "note": "чёрная фактурная подложка с тонкой золотой геометрией линий и строго дозированным багряным акцентом",
+      "w": 1024,
+      "h": 578,
+      "sha1": "806d90a78c474714c4fe4c21d17ddf2c5aa2ffce",
+      "source": "flickr",
+      "attribution": "\"Les Pastorales de Longus, ou Daphnis et Chloe\" by Boston Public Library is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/."
+    },
+    {
+      "file": "openverse-a417888f.jpg",
+      "url": "https://live.staticflickr.com/3020/2472681322_aff0180518_b.jpg",
+      "page": "https://www.flickr.com/photos/28481088@N00/2472681322",
+      "title": "Art deco in U.S.A.",
+      "credit": "tanakawho",
+      "license": "CC BY-NC 2.0",
+      "api": "openverse",
+      "query": "art deco geometric gold black",
+      "generated": false,
+      "note": "ночное контровое свечение тёплой янтарной сетки и зигзагов внутри тяжёлых чёрных переплётов стен",
+      "w": 768,
+      "h": 1024,
+      "sha1": "a417888f78809e632a210ed3189e88e0f0680409",
+      "source": "flickr",
+      "attribution": "\"Art deco in U.S.A.\" by tanakawho is licensed under CC BY-NC 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc/2.0/."
+    }
+  ],
+  "pros": [
+    "выглядит дорого и мгновенно выделяется в Telegram Dark Mode",
+    "высокий контраст фигур и вещдоков"
+  ],
+  "cons": [
+    "тяжелее читается на ярком солнце",
+    "для бытовых Daily-дел понадобится аккуратная адаптация тона"
+  ],
+  "dropped": [
+    {
+      "file": "steam-94c4a6ae.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/316790/ss_94c4a6ae4fcd2a1d44b767821b6378d7ad2e0516.1920x1080.jpg?t=1793138379",
+      "sha1": "94c4a6ae4fcd2a1d44b767821b6378d7ad2e0516"
+    },
+    {
+      "file": "steam-26a12b80.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/316790/ss_26a12b801d833e3f5b930568775568523c5090b3.1920x1080.jpg?t=1793138379",
+      "sha1": "26a12b801d833e3f5b930568775568523c5090b3"
+    },
+    {
+      "file": "steam-091711ae.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/735290/ss_4aa381ea727f973115f18f4aa544ff53b85471bd.1920x1080.jpg?t=1789950035",
+      "sha1": "091711aee8037fc58c4cc869d65548499aeed34d"
+    },
+    {
+      "file": "steam-f4132e07.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/475550/ss_f4132e073a69be519c14c4286681b03eba90f251.1920x1080.jpg?t=1794572346",
+      "sha1": "f4132e073a69be519c14c4286681b03eba90f251"
+    },
+    {
+      "file": "wikimedia-7cc9bd12.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Elevator_doors_of_Chrysler_Building_%281927-30%29.jpg/1280px-Elevator_doors_of_Chrysler_Building_%281927-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "7cc9bd1284502ae2e82f7a16bc411d709e82f0f8"
+    },
+    {
+      "file": "wikimedia-81342bfb.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Chrysler_Building_elevator_doors_closed.jpg/1280px-Chrysler_Building_elevator_doors_closed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "81342bfb2d8e2aaa237643dc081f9e473c8e2ac4"
+    },
+    {
+      "file": "arena-1846dcc0.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjI3NzQwOC9vcmlnaW5hbF9kMzlhNzExNjQ4ZjI1MWIwZWE5NTcxZTk3ZDdiNmIzNy5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "1846dcc0b6eaa7f9774ccfa0c6f635e54caebda4"
+    },
+    {
+      "file": "arena-6f722372.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0NjgyMjgwL29yaWdpbmFsX2ZkMDg5YTUxNDFkYzU2NzIyNGIxOTExNGEyNGNkNDU3LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTgwMCwiaGVpZ2h0IjoxODAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19?bc=1",
+      "sha1": "6f7223721d7525526e6db462c573ba2f78dc45ef"
+    },
+    {
+      "file": "arena-d89d52c9.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1Mjk4MzI1NS9vcmlnaW5hbF80ZWRjMmQzZjcwYzllMjYyYjcyMDM2OWMwNGFmZjE3OS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "d89d52c9f061b31fb777fd08c4ceb26f4d0473f0"
+    },
+    {
+      "file": "openverse-01cc5672.jpg",
+      "url": "https://live.staticflickr.com/5573/29936012171_f766715503_b.jpg",
+      "sha1": "01cc567218d01663e4bee096d55aef293b75941b"
+    },
+    {
+      "file": "openverse-1b7c91e3.jpg",
+      "url": "https://live.staticflickr.com/7297/9276471325_eb7e9cd5f3.jpg",
+      "sha1": "1b7c91e389b8a9deaf446f07bae60ae63b913a75"
+    },
+    {
+      "file": "openverse-2f088da3.jpg",
+      "url": "https://live.staticflickr.com/3778/9276471309_edb64ee6f8.jpg",
+      "sha1": "2f088da33f7a9880da086876ff3033428c938434"
+    },
+    {
+      "file": "openverse-aec7425a.jpg",
+      "url": "https://live.staticflickr.com/6156/6174065372_be16e361e0.jpg",
+      "sha1": "aec7425aa9630f0da278564a3a7a67ace129e61e"
+    },
+    {
+      "file": "openverse-d017c310.jpg",
+      "url": "https://live.staticflickr.com/54/143245061_21f624287f_b.jpg",
+      "sha1": "d017c31004f8321774805b265bda0b33f3d4909d"
+    },
+    {
+      "file": "openverse-841073e3.jpg",
+      "url": "https://live.staticflickr.com/3749/9639673682_e79a76ab53_b.jpg",
+      "sha1": "841073e335c7418db0fbae3de7ce7fc4e1f1dd64"
+    },
+    {
+      "file": "artstation-84ffc262.jpg",
+      "url": "https://cdna.artstation.com/p/assets/covers/images/033/917/458/original/pierre-louis-mabire-pierre-louis-mabire-hotel-vignette.jpg?1610915282",
+      "sha1": "84ffc262e398b5d19b7574af4d4d7ae90af8cd9b"
+    },
+    {
+      "file": "artstation-48d0f540.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/covers/images/046/606/107/original/volhta-volhta-artstation-covers-iva.jpg?1645525717",
+      "sha1": "48d0f540b6ce76a51e745f9051d9565d5e307070"
+    },
+    {
+      "file": "wikimedia-08f8d647.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Manufacturers_Hanover_Doors.jpg/1280px-Manufacturers_Hanover_Doors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "08f8d647f266f60d2e012e01f7e9e5f44140d537"
+    },
+    {
+      "file": "arena-834eeb41.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyMjc5ODk2OS9vcmlnaW5hbF9hY2NlYjdiZWYxYzIyMTMwOGUxZmZmM2ZkMTE1ZDlmYy5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "834eeb41a15d13bfa1e4f1b99218431c3e2dac70"
+    },
+    {
+      "file": "arena-391afc27.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MDczMDAxMS9vcmlnaW5hbF80MDNhMTFiMjI5OGUwOWFkYTg3ZTgzYTAzMWU3OTY0ZS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxODAwLCJoZWlnaHQiOjE4MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=?bc=0",
+      "sha1": "391afc27d0422a823cd32cfcdd5208080f9f00c3"
+    },
+    {
+      "file": "arena-4e1f8a52.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0OTExMDA3MC9vcmlnaW5hbF9jOWZmYzIxNjdhMjYzNjcxZTc2ODBhZjI3NzYzNzdjMi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+      "sha1": "4e1f8a520c083725f1364126557a031705cc78d2"
+    }
+  ]
+}

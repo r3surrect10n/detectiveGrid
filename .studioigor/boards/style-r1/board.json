@@ -1,0 +1,376 @@
+{
+  "title": "Murdoku — Стиль, раунд 1",
+  "subtitle": "4 разных визуальных направления с реальными референсами",
+  "question": "Какое направление ближе? Отметь лайками картинки, которые цепляют, и напиши, что именно забрать в игру.",
+  "mode": "single",
+  "options": [
+    {
+      "id": "editorial-ink",
+      "title": "Газетная тушь и бумага детектива",
+      "text": "Правило: живая книжная иллюстрация на кремовой бумаге — чёткие линии тушью, мягкие акварельные комнаты и один алый цвет сургуча для вещдоков и вердикта. Свет: чистый дневной, высокий контраст без тёмных теней. Форма: тонкие архитектурные планы + выразительные карикатурные портреты. Цвет: слоновая кость, угольная тушь, приглушённые пастели комнат, алый штамп.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "дневной свет",
+        "SVG/Canvas",
+        "книжный Murdoku"
+      ],
+      "pros": [
+        "мгновенная читаемость на телефоне даже на солнце",
+        "легчайшая графика для mini-apps",
+        "прямая преемственность с Murdoku"
+      ],
+      "cons": [
+        "меньше вау-эффекта в тёмной теме Telegram",
+        "требует классной графики портретов, иначе покажется суховатым"
+      ],
+      "media": [
+        {
+          "src": "../../refs/editorial-ink/steam-2809ca65.jpg",
+          "caption": "Чёткий чёрный тушевой контур портрета с белой бумажной обводкой и точечным алым акцентом улики на тёплом интерьере",
+          "source": "https://store.steampowered.com/app/359510/",
+          "credit": "SFB Games",
+          "license": "© SFB Games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/steam-3c133c45.jpg",
+          "caption": "Чистые белые карточки улик и подозреваемых с тушевыми иконками, алым акцентом и наглядной сеткой дедукции",
+          "source": "https://store.steampowered.com/app/359510/",
+          "credit": "SFB Games",
+          "license": "© SFB Games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/steam-57dd2611.jpg",
+          "caption": "Выразительные дневные портреты с графичной цветовой лепкой, алым акцентом платья и круглыми иконками улик",
+          "source": "https://store.steampowered.com/app/1546920/",
+          "credit": "inkle Ltd",
+          "license": "© inkle Ltd — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/steam-605c6f40.jpg",
+          "caption": "Схематичный план комнат с цветовым выделением активной зоны, силуэтами персонажей и мгновенной читаемостью подписей",
+          "source": "https://store.steampowered.com/app/1546920/",
+          "credit": "inkle Ltd",
+          "license": "© inkle Ltd — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/arena-c13c9a9e.jpg",
+          "caption": "Газетная карикатура чёрной тушью на тёплой бумаге: выразительная переменная линия и характерный силуэт без лишних теней",
+          "source": "https://www.are.na/block/53437317",
+          "credit": "Hadar Barak · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/openverse-87b02108.jpg",
+          "caption": "Архитектурный план особняка на тёплой кремовой бумаге: жирные чёрные стены, нежная акварельная заливка комнат и засечная типографика",
+          "source": "https://www.metmuseum.org/art/collection/search/640398",
+          "credit": "Alexander Jackson Davis",
+          "license": "CC0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/arena-f31da6f2.jpg",
+          "caption": "Журнальная иллюстрация тушью с лёгкими акварельными пятнами на чистом светлом листе и единым алым заголовком",
+          "source": "https://www.are.na/block/52658089",
+          "credit": "Thy Dodo · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/arena-709a7288.jpg",
+          "caption": "Линь-клер архитектурная графика, тёплая бумага и газетная вёрстка колонок с чёткой модульной сеткой и подписями",
+          "source": "https://www.are.na/block/11362044",
+          "credit": "Yiou Wang · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/editorial-ink/arena-edd1e98d.jpg",
+          "caption": "Материальность глубокого алого сургуча с газетным штампом на фактурной бумаге — эталон акцентного цвета вердикта и улики",
+          "source": "https://www.are.na/block/32744794",
+          "credit": "Benjamin Hallam · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "artdeco-noir",
+      "title": "Ар-деко: чёрный бархат и латунь",
+      "text": "Правило: план помещения — тёмный ювелирный чертёж, где стены и мебель светятся тёплой латунью на глубоком графите, а алый цвет загорается только на уликах и вердикте. Свет: ночная настольная лампа, мягкое свечение золота. Форма: строгая геометрия ар-деко, двойные рамки, чёткие силуэты без мультяшности. Цвет: глубокий графит/изумруд, тёплая латунь, слоновая кость, алый акцент.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "тёмная тема",
+        "ар-деко",
+        "премиум"
+      ],
+      "pros": [
+        "выглядит дорого и мгновенно выделяется в Telegram Dark Mode",
+        "высокий контраст фигур и вещдоков"
+      ],
+      "cons": [
+        "тяжелее читается на ярком солнце",
+        "для бытовых Daily-дел понадобится аккуратная адаптация тона"
+      ],
+      "media": [
+        {
+          "src": "../../refs/artdeco-noir/steam-e57e9c57.jpg",
+          "caption": "глубокий изумрудный интерьер ар-деко с латунной люстрой и матово-чёрной геометрической рамкой по краям экрана",
+          "source": "https://store.steampowered.com/app/316790/",
+          "credit": "Double Fine Productions, Shiny Shoe",
+          "license": "© Double Fine Productions, Shiny Shoe — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/steam-c775e73d.jpg",
+          "caption": "угольно-бархатный фон, тонкие светящиеся контуры силуэтов и минимальный золотой акцент на ключевых объектах",
+          "source": "https://store.steampowered.com/app/735290/",
+          "credit": "Feral Cat Den",
+          "license": "© Feral Cat Den — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/steam-947c4c40.jpg",
+          "caption": "контрастный силуэт детектива и тёплое круговое свечение фокуса на матово-чёрном поле",
+          "source": "https://store.steampowered.com/app/735290/",
+          "credit": "Feral Cat Den",
+          "license": "© Feral Cat Den — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/steam-35cd0abf.jpg",
+          "caption": "тёмный план-срез комнат с тёплыми пятнами лампового света, силуэтами подозреваемых и точечными алыми метками",
+          "source": "https://store.steampowered.com/app/475550/",
+          "credit": "Alawar Stargaze (Warm Lamp Games)",
+          "license": "© Alawar Stargaze (Warm Lamp Games) — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/wikimedia-97143659.jpg",
+          "caption": "тёмное дерево с резкой латунной графикой веера и лучей как образец орнамента для карточек и заголовков",
+          "source": "https://commons.wikimedia.org/wiki/File:Chrysler_Building_(1)_11.jpg",
+          "credit": "PortableNYCTours",
+          "license": "CC BY-SA 4.0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/wikimedia-ad1f61cb.jpg",
+          "caption": "латунная геометрическая типографика на чёрной плашке, ажурные решётки дверей и одинокий алый щит-акцент",
+          "source": "https://commons.wikimedia.org/wiki/File:Art_Deco_entrance_of_the_H%C3%B4tel_Clarendon,_rue_Sainte-Anne,_Quebec_City.jpg",
+          "credit": "Wilfredo Rodríguez (Wilfredor)",
+          "license": "CC0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/wikimedia-18553b6e.jpg",
+          "caption": "тёплый блеск матовой латуни, ступенчатые прямоугольные рамки ар-деко и контрастный стык с чёрным мрамором",
+          "source": "https://commons.wikimedia.org/wiki/File:Chicago_carbide_and_carbon_building,_1929,_ingresso_04_porte.jpg",
+          "credit": "Sailko",
+          "license": "Public domain",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/openverse-806d90a7.jpg",
+          "caption": "чёрная фактурная подложка с тонкой золотой геометрией линий и строго дозированным багряным акцентом",
+          "source": "https://www.flickr.com/photos/24029425@N06/3573510434",
+          "credit": "Boston Public Library",
+          "license": "CC BY 2.0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/artdeco-noir/openverse-a417888f.jpg",
+          "caption": "ночное контровое свечение тёплой янтарной сетки и зигзагов внутри тяжёлых чёрных переплётов стен",
+          "source": "https://www.flickr.com/photos/28481088@N00/2472681322",
+          "credit": "tanakawho",
+          "license": "CC BY-NC 2.0",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "wes-diorama",
+      "title": "Макет в разрезе (Уэс Андерсон)",
+      "text": "Правило: карта выглядит как раскрашенный кукольный макет здания сверху с объёмными стенами в разрезе и крошечными тенями от мебели и фишек-гостей. Свет: тёплый мягкий дневной свет сверху-сбоку, уютная глубина. Форма: толстые стены в разрезе, дружелюбные объёмные силуэты мебели, фишки как эмалевые фигурки настолки. Цвет: пыльно-розовый, горчичный, мятный, терракота комнат + кремовый пол + винный акцент.",
+      "palette": [],
+      "tags": [
+        "2.5D-вид сверху",
+        "тактильный",
+        "настолка",
+        "тёплый"
+      ],
+      "pros": [
+        "сразу вызывает улыбку и ощущение дорогой настольной игры",
+        "отлично работает и для отеля, и для бытовых кофеен/пекарен в Daily"
+      ],
+      "cons": [
+        "дороже в отрисовке спрайтов мебели",
+        "при 9x9 нужно следить, чтобы тени не съедали читаемость"
+      ],
+      "media": [
+        {
+          "src": "../../refs/wes-diorama/steam-2b653f85.jpg",
+          "caption": "Берём толстый срез светлых стен кукольного домика, уютную пастельную палитру и тактильную миниатюрную мебель.",
+          "source": "https://store.steampowered.com/app/1135690/",
+          "credit": "Witch Beam",
+          "license": "© Witch Beam — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/steam-45c902f9.jpg",
+          "caption": "Берём чистый вид сверху на тёпло-кремовом поле, мягкие длинные падающие тени и пастельное цветокодирование блоков (роза, горчица, мята).",
+          "source": "https://store.steampowered.com/app/1127500/",
+          "credit": "Dinosaur Polo Club",
+          "license": "© Dinosaur Polo Club — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/steam-e0a8e73e.jpg",
+          "caption": "Берём пастельно-розовый фон диорамы, тёплую терракоту крыш и мягкий масштаб настольного макета.",
+          "source": "https://store.steampowered.com/app/1455840/",
+          "credit": "Toukana Interactive",
+          "license": "© Toukana Interactive — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/steam-c05168e4.jpg",
+          "caption": "Берём top-down планировку с толстыми срезанными стенами, контрастом полов по комнатам и читаемые фигурки-фишки среди мебели.",
+          "source": "https://store.steampowered.com/app/1599600/",
+          "credit": "It's happening",
+          "license": "© It's happening — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/arena-509abb99.jpg",
+          "caption": "Берём эстетику архитектурного макета из светлого дерева на пыльно-мятном фоне с мягким студийным светом и яркой мини-мебелью.",
+          "source": "https://www.are.na/block/11626803",
+          "credit": "MJ00 Kim · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/artstation-7cfeec2d.webp",
+          "caption": "Берём мягкие округлые формы мини-мебели, тёплый рассеянный свет с мягкими тенями и палитру пыльной розы, крема и шалфея.",
+          "source": "https://www.artstation.com/artwork/eg0Blb",
+          "credit": "Iryna Stovbchata",
+          "license": "© the author — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/arena-aa786198.jpg",
+          "caption": "Берём симметрию Уэса Андерсона, сочетание горчичного и оливкового с глубоким бордовым акцентом и схему этажа в центре кадра.",
+          "source": "https://www.are.na/block/1338341",
+          "credit": "Robin Mendoza · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/arena-095ee467.jpg",
+          "caption": "Берём сетку комнат-ячеек кукольного дома с толстыми перегородками и разным цветом каждой комнаты (мята, охра, кремовая плитка, терракота).",
+          "source": "https://www.are.na/block/17871875",
+          "credit": "emily wenthome · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/wes-diorama/arena-69a874fe.jpg",
+          "caption": "Берём строгую симметрию top-down настольного поля в деревянной рамке и тактильные цветные фишки (пыльная роза, горчица, терракота).",
+          "source": "https://www.are.na/block/25187402",
+          "credit": "tess murdoch · Are.na",
+          "license": "unknown (repost) — moodboard only",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "blueprint-dossier",
+      "title": "Папка дела и синька архитектора",
+      "text": "Правило: экран — реальный стол сыщика: план на инженерной синьке или бланке досье, поверх него бумажные карточки улик со скрепками, штампы ручкой и алые булавки. Свет: тёплая лампа стола на фактурной бумаге и контрастной синьке. Форма: слоистые бумажные карточки, тонкая чертёжная графика, рукописные крестики и жирные печати. Цвет: кобальтовая синька, крафт-бумага, меловые линии, ярко-красный маркер сыщика.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "тактильный UI",
+        "чертёж",
+        "универсальный"
+      ],
+      "pros": [
+        "идеально ложится на антологию (каждый сезон и Daily — новая папка дела)",
+        "потрясающее ощущение штампов и заметок"
+      ],
+      "cons": [
+        "нужно беречь место на вертикальном экране, чтобы фактура папки не крала размер самой сетки"
+      ],
+      "media": [
+        {
+          "src": "../../refs/blueprint-dossier/steam-8b607886.jpg",
+          "caption": "Синька с белой сеткой и контрастными цветными комнатами поверх — чертёж сразу читается как карта",
+          "source": "https://store.steampowered.com/app/1569580/",
+          "credit": "Dogubomb",
+          "license": "© Dogubomb — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blueprint-dossier/steam-59023517.jpg",
+          "caption": "Сепия-портрет подозреваемого, записка от руки и лупа — подача карточек улик и «Умной лупы»",
+          "source": "https://store.steampowered.com/app/1569580/",
+          "credit": "Dogubomb",
+          "license": "© Dogubomb — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blueprint-dossier/steam-7050adcb.jpg",
+          "caption": "Тактильный бумажный бланк, блокнот правил и сочная красная печать — ощущение Вердикта",
+          "source": "https://store.steampowered.com/app/239030/",
+          "credit": "Lucas Pope",
+          "license": "© Lucas Pope — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blueprint-dossier/steam-7a7de3d8.jpg",
+          "caption": "Тёмная сетка доски улик, красные булавки, нити и жирные красные крестики прямо на портретах",
+          "source": "https://store.steampowered.com/app/986130/",
+          "credit": "ColePowered Games",
+          "license": "© ColePowered Games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blueprint-dossier/openverse-e925ba6c.jpg",
+          "caption": "Реальный архитектурный план отеля: тонкие стены, подписи комнат, зонирование красным и синим",
+          "source": "https://www.flickr.com/photos/63631877@N00/6027694924",
+          "credit": "enfilm",
+          "license": "CC BY-NC-SA 2.0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blueprint-dossier/openverse-f08f04a9.jpg",
+          "caption": "Фактура настоящей цианотипии (глубокий синий) + наклеенные кремовые бумажные плашки заголовков",
+          "source": "https://www.flickr.com/photos/37560800@N05/4508924707",
+          "credit": "tonyneu",
+          "license": "CC BY-SA 2.0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blueprint-dossier/openverse-b4ffe62f.jpg",
+          "caption": "Рабочий стол: рулоны чертежей, набросок плана этажа и один ярко-красный карандаш как главный акцент",
+          "source": "https://www.flickr.com/photos/65152697@N04/6001154813",
+          "credit": "evrenozbilen",
+          "license": "CC BY-NC-SA 2.0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blueprint-dossier/steam-c6a425c2.jpg",
+          "caption": "Пробковая доска с рваным листком, карточками подозреваемых и стикером-списком — идея Доски улик",
+          "source": "https://store.steampowered.com/app/2754380/",
+          "credit": "Evil Trout Inc.",
+          "license": "© Evil Trout Inc. — moodboard only",
+          "generated": false
+        }
+      ]
+    }
+  ]
+}

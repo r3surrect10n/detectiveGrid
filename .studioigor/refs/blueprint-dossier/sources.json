@@ -1,0 +1,233 @@
+{
+  "title": "Папка дела и синька архитектора",
+  "text": "Правило: экран — реальный стол сыщика: план на инженерной синьке или бланке досье, поверх него бумажные карточки улик со скрепками, штампы ручкой и алые булавки. Свет: тёплая лампа стола на фактурной бумаге и контрастной синьке. Форма: слоистые бумажные карточки, тонкая чертёжная графика, рукописные крестики и жирные печати. Цвет: кобальтовая синька, крафт-бумага, меловые линии, ярко-красный маркер сыщика.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "тактильный UI",
+    "чертёж",
+    "универсальный"
+  ],
+  "items": [
+    {
+      "file": "steam-8b607886.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_d04f2e766f538d3680b28574ec97f06b3274aafc.1920x1080.jpg?t=1794319403",
+      "page": "https://store.steampowered.com/app/1569580/",
+      "title": "Blue Prince — screenshot 2",
+      "credit": "Dogubomb",
+      "license": "© Dogubomb — moodboard only",
+      "api": "steam",
+      "query": "Blue Prince",
+      "generated": false,
+      "note": "Синька с белой сеткой и контрастными цветными комнатами поверх — чертёж сразу читается как карта",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "8b607886534e805bf39dbf11ee6fee0e27b786af"
+    },
+    {
+      "file": "steam-59023517.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_f35ec2c097bda6d0d1eb2846be6be0cfc4cdfcc8.1920x1080.jpg?t=1794319403",
+      "page": "https://store.steampowered.com/app/1569580/",
+      "title": "Blue Prince — screenshot 3",
+      "credit": "Dogubomb",
+      "license": "© Dogubomb — moodboard only",
+      "api": "steam",
+      "query": "Blue Prince",
+      "generated": false,
+      "note": "Сепия-портрет подозреваемого, записка от руки и лупа — подача карточек улик и «Умной лупы»",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "590235176955600f5e815acc9796d1e18fc3c92e"
+    },
+    {
+      "file": "steam-7050adcb.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239030/ss_4b50458fbc4afe2917803b59a35afb3e5d61c960.1920x1080.jpg?t=1678266428",
+      "page": "https://store.steampowered.com/app/239030/",
+      "title": "Papers, Please — screenshot 3",
+      "credit": "Lucas Pope",
+      "license": "© Lucas Pope — moodboard only",
+      "api": "steam",
+      "query": "Papers, Please",
+      "generated": false,
+      "note": "Тактильный бумажный бланк, блокнот правил и сочная красная печать — ощущение Вердикта",
+      "w": 1280,
+      "h": 720,
+      "sha1": "7050adcb589f70122839be9a1e71d75be2a28df6"
+    },
+    {
+      "file": "steam-7a7de3d8.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/986130/ss_6e8b247fbef7b2be4d87b4a7ef9d6bae191e39f8.1920x1080.jpg?t=1793875831",
+      "page": "https://store.steampowered.com/app/986130/",
+      "title": "Shadows of Doubt — screenshot 2",
+      "credit": "ColePowered Games",
+      "license": "© ColePowered Games — moodboard only",
+      "api": "steam",
+      "query": "Shadows of Doubt",
+      "generated": false,
+      "note": "Тёмная сетка доски улик, красные булавки, нити и жирные красные крестики прямо на портретах",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "7a7de3d8dfd5803efd164e7cae3569a91c403dda"
+    },
+    {
+      "file": "openverse-e925ba6c.jpg",
+      "url": "https://live.staticflickr.com/6127/6027694924_6fe3748dd9_b.jpg",
+      "page": "https://www.flickr.com/photos/63631877@N00/6027694924",
+      "title": "Wilderness Lodge plan",
+      "credit": "enfilm",
+      "license": "CC BY-NC-SA 2.0",
+      "api": "openverse",
+      "query": "blueprint floor plan architecture",
+      "generated": false,
+      "note": "Реальный архитектурный план отеля: тонкие стены, подписи комнат, зонирование красным и синим",
+      "w": 1024,
+      "h": 651,
+      "sha1": "e925ba6c8ad0e714681fd04c2705584c81555930",
+      "source": "flickr",
+      "attribution": "\"Wilderness Lodge plan\" by enfilm is licensed under CC BY-NC-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/2.0/."
+    },
+    {
+      "file": "openverse-f08f04a9.jpg",
+      "url": "https://live.staticflickr.com/2288/4508924707_e669802ffe_b.jpg",
+      "page": "https://www.flickr.com/photos/37560800@N05/4508924707",
+      "title": "2009 / 2010 FoA Exhibition",
+      "credit": "tonyneu",
+      "license": "CC BY-SA 2.0",
+      "api": "openverse",
+      "query": "cyanotype architecture blueprint",
+      "generated": false,
+      "note": "Фактура настоящей цианотипии (глубокий синий) + наклеенные кремовые бумажные плашки заголовков",
+      "w": 1024,
+      "h": 666,
+      "sha1": "f08f04a984103c1436399b6dc58838e75acc8fe4",
+      "source": "flickr",
+      "attribution": "\"2009 / 2010 FoA Exhibition\" by tonyneu is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/."
+    },
+    {
+      "file": "openverse-b4ffe62f.jpg",
+      "url": "https://live.staticflickr.com/6137/6001154813_800ec76040_b.jpg",
+      "page": "https://www.flickr.com/photos/65152697@N04/6001154813",
+      "title": "DSC_9810",
+      "credit": "evrenozbilen",
+      "license": "CC BY-NC-SA 2.0",
+      "api": "openverse",
+      "query": "blueprint technical drawing blue",
+      "generated": false,
+      "note": "Рабочий стол: рулоны чертежей, набросок плана этажа и один ярко-красный карандаш как главный акцент",
+      "w": 1024,
+      "h": 680,
+      "sha1": "b4ffe62f931c600842669d131f79a20249112b05",
+      "source": "flickr",
+      "attribution": "\"DSC_9810\" by evrenozbilen is licensed under CC BY-NC-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/2.0/."
+    },
+    {
+      "file": "steam-c6a425c2.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2754380/ss_f7df5d0b71a2a7f8a84af945a6324c2e51c4965e.1920x1080.jpg?t=1794329063",
+      "page": "https://store.steampowered.com/app/2754380/",
+      "title": "The Roottrees are Dead — screenshot 2",
+      "credit": "Evil Trout Inc.",
+      "license": "© Evil Trout Inc. — moodboard only",
+      "api": "steam",
+      "query": "The Roottrees are Dead",
+      "generated": false,
+      "note": "Пробковая доска с рваным листком, карточками подозреваемых и стикером-списком — идея Доски улик",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c6a425c2b5daaa73f56ae24adc82f7d14ee26a21"
+    }
+  ],
+  "pros": [
+    "идеально ложится на антологию (каждый сезон и Daily — новая папка дела)",
+    "потрясающее ощущение штампов и заметок"
+  ],
+  "cons": [
+    "нужно беречь место на вертикальном экране, чтобы фактура папки не крала размер самой сетки"
+  ],
+  "dropped": [
+    {
+      "file": "steam-e998db7d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_7f4511e2454604568f545436f36674451fed6353.1920x1080.jpg?t=1794319403",
+      "sha1": "e998db7d61d353f694adf20241da740acf0c5db5"
+    },
+    {
+      "file": "steam-79934aac.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239030/ss_4cd77e3ef5b147b011a5cf8f96b8bcbcd79b3e15.1920x1080.jpg?t=1678266428",
+      "sha1": "79934aacb601389a3f3251ca046532c26bb9fd63"
+    },
+    {
+      "file": "steam-0c5315fa.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239030/ss_a1d08145ac2d3e85e8db440ccfeb7f7ad3c8247a.1920x1080.jpg?t=1678266428",
+      "sha1": "0c5315fa102fd7bd1dbcc17ebd8520d7fe21c11c"
+    },
+    {
+      "file": "wikimedia-36f3d1da.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/GX-298_-_Architectural_blueprint_detailing_Epstein_Residences_floor_plan_with_labeled_rooms_dimensions_and_annotations_on_aged_paper.jpg/1280px-GX-298_-_Architectural_blueprint_detailing_Epstein_Residences_floor_plan_with_labeled_rooms_dimensions_and_annotations_on_aged_paper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "36f3d1da1938fd0d17fd2cbde204663497693fcf"
+    },
+    {
+      "file": "wikimedia-26d0ad3f.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/GX-297_-_Detailed_architectural_blueprint_of_Epstein_Residence_in_Palm_Beach_Florida_showing_floor_plans_and_construction_notes.jpg/1280px-GX-297_-_Detailed_architectural_blueprint_of_Epstein_Residence_in_Palm_Beach_Florida_showing_floor_plans_and_construction_notes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "26d0ad3f1660d5b7f4a1135fa09f7290f72fbaa9"
+    },
+    {
+      "file": "arena-73085a8a.gif",
+      "url": "https://d2w9rnfcy7mm78.cloudfront.net/29148398/original_b1377091a891a310dbe2dd227d5cb46c.gif?1719754893?bc=0",
+      "sha1": "73085a8a50bc473a363382ef1faebed190ba85e9"
+    },
+    {
+      "file": "steam-9f87ad70.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/986130/ss_ca595338d1dcb9ae46601ef917bbe38ade9119c4.1920x1080.jpg?t=1793875831",
+      "sha1": "9f87ad70eb9fb266916ae7bc4e1266ecc0371f1d"
+    },
+    {
+      "file": "arena-b60a42ba.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI5NDg3MTM3L29yaWdpbmFsX2RlYzlkZjAwOWRhYTAyNGY5YWFjMGUzMWJhZDdhMTdiLnBuZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTgwMCwiaGVpZ2h0IjoxODAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19?bc=0",
+      "sha1": "b60a42baa09bed72d7db231cd44929b50e18394f"
+    },
+    {
+      "file": "arena-6b4599f5.jpg",
+      "url": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI3MDQ5NTYvb3JpZ2luYWxfMDM1ZDk5NzJhNDU1NmEzMmIzYWEzMzg3NGEyNDczYmEuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxODAwLCJoZWlnaHQiOjE4MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=?bc=1",
+      "sha1": "6b4599f570fec84c46bf7ea66345c27436cc5714"
+    },
+    {
+      "file": "openverse-f38558a2.jpg",
+      "url": "https://live.staticflickr.com/3272/3023401983_e0ecc8897f_b.jpg",
+      "sha1": "f38558a20aec3e5762f6fd5d4840393a978c458a"
+    },
+    {
+      "file": "openverse-50df78db.jpg",
+      "url": "https://live.staticflickr.com/3091/3157314959_9983cc6749_b.jpg",
+      "sha1": "50df78db1eadcfe40d4e67317832cfa5f5125875"
+    },
+    {
+      "file": "steam-272f5248.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/ss_ca307de7f24032327368d7d1718833331e481cc8.1920x1080.jpg?t=1796664144",
+      "sha1": "272f5248801b6bd94b4d8a5072c93961e8e484e1"
+    },
+    {
+      "file": "steam-6968247b.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/ss_e9593cf60f8e7fd96d205f5be6b45a487365fa29.1920x1080.jpg?t=1796664144",
+      "sha1": "6968247becc499c41d7c8219bc93cfee5366cf33"
+    },
+    {
+      "file": "openverse-b7df7785.jpg",
+      "url": "https://live.staticflickr.com/5336/30836391785_48d5a7697f_b.jpg",
+      "sha1": "b7df7785c7f0c8ea583fa98676bd3cebe01f2021"
+    },
+    {
+      "file": "openverse-d9b2fb3d.jpg",
+      "url": "https://live.staticflickr.com/65535/53152714925_3ba2559156_b.jpg",
+      "sha1": "d9b2fb3d796cd8e4eaa6b0da3a25dcc6887b97ee"
+    },
+    {
+      "file": "openverse-52c58f1a.jpg",
+      "url": "https://live.staticflickr.com/65535/53151709732_05a54efb0f_b.jpg",
+      "sha1": "52c58f1ac300d881943622820fbadda9f325b893"
+    },
+    {
+      "file": "steam-1d962319.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2754380/ss_fbdc2236369583a9123f2bcfc1bba1e915c62d02.1920x1080.jpg?t=1794329063",
+      "sha1": "1d962319a07ac2407f6c8607e2c5b8cc54f1db91"
+    }
+  ]
+}
