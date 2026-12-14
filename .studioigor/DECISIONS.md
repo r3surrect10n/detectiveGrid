@@ -18,3 +18,4 @@ decision is not deleted: a new line says "replaces #N".
 | 10 | 2026-12-14 | 2 | style locked: 'Бархатный Ар-Деко макет' (тёмно-изумрудный бархат + латунная оправа + цветные тёплые комнаты-макеты + зарезервированный алый сургуч) | — | user | R3 проверка Daily-кофейни и 9x9: все 3 макета отмечены лайком без дизлайков |
 | 11 | 2026-12-14 | 3 | platforms: Telegram Mini Apps + VK Mini Apps / VK Games (с поддержкой обычного браузера для тестов) | — | user | выбор пользователя в фазе 3 |
 | 12 | 2026-12-14 | 3 | engine: web — React 19 + TypeScript + Vite 8 + SVG/Canvas 2D | React 19 + Vite 8 + SVG/Canvas 2D \| PixiJS 8 + React \| Phaser 4 | user | старт < 1 МБ для mini-apps, кристальная сетка 9x9, нативный UI карточек/улик и SDK |
+| 13 | 2026-12-14 | 4 | environment verified: React 19 + Vite 8 + TS + Vitest + Playwright (76 KB gzip, 60 fps); пользователь подтвердил запуск в браузере | — | user | пользователь подтвердил: 'да, открылось' |

@@ -37,11 +37,11 @@ files: TECH.md
 
 ## Phase 4 — Environment
 files: ENV.md
-- [ ] research of the best engine setup done — check: test -s .studioigor/research/environment.md
-- [ ] full setup installed: engine, CLI, skills, MCP, tests, linter, export — check: python {skill}/scripts/envcheck.py --engine {engine}
-- [ ] editor MCP connected (if used for the engine) and a real tool call succeeded — check: manual
-- [ ] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
-- [ ] user saw the project running on their machine — check: user
+- [x] research of the best engine setup done — check: test -s .studioigor/research/environment.md
+- [x] full setup installed: engine, CLI, skills, MCP, tests, linter, export — check: python {skill}/scripts/envcheck.py --engine {engine}
+- [x] editor MCP connected (if used for the engine) and a real tool call succeeded — check: manual
+- [x] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
+- [x] user saw the project running on their machine — check: user
 
 ## Phase 5 — Assets and look-dev
 files: ASSETS.md

@@ -1,0 +1,8 @@
+[
+  { "t": 0.4, "key": "Space" },
+  { "t": 0.9, "key": "ArrowRight" },
+  { "t": 1.3, "key": "Space" },
+  { "t": 1.7, "key": "Space" },
+  { "t": 2.2, "key": "ArrowDown" },
+  { "t": 2.6, "key": "Space" }
+]
