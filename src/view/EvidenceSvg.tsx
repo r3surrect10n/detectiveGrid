@@ -5,7 +5,8 @@ export type EvidenceKind =
   | 'rose'
   | 'opera_glasses'
   | 'latte'
-  | 'glasses';
+  | 'glasses'
+  | 'letter';
 
 interface EvidenceSvgProps {
   kind: EvidenceKind;
@@ -22,6 +23,10 @@ const DIORAMA_CLUE_SPRITES: Partial<Record<EvidenceKind, string>> = {
   monocle: './assets/sprites/clue_monocle.webp',
   key: './assets/sprites/clue_key.webp',
   rose: './assets/sprites/clue_rose.webp',
+  opera_glasses: './assets/sprites/clue_opera_glasses.webp',
+  latte: './assets/sprites/clue_latte.webp',
+  glasses: './assets/sprites/clue_glasses.webp',
+  letter: './assets/sprites/clue_letter.webp',
 };
 
 export function EvidenceSvg({

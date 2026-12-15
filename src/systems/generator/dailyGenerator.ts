@@ -75,6 +75,8 @@ function evidenceLabelGenitive(kind: EvidenceKind): string {
       return '**алой розы**';
     case 'opera_glasses':
       return '**театрального бинокля**';
+    case 'letter':
+      return '**письма с печатью**';
   }
 }
 
