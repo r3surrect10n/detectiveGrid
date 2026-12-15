@@ -19,6 +19,7 @@ const DIORAMA_SPRITES: Partial<Record<FurnitureKind, { src: string; inset: numbe
   desk: { src: './assets/sprites/furn_desk.webp', inset: 3 },
   bed: { src: './assets/sprites/furn_bed.webp', inset: 3 },
   chair: { src: './assets/sprites/furn_chair.webp', inset: 10 },
+  round_table: { src: './assets/sprites/furn_round_table.webp', inset: 5 },
 };
 
 export function FurnitureSvg({ kind, x, y, rot = 0 }: FurnitureProps) {
