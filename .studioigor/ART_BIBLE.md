@@ -84,17 +84,47 @@ Handcrafted luxury tabletop miniature 2D game sprite of [ITEM, e.g. spilled crys
 ```
 - **In-game presentation:** in Story cases, lies naturally on the floor tile without red ring until the player taps to discover it (subtle warm periodic glint); on tap, highlighted with double crimson ring (`#C8323F` glow) and forensic card opens. Never overlaid on suspect portraits.
 
-### 3. Room Furniture & Signature Room Anchors — LOCKED STYLE B (Strict 90° Orthographic Top-Down)
+### 3. Room Furniture & Signature Room Anchors — LOCKED STYLE B (Strict 90° Perpendicular Overhead)
 ```text
-Strict 90-degree orthographic overhead top-down 2D game furniture sprite of [FURNITURE, e.g. burgundy velvet Art Deco two-seater sofa / emerald club armchair / white-cloth round dining table with brass plates & chairs / walnut & brass bar counter with round leather stools / open-top walnut library bookshelf with colorful book spines / green-felt billiard table with triangle balls & cues / mahogany grand piano with ivory keyboard / overhead potted palm], ZERO perspective tilt, ZERO visible front legs or front wall face so it rotates seamlessly to any angle (0°, 45°, 90°, 180°, 270°, 315°). Style B luxury dollhouse materials: NO harsh black ink outlines — plush shaded velvet, rich walnut wood grain (#5E4332), brushed brass (#C9A462), warm highlights, subtle contact shadow. Strictly centered with 10% margin on solid flat #132122 background.
+Strict 90-degree perpendicular orthographic top-down 2D game furniture sprite of [FURNITURE, e.g. burgundy velvet Art Deco two-seater sofa / emerald club armchair / white-cloth round dining table with 2 gold plates & tucked chairs / walnut & brushed-brass bar counter with 3 round leather stools / open-top walnut library bookshelf with colorful book spines peeking along front shelf lip / green-felt billiard table with triangle balls & cues / mahogany grand piano with exposed golden strings & ivory keyboard / 360-degree radial overhead potted palm]. Camera pointing STRAIGHT DOWN 90° like an architectural floorplan — ZERO perspective tilt, ZERO visible front legs, ZERO front wall face, so the sprite rotates seamlessly to 0°, 45°, 90°, 180°, 270°, 315°. Style B luxury miniature dollhouse materials: NO harsh black cartoon outlines, rich shaded velvet, carved walnut wood grain (#5E4332), brushed matte brass (#C9A462), glossy porcelain/felt highlights, high silhouette contrast readable at 48x48px on mobile. Strictly centered with 10% margin on solid flat #132122 background, zero text, zero borders.
 ```
-- **Room Anchor Rule (Decision #22 & #24):** Every room on a floorplan MUST carry one unmistakable signature anchor prop (Bar → bar counter, Library → bookshelf, Billiard Room → pool table, Music Hall → grand piano, Dining Hall → set dining table, Conservatory → palms/plants ONLY there and nowhere else on that map). All furniture is strict 90° overhead so any rotation works seamlessly; floor clues stay tactile 3/4 Style B miniatures so they naturally pop off the floor.
+- **Room Anchor Rule (Decision #22 & #24):** Every room on a floorplan MUST carry one unmistakable signature anchor prop (Bar → bar counter, Library → bookshelf, Billiard Room → pool table, Music Hall → grand piano, Dining Hall → set dining table, Conservatory → palms/plants ONLY there and nowhere else on that map).
 
-### 4. Comic Cutscene Panel Prompt Template (CS01–CS05, 16:9 or 4:3)
+### 4. Cutaway Architectural Walls — Modular Tile Kit (Strict 90° Overhead, Style B)
+```text
+Strict 90-degree orthographic top-down modular architectural cutaway wall tile kit for a 1920s Art Deco mystery boardgame in Style B luxury miniature dollhouse style: 5 neatly separated pieces on flat #132122 background — (1) straight horizontal wall segment, (2) 90-degree L-corner, (3) T-junction, (4) 4-way cross junction, (5) wall end-cap. Thick beveled dark walnut wood cross-section (#5E4332, darker bevel #3A251A) crowned with a thin brushed antique brass inlay strip (#C9A462) along the center top ridge. Tactile painted wood grain, soft warm top-left specular highlight, seamless tileable ends, ZERO perspective tilt, ZERO black cartoon outlines, ZERO text.
+```
+
+### 5. Wall Window Insert (Strict 90° Overhead, Style B)
+```text
+Strict 90-degree orthographic top-down cutaway wall window insert for a 1920s Art Deco mystery boardgame in Style B luxury miniature dollhouse style. Horizontal window segment designed to sit seamlessly inside a dark walnut wall (#5E4332): dark walnut side jambs, thin brushed brass window frame and fine mullions (#C9A462), warm glowing amber-cream glass panes (#FFE4A3) with subtle soft warm light sheen so the player immediately recognizes "window" at 48px tile scale. Tactile miniature diorama finish, ZERO perspective tilt, ZERO cartoon black outlines, isolated on flat #132122 background, zero text.
+```
+
+### 6. Doorway & Threshold Insert (Strict 90° Overhead, Style B)
+```text
+Strict 90-degree orthographic top-down cutaway doorway and threshold insert for a 1920s Art Deco mystery boardgame in Style B luxury miniature dollhouse style. Horizontal open doorway segment matching dark walnut walls (#5E4332): carved walnut doorposts on both ends, flush brushed brass threshold sill plate (#C9A462) across the passable opening, and an optional subtle ajar carved walnut Art Deco door leaf swung open to one side so players instantly distinguish a passable doorway from both a solid wall and a glowing window. Tactile miniature finish, ZERO perspective tilt, ZERO harsh black outlines, isolated on flat #132122 background, zero text.
+```
+
+### 7. Comic Cutscene Panel Prompt Template (CS01–CS05, 16:9 or 4:3)
 ```text
 1920s Art Deco detective graphic novel panel in the style of Overboard! meets Agatha Christie Grand Hotel noir. [SCENE BEAT, e.g. Detective Arthur Blackwell in trench coat entering the Grand Hotel Mirage lobby during a rainstorm, brass chandelier casting warm amber pools on emerald carpet]. Clean expressive dark ink linework (#1B2022), rich flat-gouache color palette dominated by deep emerald (#132122), warm amber/ochre (#C9A462, #BA8E4E), walnut (#5E4332), and a single focal crimson accent (#C8323F) on [FOCAL CLUE]. Zero speech bubbles, zero text inside image.
 ```
 
-### 5. Daily Everyday Location Theme Swatch (Cozy Modern inside Velvet-Brass Shell)
+### 8. Daily Everyday Location Theme Swatch (Cozy Modern inside Velvet-Brass Shell)
 - Outer UI frame ALWAYS remains `#132122` emerald velvet + `#C9A462` matte brass + `#C8323F` crimson deduction accents.
 - Inside the floorplan, everyday locations (Кофейня, Пекарня, Офис, Галерея, Библиотека, Поезд) use lighter warm daytime floor themes (`#B56C52` terracotta, `#E6D9BE` cream tile, `#3E757A` soft teal, `#9D744A` warm oak parquet, `#C99D5C` warm honey wood) with modern stylized portraits in the exact same Overboard! gouache ink style.
+
+---
+
+## Complete Prop & Asset Production Checklist
+> Master registry of all visual assets to generate in Style B (and Overboard! portrait style). See interactive board in `.studioigor/art-book/index.html#prop-roadmap`.
+
+- **Architecture (90° overhead modules):** Walls kit (`straight, L, T, cross, end`), Window insert, Doorway/threshold insert, Room floor textures (emerald carpet, burgundy diamond, cream marble, ochre parquet, navy study, terracotta cafe) — *all pending generation*.
+- **Walkable Seating & Floor (90° overhead, freely rotatable):** `armchair`, `sofa`, `chair`, `rug`, `train_seat` (Ch 2), `opera_seat` (Ch 3) — *pending 90° raster generation*.
+- **Room Anchor Furniture (90° overhead, blocking):** `bar_counter`, `bookshelf`, `billiard_table`, `piano`, `dining_table`, `round_table`, `desk`, `plant` (Conservatory only), `bed`, `wardrobe_vanity`, `fireplace`, `cafe_counter`, `pedestal`, `luggage_rack` — *pending 90° raster generation*.
+- **Floor Evidence Clues (3/4 tactile Style B miniatures):**
+  - Done (4): `champagne`, `monocle`, `key`, `rose`.
+  - Pending (10): `opera_glasses`, `latte`, `glasses`, `letter`, `necklace`, `ticket`, `vial`, `pocket_watch`, `glove`, `notebook`.
+- **Characters (4:5 256×320 WebP portraits):**
+  - Done (10): Season 1 Hotel cast (`clara`, `chef_henri`, `lady_beatrice`, `lord_ashby`, `dr_moreau`, `baron_viktor`, `countess_irene`, `pianist_leon`, `concierge_paul`, `banker_walter`).
+  - Pending (8): Modern Ordinary/Daily cast (Barista, Baker, Designer, Courier, Art Critic, Librarian, Gallery Owner, Journalist).

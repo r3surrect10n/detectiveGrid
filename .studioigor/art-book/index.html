@@ -550,6 +550,92 @@
         opacity: 1;
         transform: translateY(0);
       }
+
+      /* Prop roadmap table */
+      .roadmap-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 12px 0 18px;
+      }
+
+      .roadmap-pill {
+        padding: 6px 12px;
+        background: rgba(12, 21, 22, 0.85);
+        border: 1px solid var(--brass-soft);
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .roadmap-pill b {
+        color: var(--brass-bright);
+      }
+
+      .roadmap-group {
+        margin-top: 18px;
+      }
+
+      .roadmap-group h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: 22px;
+        color: var(--brass-bright);
+      }
+
+      .roadmap-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        background: rgba(11, 20, 21, 0.78);
+        border: 1px solid var(--brass-soft);
+      }
+
+      .roadmap-table th,
+      .roadmap-table td {
+        padding: 8px 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(201, 164, 98, 0.18);
+        vertical-align: top;
+      }
+
+      .roadmap-table th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--brass);
+        background: rgba(19, 33, 34, 0.92);
+      }
+
+      .st-done {
+        display: inline-block;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: 800;
+        background: rgba(45, 118, 97, 0.35);
+        border: 1px solid #67d5b5;
+        color: #7ee3c2;
+        white-space: nowrap;
+      }
+
+      .st-todo {
+        display: inline-block;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: 800;
+        background: rgba(201, 164, 98, 0.16);
+        border: 1px solid var(--brass);
+        color: var(--brass-bright);
+        white-space: nowrap;
+      }
+
+      .tag-mini {
+        display: inline-block;
+        padding: 1px 6px;
+        font-size: 11px;
+        border: 1px solid rgba(239, 228, 206, 0.25);
+        color: rgba(239, 228, 206, 0.88);
+        white-space: nowrap;
+      }
     </style>
   </head>
   <body>
@@ -567,13 +653,13 @@
 
       <nav class="nav-bar">
         <a href="#direction">Стиль</a>
-        <a href="#prop-styles">Спрайты предметов (A / B / C)</a>
-        <a href="./rotation-concepts.html">Ракурсы и поворот мебели ↗</a>
+        <a href="#prop-styles">Спрайты (A / B / C)</a>
+        <a href="./rotation-concepts.html">Ракурсы ↗</a>
+        <a href="#prompts">Промпты</a>
+        <a href="#prop-roadmap">Список всех пропсов</a>
         <a href="#palette">Палитра HEX</a>
-        <a href="#portraits">Портреты и жетоны</a>
-        <a href="#gallery">Референсы и экраны</a>
-        <a href="#prompts">Промпт-шаблоны</a>
-        <a href="#rules">Техспеки и запреты</a>
+        <a href="#portraits">Портреты</a>
+        <a href="#gallery">Референсы</a>
       </nav>
 
       <!-- 1. Direction -->
@@ -665,14 +751,28 @@
 
       <!-- 5. Prompt Templates -->
       <section id="prompts">
-        <div class="sec-kicker">05 · ГЕНЕРАЦИЯ НОВЫХ АССЕТОВ</div>
-        <h2>Готовые промпт-шаблоны для спрайтов и артов</h2>
+        <div class="sec-kicker">06 · ГЕНЕРАЦИЯ НОВЫХ АССЕТОВ</div>
+        <h2>Промпт-шаблоны (Стиль B: 90° мебель, стены, окна, двери, 3/4 улики)</h2>
         <div class="prompt-list" id="prompt-list"></div>
       </section>
 
-      <!-- 6. Tech Specs & Forbidden -->
+      <!-- 6. Complete Prop Production Roadmap -->
+      <section id="prop-roadmap">
+        <div class="sec-kicker">07 · ПОЛНЫЙ РЕЕСТР ПРОПСОВ И АССЕТОВ</div>
+        <h2>Полный список всего, что предстоит сгенерировать</h2>
+        <p style="margin-top: 0; opacity: 0.88; font-size: 13.5px">
+          Единый продакшен-список для Сезона 1 (Главы 1–4) + Обычной игры / Daily. Все спрайты
+          мебели и архитектуры — <strong>строго 90° сверху</strong> (свободно вращаются без
+          «перевёрнутых» ножек); все улики на полу — <strong>объёмный 3/4 Стиль B</strong> (чтобы
+          естественно «выпрыгивали» с пола).
+        </p>
+        <div class="roadmap-summary" id="roadmap-summary"></div>
+        <div id="roadmap-root"></div>
+      </section>
+
+      <!-- 7. Tech Specs & Forbidden -->
       <section id="rules">
-        <div class="sec-kicker">06 · ПРАВИЛА ПРОДАКШЕНА</div>
+        <div class="sec-kicker">08 · ПРАВИЛА ПРОДАКШЕНА</div>
         <h2>Технические требования и строгие запреты</h2>
         <div class="rules-two">
           <div class="ok-box">
@@ -889,17 +989,32 @@
           text: `Handcrafted luxury tabletop miniature 2D game sprite of [ПРЕДМЕТ: напр. spilled crystal champagne coupe with golden bubbles / ornate gold monocle on chain / antique brass hotel key / ceramic espresso cup with spill], high 3/4 top-down angle, NO harsh black ink outlines — soft painterly edges, tactile polished brass (#C9A462), glossy crystal glass, warm cream (#EFE4CE), directional studio lamp lighting from top-left with soft ambient occlusion and subtle miniature drop shadow. Centered object with clear silhouette readable at 44px on mobile. Isolated on solid flat deep emerald-charcoal background (#132122) for clean cutout, zero text, zero frame, zero emoji look.`,
         },
         {
-          title: '3. Мебель и якоря комнат — Стиль B: Диорама (1:1 · ракурс ~65–70°)',
-          spec: 'Кресло, диван, рояль, обеденный стол, барная стойка, книжный стеллаж, бильярд, пальма',
-          text: `Handcrafted luxury tabletop miniature dollhouse 2D game furniture sprite of [МЕБЕЛЬ: напр. burgundy velvet Art Deco two-seater sofa / emerald club armchair / white-cloth round dining table with brass plates & two chairs / walnut & brass bar counter with three barstools / dark walnut library bookshelf packed with leather books / green-felt billiard table with balls & cues / mahogany grand piano with ivory keys / potted palm in brass planter], high ~65-70 degree top-down diorama angle so books, keys, and stools read instantly. NO harsh black outlines — tactile carved walnut wood (#5E4332), brushed brass (#C9A462), plush sculpted velvet, warm top-left lamp light with subtle drop shadow. Strictly centered with 10% margin, isolated on solid flat deep emerald-charcoal (#132122) for clean cutout, zero text.`,
+          title: '3. Мебель и якоря комнат — Стиль B (СТРОГО 90° сверху, вращаемые)',
+          spec: 'Кресло, диван, стол, барная стойка, книжный шкаф, бильярд, рояль, пальма — НУЛЕВОЙ наклон, НУЛЕВЫЕ передние ножки, читаемо на 48px',
+          text: `Strict 90-degree perpendicular orthographic top-down 2D game furniture sprite of [МЕБЕЛЬ: напр. plush burgundy velvet two-seater sofa / emerald velvet club armchair / white-cloth round dining table with 2 gold plates & tucked chairs / walnut & brushed-brass bar counter with 3 round leather stools / open-top walnut library bookshelf with colorful book spines peeking along front shelf lip / green-felt billiard table with triangle balls & cues / glossy mahogany grand piano with golden strings & ivory keyboard / 360-degree radial overhead potted palm]. Camera pointing STRAIGHT DOWN 90° like an architectural floorplan — ZERO perspective tilt, ZERO visible front legs, ZERO front wall elevation, so the sprite rotates seamlessly to 0°, 45°, 90°, 180°, 270°, 315°. Style B luxury miniature dollhouse materials: NO harsh black cartoon outlines, rich shaded velvet, carved walnut wood grain (#5E4332), brushed matte brass (#C9A462), glossy porcelain & baize felt highlights, high silhouette contrast readable at 48x48px on a smartphone. Strictly centered with 10% margin on solid flat deep emerald-charcoal background (#132122), zero text, zero borders.`,
         },
         {
-          title: '4. Кадр комикс-катсцены CS01–CS05 (16:9 или 4:3)',
+          title: '4. Стены в разрезе — модульный набор (СТРОГО 90° сверху, Стиль B)',
+          spec: '5 стыкуемых модулей: прямой сегмент, L-угол, T-стык, крест, торец — тёмный орех + латунная кромка',
+          text: `Strict 90-degree orthographic top-down modular architectural cutaway wall tile kit for a 1920s Art Deco mystery boardgame in Style B luxury miniature dollhouse style: 5 neatly separated pieces on solid flat #132122 background — (1) straight horizontal wall segment, (2) 90-degree L-corner, (3) T-junction, (4) 4-way cross junction, (5) wall end-cap. Thick beveled dark walnut wood cross-section (#5E4332, darker bevel #3A251A) crowned with a thin brushed antique brass inlay strip (#C9A462) along the center top ridge. Tactile painted wood grain, soft warm top-left specular highlight, seamless tileable edges, ZERO perspective tilt, ZERO harsh black cartoon outlines, zero text.`,
+        },
+        {
+          title: '5. Окно — вставка в стену (СТРОГО 90° сверху, Стиль B)',
+          spec: 'Стыкуется со стеной ореха; золотистое стекло #FFE4A3 + тонкий латунный переплёт, читаемо на 48px',
+          text: `Strict 90-degree orthographic top-down cutaway wall window insert for a 1920s Art Deco mystery boardgame in Style B luxury miniature dollhouse style. Horizontal window segment built to fit seamlessly into a dark walnut cutaway wall (#5E4332): carved dark walnut side jambs, thin brushed brass window frame and fine mullions (#C9A462), warm glowing amber-cream glass panes (#FFE4A3) with subtle soft warm light sheen so the player instantly recognizes "window" at 48px mobile tile scale. Tactile miniature diorama finish, ZERO perspective tilt, ZERO harsh black outlines, isolated on solid flat #132122 background, zero text.`,
+        },
+        {
+          title: '6. Дверь и порог — вставка в стену (СТРОГО 90° сверху, Стиль B)',
+          spec: 'Латунный порог + открытый проём / приоткрытая створка Ар-Деко — мгновенно отличается от окна и глухой стены',
+          text: `Strict 90-degree orthographic top-down cutaway doorway and threshold insert for a 1920s Art Deco mystery boardgame in Style B luxury miniature dollhouse style. Horizontal open doorway segment built to fit seamlessly into a dark walnut wall (#5E4332): carved walnut doorposts on both ends, flush brushed antique brass threshold sill plate (#C9A462) across the passable opening, and a subtle ajar carved walnut Art Deco door leaf swung gently open to one side so players instantly distinguish a passable doorway from both a solid wall and a glowing window. Tactile miniature finish, ZERO perspective tilt, ZERO harsh black outlines, isolated on solid flat #132122 background, zero text.`,
+        },
+        {
+          title: '7. Кадр комикс-катсцены CS01–CS05 (16:9 или 4:3)',
           spec: 'Иллюстрация без бабблов и текста — реплики накладываются поверх игровым UI',
           text: `1920s Art Deco detective graphic novel panel in the style of Overboard! meets Agatha Christie Grand Hotel noir. [СЦЕНА: напр. Detective Arthur Blackwell in trench coat entering Grand Hotel Mirage lobby during rainstorm, brass chandelier casting warm amber light on emerald carpet]. Clean expressive dark ink linework (#1B2022), rich flat-gouache color palette dominated by deep emerald (#132122), warm amber/ochre (#C9A462, #BA8E4E), walnut (#5E4332), and a single focal crimson accent (#C8323F) on [ФОКУСНАЯ УЛИКА]. Zero speech bubbles, zero text inside image.`,
         },
         {
-          title: '5. Новая локация для Daily или Сезона 2 (9:16 макет)',
+          title: '8. Новая локация для Daily или Сезона 2 (9:16 макет)',
           spec: 'Бытовая кофейня, пекарня, ночной экспресс, оперный театр — внутри тёмно-бархатной рамки',
           text: `Vertical 9:16 mobile mystery puzzle game concept screen in 1920s Art Deco editorial gouache style. Deep emerald-charcoal velvet backdrop (#132122) with thin matte brass Art Deco stepped double border (#C9A462). Center: strict 90-degree top-down cutaway architectural floorplan of [ЛОКАЦИЯ: напр. cozy modern coffee shop and bakery / luxury 1920s night express train / Art Deco opera house] divided into 4–5 distinct warm color-coded rooms with thick walnut walls (#5E4332) and readable top-down furniture. Crimson (#C8323F) reserved strictly for deduction X marks, glowing evidence rings on empty tiles, and a round wax seal button at bottom. Clean stylized illustration, zero photorealism, zero readable gibberish text.`,
         },
@@ -1037,6 +1152,113 @@
         box.querySelector('.copy-btn').onclick = () => copyText(pr.text, pr.title);
         prList.appendChild(box);
       });
+
+      const PROP_ROADMAP = [
+        {
+          group: '1. Архитектура макета (модули стен, окон, дверей и полов · 90° сверху)',
+          items: [
+            { name: 'Стены в разрезе (5 модулей: прямая, L, T, крест, торец)', id: 'wall_kit', type: '90° модуль', where: 'Все карты', done: false },
+            { name: 'Окно в стене (золотистое стекло + латунный переплёт)', id: 'wall_window', type: '90° модуль', where: 'Все карты', done: false },
+            { name: 'Дверь и латунный порог (проём + приоткрытая створка)', id: 'wall_door', type: '90° модуль', where: 'Все карты', done: false },
+            { name: 'Бесшовные полы комнат (ковёр, мрамор, паркет, терракота)', id: 'floor_tiles', type: '90° текстура', where: 'Отель + Daily', done: false },
+          ],
+        },
+        {
+          group: '2. Проходимая мебель — «можно сесть / встать» (90° сверху, вращается 0°–315°)',
+          items: [
+            { name: 'Клубное кресло (изумрудный бархат + орех)', id: 'armchair', type: '90° проходимо', where: 'Все главы + Daily', done: false },
+            { name: 'Двухместный диван Ар-Деко (бордовый бархат)', id: 'sofa', type: '90° проходимо', where: 'Все главы + Daily', done: false },
+            { name: 'Салонный / обеденный стул', id: 'chair', type: '90° проходимо', where: 'Залы + Кофейня', done: false },
+            { name: 'Декоративный ковёр Ар-Деко (акцентная клетка)', id: 'rug', type: '90° проходимо', where: 'Холлы, Спальни', done: false },
+            { name: 'Купейный мягкий диванчик', id: 'train_seat', type: '90° проходимо', where: 'Глава 2 (Поезд)', done: false },
+            { name: 'Бархатное театральное кресло', id: 'opera_seat', type: '90° проходимо', where: 'Глава 3 (Опера)', done: false },
+          ],
+        },
+        {
+          group: '3. Якоря комнат — «занято» (у каждой комнаты свой узнаваемый предмет · 90° сверху)',
+          items: [
+            { name: 'Барная стойка + 3 круглых стула', id: 'bar_counter', type: '90° якорь · Бар', where: 'Гл. 1–4', done: false },
+            { name: 'Книжный стеллаж (цветные корешки по передней кромке)', id: 'bookshelf', type: '90° якорь · Библиотека', where: 'Гл. 1, 4 + Daily', done: false },
+            { name: 'Бильярдный стол (сукно, пирамида шаров, кии)', id: 'billiard_table', type: '90° якорь · Бильярд', where: 'Гл. 1, 4', done: false },
+            { name: 'Рояль красного дерева (струны + клавиши + банкетка)', id: 'piano', type: '90° якорь · Муззал/Бар', where: 'Гл. 1, 3', done: false },
+            { name: 'Обеденный стол с белой скатертью и приборами', id: 'dining_table', type: '90° якорь · Зал', where: 'Гл. 1, 2 + Daily', done: false },
+            { name: 'Круглый журнальный столик с чашками', id: 'round_table', type: '90° занято · Гостиная', where: 'Гл. 1–4 + Daily', done: false },
+            { name: 'Письменный стол / стойка ресепшена с лампой', id: 'desk', type: '90° якорь · Кабинет/Холл', where: 'Гл. 1–4 + Daily', done: false },
+            { name: 'Пальма в латунной кадке строго сверху (ТОЛЬКО Оранжерея)', id: 'plant', type: '90° якорь · Оранжерея', where: 'Оранжерея / Лоджия', done: false },
+            { name: 'Двуспальная кровать с подушками и покрывалом', id: 'bed', type: '90° якорь · Спальня', where: 'Гл. 1 (#03), 4', done: false },
+            { name: 'Туалетный столик / шкаф-гардероб с зеркалом', id: 'wardrobe_vanity', type: '90° якорь · Гардероб/Гримёрная', where: 'Гл. 1 (#03), 3', done: false },
+            { name: 'Камин / антикварные напольные часы', id: 'fireplace', type: '90° якорь · Гостиная/Лавка', where: 'Гл. 4 + Daily', done: false },
+            { name: 'Кофейная стойка с кофемашиной и витриной круассанов', id: 'cafe_counter', type: '90° якорь · Кофейня/Пекарня', where: 'Daily / Обычная', done: false },
+            { name: 'Скульптура на постаменте / музейная витрина', id: 'pedestal', type: '90° якорь · Галерея', where: 'Daily / Гл. 4', done: false },
+            { name: 'Стойка с кожаными чемоданами', id: 'luggage_rack', type: '90° якорь · Багаж/Тамбур', where: 'Гл. 2 (Поезд)', done: false },
+          ],
+        },
+        {
+          group: '4. Улики на полу — Hidden Object (объёмный 3/4 Стиль B · выпрыгивают с пола)',
+          items: [
+            { name: 'Разбитый кубок шампанского с лужей', id: 'clue_champagne', type: '3/4 улика', where: 'Дела #01, #02', done: true },
+            { name: 'Золотой монокль на цепочке', id: 'clue_monocle', type: '3/4 улика', where: 'Дело #02 + Daily', done: true },
+            { name: 'Антикварный латунный мастер-ключ', id: 'clue_key', type: '3/4 улика', where: 'Дела #03, #04 + Daily', done: true },
+            { name: 'Алая бархатная роза на стебле', id: 'clue_rose', type: '3/4 улика', where: 'Дело #03 + Гл. 3', done: true },
+            { name: 'Театральный бинокль с треснувшей линзой', id: 'clue_opera_glasses', type: '3/4 улика', where: 'Дело #04 + Гл. 3', done: false },
+            { name: 'Пролитый стакан латте / чашка эспрессо', id: 'clue_latte', type: '3/4 улика', where: 'Daily Кофейня', done: false },
+            { name: 'Забытые очки в тонкой золотой оправе', id: 'clue_glasses', type: '3/4 улика', where: 'Daily Пекарня/Офис', done: false },
+            { name: 'Письмо с красной сургучной печатью', id: 'clue_letter', type: '3/4 улика', where: 'Гл. 2–4', done: false },
+            { name: 'Изумрудная серьга / жемчужное ожерелье', id: 'clue_necklace', type: '3/4 улика', where: 'Гл. 3–4', done: false },
+            { name: 'Золотой билет на «Ночной экспресс»', id: 'clue_ticket', type: '3/4 улика', where: 'Гл. 2 (Поезд)', done: false },
+            { name: 'Стеклянный флакончик яда / аптечная склянка', id: 'clue_vial', type: '3/4 улика', where: 'Гл. 2–4', done: false },
+            { name: 'Карманные часы с треснувшим циферблатом', id: 'clue_pocket_watch', type: '3/4 улика', where: 'Гл. 2 + Лавка', done: false },
+            { name: 'Белая перчатка со следом чернил / сажи', id: 'clue_glove', type: '3/4 улика', where: 'Гл. 3–4', done: false },
+            { name: 'Обгоревший чертёж / тетрадь рецептов', id: 'clue_notebook', type: '3/4 улика', where: 'Сюжет + Пекарня', done: false },
+          ],
+        },
+        {
+          group: '5. Новые современные персонажи для Обычной игры и Daily (портреты 4:5 · 256×320 WebP)',
+          items: [
+            { name: 'Бариста Макс (фартук, кофейный фон)', id: 'm_barista', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+            { name: 'Кондитер Полина (шарфик, медовый фон)', id: 'm_baker', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+            { name: 'Архитектор Артём (очки, терракотовый фон)', id: 'm_designer', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+            { name: 'Курьер Денис (куртка, бирюзовый фон)', id: 'm_courier', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+            { name: 'Арт-критик Елена (берет, винный фон)', id: 'm_critic', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+            { name: 'Библиотекарь Нина (кардиган, оливковый фон)', id: 'm_librarian', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+            { name: 'Владелец Олег (жертва / подозреваемый, синий фон)', id: 'm_owner', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+            { name: 'Журналист Илья (блокнот/пиджак, охровый фон)', id: 'm_journalist', type: 'Портрет 4:5', where: 'Daily / Обычная', done: false },
+          ],
+        },
+      ];
+
+      let totalProps = 0;
+      let doneProps = 0;
+      const rRoot = document.getElementById('roadmap-root');
+      PROP_ROADMAP.forEach((grp) => {
+        const div = document.createElement('div');
+        div.className = 'roadmap-group';
+        const rows = grp.items
+          .map((it) => {
+            totalProps++;
+            if (it.done) doneProps++;
+            return `<tr>
+              <td><span class="${it.done ? 'st-done' : 'st-todo'}">${it.done ? '✓ Готово' : '⬜ Сгенерировать'}</span></td>
+              <td><strong>${it.name}</strong><br /><code style="opacity:.65;font-size:11px">${it.id}</code></td>
+              <td><span class="tag-mini">${it.type}</span></td>
+              <td style="opacity:.85">${it.where}</td>
+            </tr>`;
+          })
+          .join('');
+        div.innerHTML = `
+          <h3>${grp.group}</h3>
+          <table class="roadmap-table">
+            <thead><tr><th>Статус</th><th>Пропс / Ассет</th><th>Ракурс / Роль</th><th>Где используется</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+        rRoot.appendChild(div);
+      });
+      document.getElementById('roadmap-summary').innerHTML = `
+        <div class="roadmap-pill">Всего позиций: <b>${totalProps}</b></div>
+        <div class="roadmap-pill">Готово в Стиле B: <b style="color:#7ee3c2">${doneProps}</b> (+ 10 портретов Сезона 1)</div>
+        <div class="roadmap-pill">К генерации после сброса квоты: <b>${totalProps - doneProps}</b></div>
+      `;
     </script>
   </body>
 </html>
