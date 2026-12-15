@@ -7,19 +7,23 @@ export interface FurnitureProps {
   rot?: number;
 }
 
+// Unified architectural scale (1 tile = 1.4m):
+// Class S (compact): chair 54%, armchair 66%, round_table 66%, plant 70%
+// Class M (medium):  desk 86%, sofa 88%, bookshelf 88%, dining_table 92%
+// Class L (anchors): bar_counter 96%, billiard_table 96%, bed 96%, piano 98%
 const DIORAMA_SPRITES: Partial<Record<FurnitureKind, { src: string; inset: number }>> = {
-  armchair: { src: './assets/sprites/furn_armchair.webp', inset: 5 },
-  sofa: { src: './assets/sprites/furn_sofa.webp', inset: 2 },
-  dining_table: { src: './assets/sprites/furn_dining_table.webp', inset: 3 },
-  plant: { src: './assets/sprites/furn_plant.webp', inset: 3 },
+  chair: { src: './assets/sprites/furn_chair.webp', inset: 23 },
+  armchair: { src: './assets/sprites/furn_armchair.webp', inset: 17 },
+  round_table: { src: './assets/sprites/furn_round_table.webp', inset: 17 },
+  plant: { src: './assets/sprites/furn_plant.webp', inset: 15 },
+  desk: { src: './assets/sprites/furn_desk.webp', inset: 7 },
+  sofa: { src: './assets/sprites/furn_sofa.webp', inset: 6 },
+  bookshelf: { src: './assets/sprites/furn_bookshelf.webp', inset: 6 },
+  dining_table: { src: './assets/sprites/furn_dining_table.webp', inset: 4 },
   bar_counter: { src: './assets/sprites/furn_bar_counter.webp', inset: 2 },
-  bookshelf: { src: './assets/sprites/furn_bookshelf.webp', inset: 4 },
   billiard_table: { src: './assets/sprites/furn_billiard_table.webp', inset: 2 },
-  piano: { src: './assets/sprites/furn_piano.webp', inset: 3 },
-  desk: { src: './assets/sprites/furn_desk.webp', inset: 3 },
-  bed: { src: './assets/sprites/furn_bed.webp', inset: 3 },
-  chair: { src: './assets/sprites/furn_chair.webp', inset: 10 },
-  round_table: { src: './assets/sprites/furn_round_table.webp', inset: 5 },
+  bed: { src: './assets/sprites/furn_bed.webp', inset: 2 },
+  piano: { src: './assets/sprites/furn_piano.webp', inset: 1 },
 };
 
 export function FurnitureSvg({ kind, x, y, rot = 0 }: FurnitureProps) {

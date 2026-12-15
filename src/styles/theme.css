@@ -2885,7 +2885,7 @@ body {
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1.32fr) minmax(420px, 0.9fr);
+    grid-template-columns: minmax(0, 1.22fr) minmax(470px, 0.98fr);
     align-items: stretch;
     border: 1.5px solid var(--brass);
     outline: 1px solid var(--brass-soft);
@@ -2901,7 +2901,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 16px 18px 12px 20px;
+    padding: 14px 16px 12px 18px;
     min-height: 0;
     min-width: 0;
   }
@@ -2912,9 +2912,9 @@ body {
   }
 
   .case-play-shell .room-pill {
-    padding: 5px 11px;
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 12.5px;
     gap: 6px;
   }
 
@@ -2928,7 +2928,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 20px;
     flex: 1;
     min-height: 0;
     width: 100%;
@@ -2937,7 +2937,7 @@ body {
   .case-play-shell .floorplan-stage {
     flex: 1 1 0;
     min-width: 0;
-    max-width: min(69vh, 620px);
+    max-width: min(74vh, 660px);
     margin-top: 0;
     display: flex;
     align-items: center;
@@ -2946,8 +2946,8 @@ body {
 
   .case-play-shell .floorplan-svg {
     width: 100%;
-    max-width: min(100%, 69vh, 620px);
-    max-height: min(69vh, 620px);
+    max-width: min(100%, 74vh, 660px);
+    max-height: min(74vh, 660px);
     height: auto;
   }
 
@@ -2957,7 +2957,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    width: 96px;
+    width: 104px;
     flex-shrink: 0;
     padding: 10px 6px;
   }
@@ -3010,8 +3010,8 @@ body {
   }
 
   .evidence-rail-orb {
-    width: 66px;
-    height: 66px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -3075,8 +3075,8 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
-    padding: 18px 22px 16px;
+    gap: 18px;
+    padding: 20px 24px 16px;
     border-left: 1.5px solid var(--brass-soft);
     background: rgba(10, 18, 19, 0.42);
     min-height: 0;
@@ -3087,16 +3087,16 @@ body {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 16px;
+    justify-content: center;
+    gap: 20px;
   }
 
   .desktop-tray-frame {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 14px 14px 16px;
+    gap: 14px;
+    padding: 16px 16px 18px;
     border: 1.5px solid var(--brass-soft);
     background: linear-gradient(180deg, rgba(18, 33, 35, 0.78), rgba(12, 22, 24, 0.9));
     position: relative;
@@ -3104,40 +3104,93 @@ body {
 
   .desktop-tray-heading {
     display: inline-block;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.16em;
     color: var(--brass-bright);
     text-transform: uppercase;
-    padding: 2px 12px;
+    padding: 3px 14px;
     border: 1px solid var(--brass-soft);
     background: #132122;
-    margin-top: -24px;
+    margin-top: -27px;
   }
 
   .case-play-shell .medallion-grid-box {
     border: none;
     background: transparent;
-    padding: 2px 0;
-    gap: 12px;
+    padding: 4px 0 2px;
+    gap: 16px;
     width: 100%;
   }
 
   .case-play-shell .medallion-grid-row {
-    gap: 12px;
+    gap: 18px;
   }
 
   .medallion-slot {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
-    width: 74px;
+    gap: 6px;
+    width: 102px;
   }
 
   .case-play-shell .medallion-grid-box .medallion-btn {
-    width: 60px;
-    height: 60px;
+    width: 84px;
+    height: 84px;
+    border-width: 3px;
+  }
+
+  .case-play-shell .medallion-grid-box .medallion-btn.x-medallion {
+    font-size: 32px;
+  }
+
+  .case-play-shell .medallion-grid-box .medallion-letter {
+    width: 26px;
+    height: 26px;
+    font-size: 12.5px;
+    right: -3px;
+    bottom: -3px;
+  }
+
+  .case-play-shell .medallion-grid-box .medallion-done {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  /* 7-8 items (6-7 suspects + X): 4 per row */
+  .case-play-shell .medallion-grid-box[data-count='7'] .medallion-grid-row,
+  .case-play-shell .medallion-grid-box[data-count='8'] .medallion-grid-row {
+    gap: 12px;
+  }
+
+  .case-play-shell .medallion-grid-box[data-count='7'] .medallion-slot,
+  .case-play-shell .medallion-grid-box[data-count='8'] .medallion-slot {
+    width: 92px;
+  }
+
+  .case-play-shell .medallion-grid-box[data-count='7'] .medallion-btn,
+  .case-play-shell .medallion-grid-box[data-count='8'] .medallion-btn {
+    width: 76px;
+    height: 76px;
+  }
+
+  /* 9-10 items (8+ suspects + X): 5 per row */
+  .case-play-shell .medallion-grid-box[data-count='9'] .medallion-grid-row,
+  .case-play-shell .medallion-grid-box[data-count='10'] .medallion-grid-row {
+    gap: 8px;
+  }
+
+  .case-play-shell .medallion-grid-box[data-count='9'] .medallion-slot,
+  .case-play-shell .medallion-grid-box[data-count='10'] .medallion-slot {
+    width: 78px;
+  }
+
+  .case-play-shell .medallion-grid-box[data-count='9'] .medallion-btn,
+  .case-play-shell .medallion-grid-box[data-count='10'] .medallion-btn {
+    width: 68px;
+    height: 68px;
   }
 
   .case-play-shell .medallion-btn.receded {
@@ -3152,48 +3205,48 @@ body {
 
   .case-play-shell .medallion-btn.selected,
   .case-play-shell .medallion-btn.focused {
-    transform: scale(1.07);
-    box-shadow: 0 0 0 3px var(--brass-bright), 0 0 20px rgba(226, 195, 130, 0.55);
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px var(--brass-bright), 0 0 22px rgba(226, 195, 130, 0.58);
   }
 
   .medallion-name-label {
     display: block;
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     color: var(--cream);
-    opacity: 0.88;
+    opacity: 0.92;
     text-align: center;
     white-space: nowrap;
-    max-width: 76px;
+    max-width: 100px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .medallion-rmb-pill {
     display: inline-block;
-    padding: 1px 7px;
+    padding: 2px 9px;
     border-radius: 4px;
     background: rgba(201, 164, 98, 0.22);
     border: 1px solid var(--brass-soft);
     color: var(--brass-bright);
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
   }
 
   /* Spacious permanent Witness Testimony Card */
   .case-play-shell .witness-spotlight {
-    padding: 14px 16px;
-    gap: 14px;
+    padding: 20px 22px;
+    gap: 18px;
     margin-top: 0;
-    min-height: 152px;
+    min-height: 204px;
     align-items: center;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
   }
 
   .case-play-shell .witness-portrait-box {
-    width: 92px;
-    height: 114px;
+    width: 118px;
+    height: 148px;
   }
 
   .case-play-shell .witness-head {
@@ -3204,33 +3257,42 @@ body {
   }
 
   .case-play-shell .witness-name {
-    font-size: 22px;
+    font-size: 28px;
   }
 
   .witness-placed-tag {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
     background: rgba(31, 83, 76, 0.16);
     border: 1px solid rgba(31, 83, 76, 0.4);
     color: #1f534c;
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 800;
   }
 
   .case-play-shell .witness-quote {
-    font-size: 15px;
-    line-height: 1.5;
-    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.56;
+    margin-top: 8px;
   }
 
   /* Bottom Action Dock inside Right Pane (Verdict on right, matching approved Paint mockup!) */
   .case-play-shell .verdict-bar-5 {
     margin-top: 0;
-    padding: 10px 4px 2px;
+    padding: 12px 4px 2px;
     border-top: 1px solid rgba(201, 164, 98, 0.22);
     justify-content: flex-end;
-    gap: 16px;
+    gap: 18px;
+  }
+
+  .case-play-shell .brass-round-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .case-play-shell .bar-caption {
+    font-size: 10.5px;
   }
 
   .case-play-shell .bar-slot-dossier {
@@ -3252,9 +3314,9 @@ body {
 
   .case-play-shell .bar-slot-verdict {
     order: 5;
-    width: 82px;
-    height: 82px;
-    font-size: 12px;
+    width: 90px;
+    height: 90px;
+    font-size: 13px;
   }
 
   /* ---- Widescreen Adaptation for Menu, Campaign, Ordinary/Daily & Evidence Board ---- */

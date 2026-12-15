@@ -128,3 +128,11 @@ Strict 90-degree orthographic top-down cutaway doorway and threshold insert for 
 - **Characters (4:5 256×320 WebP portraits):**
   - Done (10): Season 1 Hotel cast (`clara`, `chef_henri`, `lady_beatrice`, `lord_ashby`, `dr_moreau`, `baron_viktor`, `countess_irene`, `pianist_leon`, `concierge_paul`, `banker_walter`).
   - Pending (8): Modern Ordinary/Daily cast (Barista, Baker, Designer, Courier, Art Critic, Librarian, Gallery Owner, Journalist).
+
+
+## Unified Architectural Scale Bible (1 Tile = 1.4m × 1.4m, Strict 90° Overhead)
+Every furniture sprite MUST respect real-world relative proportions inside a `100×100` tile (and be generated together on unified-scale sheets whenever possible):
+- **Class S (Compact · 54–70% of tile):** `chair` (54%, `inset: 23`), `armchair` (66%, `inset: 17`), `round_table` (66%, `inset: 17`), `plant` (70%, `inset: 15`).
+- **Class M (Medium · 86–92% of tile):** `desk` (86%, `inset: 7`), `sofa` (88%, `inset: 6`), `bookshelf` (88%, `inset: 6`), `dining_table` (92%, `inset: 4` — visibly larger than `round_table` with solid wooden tucked chairs, never doll-sized).
+- **Class L (Hero Room Anchors · 96–98% of tile):** `bar_counter` (96%, `inset: 2`), `billiard_table` (96%, `inset: 2`), `bed` (96%, `inset: 2`), `piano` (98%, `inset: 1` — visually the grandest piece in the room, NEVER smaller than an armchair!).
+- **Strict 90° Rotatable Seating Rule (`sofa`, `armchair`):** Backrest and armrests MUST be rendered as a pure flat 90° top-down U-shaped architectural plan rim — ZERO 70° angled inner backrest face so rotating `180°` never looks upside-down!
