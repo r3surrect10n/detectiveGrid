@@ -19,6 +19,10 @@ const DIORAMA_SPRITES: Partial<Record<FurnitureKind, { src: string; inset: numbe
 };
 
 export function FurnitureSvg({ kind, x, y, rot = 0 }: FurnitureProps) {
+  const cx = x + 50;
+  const cy = y + 50;
+  const transform = rot ? `rotate(${rot} ${cx} ${cy})` : undefined;
+
   const sprite = DIORAMA_SPRITES[kind];
   if (sprite) {
     const pad = sprite.inset;
@@ -31,18 +35,16 @@ export function FurnitureSvg({ kind, x, y, rot = 0 }: FurnitureProps) {
           y={y + pad}
           width={dim}
           height={dim}
+          transform={transform}
           preserveAspectRatio="xMidYMid meet"
         />
       </g>
     );
   }
 
-  const cx = x + 50;
-  const cy = y + 50;
-  const transform = rot ? `rotate(${rot} ${cx} ${cy})` : undefined;
-
   return (
-    <g transform={transform} filter="url(#softShadow)">
+    <g filter="url(#softShadow)">
+      <g transform={transform}>
       {kind === 'armchair' && (
         <g>
           <rect
@@ -217,6 +219,7 @@ export function FurnitureSvg({ kind, x, y, rot = 0 }: FurnitureProps) {
           <polygon points={`${cx},${y + 28} ${x + 72},${cy} ${cx},${y + 72} ${x + 28},${cy}`} fill="#C9A462" opacity={0.35} />
         </g>
       )}
+      </g>
     </g>
   );
 }
