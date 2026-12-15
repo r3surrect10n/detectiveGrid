@@ -64,7 +64,7 @@ export function DailyScreen({
   });
 
   return (
-    <main className="lookdev-shell">
+    <main className="lookdev-shell daily-shell">
       <div className="deco-corners" aria-hidden="true" />
 
       <header className="deco-header">

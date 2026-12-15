@@ -20,7 +20,7 @@ export function BoardScreen({
   const foundSet = new Set(save.foundBoardLinks);
 
   return (
-    <main className="lookdev-shell">
+    <main className="lookdev-shell board-shell">
       <div className="deco-corners" aria-hidden="true" />
 
       <header className="deco-header">

@@ -20,7 +20,7 @@ export function CampaignScreen({
   const allSliceSolved = M01_CASES.every((c) => Boolean(save.solvedCases[c.id]));
 
   return (
-    <main className="lookdev-shell">
+    <main className="lookdev-shell campaign-shell">
       <div className="deco-corners" aria-hidden="true" />
 
       <header className="deco-header">

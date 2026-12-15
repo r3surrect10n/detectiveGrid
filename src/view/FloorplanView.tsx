@@ -283,6 +283,7 @@ export function FloorplanView({
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onLostPointerCapture={endDrag}
+      onContextMenu={(e) => e.preventDefault()}
     >
       <defs>
         <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">

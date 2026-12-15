@@ -56,6 +56,7 @@ export function MainMenuScreen({
         {save.dailyStreak > 0 && <span className="streak-chip">🔥 {save.dailyStreak} дн.</span>}
       </div>
 
+      <div className="menu-desktop-grid">
       <section className="menu-hero compact">
         <div className="menu-kicker">АРХИВ СЫЩИКА · АНТОЛОГИЯ</div>
         <h1 className="menu-logo">MURDOKU</h1>
@@ -143,6 +144,7 @@ export function MainMenuScreen({
           </span>
         </button>
       </nav>
+      </div>
 
       <footer className="menu-footer">
         <button

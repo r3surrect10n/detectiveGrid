@@ -35,6 +35,35 @@ function formatRoomPillName(raw: string): string {
   return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
 
+function formatElapsedClock(totalSec: number): string {
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function defaultEvidenceLabel(kind: string): string {
+  switch (kind) {
+    case 'champagne':
+      return 'Бокал';
+    case 'monocle':
+      return 'Монокль';
+    case 'key':
+      return 'Ключ';
+    case 'rose':
+      return 'Роза';
+    case 'opera_glasses':
+      return 'Бинокль';
+    case 'latte':
+      return 'Латте';
+    case 'glasses':
+      return 'Очки';
+    case 'letter':
+      return 'Письмо';
+    default:
+      return 'Улика';
+  }
+}
+
 interface CasePlayScreenProps {
   caseDef: CaseDef;
   mode: 'campaign' | 'daily' | 'ordinary';
@@ -108,7 +137,10 @@ export function CasePlayScreen({
   );
   const [openEvidenceNote, setOpenEvidenceNote] = useState<FloorEvidenceNote | null>(null);
   const [highlightedRoomId, setHighlightedRoomId] = useState<string | null>(null);
+  const [highlightedEvidenceKey, setHighlightedEvidenceKey] = useState<string | null>(null);
+  const [elapsedSec, setElapsedSec] = useState(0);
   const roomHighlightTimerRef = useRef<number | null>(null);
+  const evidenceHighlightTimerRef = useRef<number | null>(null);
 
   const shouldHighlightClues = useMemo(() => {
     if (settings.clueHighlightMode === 'always') return true;
@@ -126,6 +158,16 @@ export function CasePlayScreen({
     setHighlightedRoomId((cur) => (cur === roomId ? null : roomId));
     roomHighlightTimerRef.current = window.setTimeout(() => {
       setHighlightedRoomId(null);
+    }, 1800);
+  };
+
+  const pulseEvidenceCell = (evKey: string) => {
+    if (evidenceHighlightTimerRef.current !== null) {
+      window.clearTimeout(evidenceHighlightTimerRef.current);
+    }
+    setHighlightedEvidenceKey(evKey);
+    evidenceHighlightTimerRef.current = window.setTimeout(() => {
+      setHighlightedEvidenceKey(null);
     }, 1800);
   };
 
@@ -187,9 +229,15 @@ export function CasePlayScreen({
   );
 
   const hintHighlight = useMemo(() => {
-    if (!activeHint?.cell || !defaultVerdictTuning.highlightCellOnHint) return undefined;
-    return { [`${activeHint.cell.r},${activeHint.cell.c}`]: true };
-  }, [activeHint]);
+    const map: Record<string, boolean> = {};
+    if (activeHint?.cell && defaultVerdictTuning.highlightCellOnHint) {
+      map[`${activeHint.cell.r},${activeHint.cell.c}`] = true;
+    }
+    if (highlightedEvidenceKey) {
+      map[highlightedEvidenceKey] = true;
+    }
+    return Object.keys(map).length > 0 ? map : undefined;
+  }, [activeHint, highlightedEvidenceKey]);
 
   const placedCount = Object.keys(board.placedTokens).length;
   const totalSuspects = caseDef.suspects.length;
@@ -437,7 +485,18 @@ export function CasePlayScreen({
   };
 
   useEffect(() => {
+    if (verdictEval?.ok) return;
+    const id = window.setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - startTimeRef.current) / 1000));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [verdictEval?.ok]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+
       if (e.code === 'Escape') {
         if (openEvidenceNote || showAccusation || showBriefing || activeHint || cardOpen) {
           setOpenEvidenceNote(null);
@@ -448,14 +507,35 @@ export function CasePlayScreen({
         } else {
           setShowPause((v) => !v);
         }
-      } else if (e.code === 'KeyZ' && (e.ctrlKey || e.metaKey)) {
+      } else if (e.code === 'KeyZ' && (e.ctrlKey || e.metaKey || (!e.altKey && !showAccusation && !showBriefing && !showPause))) {
         e.preventDefault();
         setBoard((prev) => undoBoard(prev));
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && !showAccusation && !showBriefing && !showPause && !openEvidenceNote) {
+        if (e.code === 'KeyX') {
+          setActiveSlot('x');
+          setCardOpen(false);
+          playSound('select');
+        } else if (e.code === 'KeyH') {
+          handleSmartHint();
+        } else if (e.code === 'KeyD') {
+          setDossierTab('story');
+          setShowBriefing(true);
+          playSound('select');
+        } else if (e.code.startsWith('Digit')) {
+          const idx = Number(e.code.replace('Digit', '')) - 1;
+          const targetSuspect = caseDef.suspects[idx];
+          if (targetSuspect) {
+            setActiveSlot(targetSuspect.id);
+            setInspectedId(targetSuspect.id);
+            setCardOpen(true);
+            playSound('select');
+          }
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeHint, cardOpen, openEvidenceNote, showAccusation, showBriefing]);
+  });
 
   const toggleQuickSound = () => {
     const nextMuted = !mutedQuick;
@@ -481,7 +561,7 @@ export function CasePlayScreen({
       : null;
 
   return (
-    <main className="lookdev-shell">
+    <main className="lookdev-shell case-play-shell">
       <div className="deco-corners" aria-hidden="true" />
 
       <header className="deco-header">
@@ -494,7 +574,8 @@ export function CasePlayScreen({
             setShowPause(true);
           }}
         >
-          ☰
+          <span className="menu-btn-glyph">☰</span>
+          <span className="desktop-only-label">Меню</span>
         </button>
 
         <div className="header-center">
@@ -502,346 +583,441 @@ export function CasePlayScreen({
           <p className="brand-sub">{caseDef.title}</p>
         </div>
 
-        <button
-          type="button"
-          className={`icon-btn ${!mutedQuick ? 'active' : ''}`}
-          title="Звук"
-          onClick={toggleQuickSound}
-          aria-label="Звук"
-        >
-          {mutedQuick ? '♪ ✕' : '♪'}
-        </button>
+        <div className="header-right-cluster">
+          <button
+            type="button"
+            className={`icon-btn ${!mutedQuick ? 'active' : ''}`}
+            title="Звук"
+            onClick={toggleQuickSound}
+            aria-label="Звук"
+          >
+            {mutedQuick ? '♪ ✕' : '♪'}
+          </button>
+          <span className="desktop-header-clock" aria-label="Время расследования">
+            {formatElapsedClock(elapsedSec)}
+          </span>
+        </div>
       </header>
 
-      {/* Compact color-coded Room Legend (tap a room pill to glow it on the map) */}
-      <div className="room-legend-bar" aria-label="Комнаты на плане">
-        {Object.values(caseDef.floorplan.rooms).map((room) => {
-          const swatch = palette.rooms[room.theme].fill;
-          const active = highlightedRoomId === room.id;
-          return (
-            <button
-              key={room.id}
-              type="button"
-              className={`room-pill ${active ? 'active' : ''}`}
-              onClick={() => pulseRoom(room.id)}
-            >
-              <span className="room-swatch" style={{ background: swatch }} />
-              <span>{formatRoomPillName(room.name)}</span>
-            </button>
-          );
-        })}
-      </div>
+      <div className="case-workspace">
+        <div className="case-left-pane">
+          {/* Compact color-coded Room Legend (tap a room pill to glow it on the map) */}
+          <div className="room-legend-bar" aria-label="Комнаты на плане">
+            {Object.values(caseDef.floorplan.rooms).map((room) => {
+              const swatch = palette.rooms[room.theme].fill;
+              const active = highlightedRoomId === room.id;
+              return (
+                <button
+                  key={room.id}
+                  type="button"
+                  className={`room-pill ${active ? 'active' : ''}`}
+                  onClick={() => pulseRoom(room.id)}
+                >
+                  <span className="room-swatch" style={{ background: swatch }} />
+                  <span>{formatRoomPillName(room.name)}</span>
+                </button>
+              );
+            })}
+          </div>
 
-      <section className="floorplan-stage">
-        {activeHint && (
-          <aside className={`side-hint-toast ${activeHint.kind}`} role="status">
-            <div className="smart-hint-head">
-              <span className="hint-badge-title">
+          <div className="board-with-evidence-row">
+            <section className="floorplan-stage">
+              {activeHint && (
+                <aside className={`side-hint-toast ${activeHint.kind}`} role="status">
+                  <div className="smart-hint-head">
+                    <span className="hint-badge-title">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="15"
+                        height="15"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                      >
+                        <circle cx="10.5" cy="10.5" r="6.5" />
+                        <line x1="15.5" y1="15.5" x2="21" y2="21" strokeLinecap="round" />
+                      </svg>
+                      {activeHint.title}
+                    </span>
+                    <button
+                      type="button"
+                      className="hint-close"
+                      onClick={() => setActiveHint(null)}
+                      aria-label="Закрыть подсказку"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <p className="smart-hint-body">{activeHint.explanation}</p>
+                </aside>
+              )}
+
+              <FloorplanView
+                spec={caseDef.floorplan}
+                suspects={suspectsById}
+                xMarks={board.manualX}
+                autoX={autoX}
+                autoCrossOpacity={defaultGridTuning.autoCrossOpacity}
+                placedTokens={board.placedTokens}
+                conflictCells={conflicts}
+                activeTool={activeSlot === 'x' ? 'x' : 'place'}
+                showTargetDots={defaultGridTuning.showTargetDots}
+                highlightCells={hintHighlight}
+                highlightRoomId={highlightedRoomId}
+                inspectedEvidenceKeys={totalEvidenceNotes > 0 ? inspectedEvidence : undefined}
+                onCellPointerDown={handleCellPointerDown}
+                onCellPointerEnter={handleCellPointerEnter}
+                onBoardPointerUp={() => {
+                  dragModeRef.current = null;
+                }}
+              />
+            </section>
+
+            {/* Desktop-only vertical "УЛИКИ" rail docked right beside the floorplan */}
+            {caseDef.floorplan.evidence.length > 0 && (
+              <aside className="desktop-evidence-rail" aria-label="Улики на плане">
+                <div className="evidence-rail-head">
+                  УЛИКИ
+                  {totalEvidenceNotes > 0 && (
+                    <span className="evidence-rail-count">
+                      {inspectedEvidenceCount}/{totalEvidenceNotes}
+                    </span>
+                  )}
+                </div>
+                <div className="evidence-rail-slots">
+                  {caseDef.floorplan.evidence.map((ev, idx) => {
+                    const evKey = `${ev.r},${ev.c}`;
+                    const note = evidenceNotesByKey[evKey];
+                    const isHidden = Boolean(note) && !inspectedEvidence[evKey];
+                    const label = note ? note.title : defaultEvidenceLabel(ev.kind);
+                    const isActiveCell = highlightedEvidenceKey === evKey;
+
+                    if (isHidden) {
+                      return (
+                        <div
+                          key={`rail-ev-${idx}`}
+                          className="evidence-rail-slot unknown"
+                          title="Неосмотренная улика — найди и нажми на предмет на полу плана"
+                        >
+                          <div className="evidence-rail-orb unknown">
+                            <span>?</span>
+                          </div>
+                          <span className="evidence-rail-label">???</span>
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <button
+                        key={`rail-ev-${idx}`}
+                        type="button"
+                        className={`evidence-rail-slot found ${isActiveCell ? 'active' : ''}`}
+                        onClick={() => {
+                          playSound('clue_ping');
+                          pulseEvidenceCell(evKey);
+                          if (note) setOpenEvidenceNote(note);
+                        }}
+                        title={
+                          note
+                            ? `${label} — нажми, чтобы перечитать и подсветить на плане`
+                            : `${label} — нажми, чтобы подсветить на плане`
+                        }
+                      >
+                        <div className="evidence-rail-orb found">
+                          <svg viewBox="0 0 100 100" width="52" height="52">
+                            <EvidenceSvg kind={ev.kind} x={0} y={0} ring={false} />
+                          </svg>
+                        </div>
+                        <span className="evidence-rail-label">{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </aside>
+            )}
+          </div>
+
+          <div className="desktop-board-hint">
+            ЛКМ — поставить · ПКМ — крестик ✕ · клавиши X, Z, H, 1–{totalSuspects}
+          </div>
+        </div>
+
+        <div className="case-right-pane">
+          <section className="interrogation-dock" aria-live="polite">
+            <div className="desktop-tray-frame">
+              <div className="desktop-tray-heading">ПОДОЗРЕВАЕМЫЕ И ОТМЕТКИ</div>
+              {(() => {
+                type DockItem =
+                  | { kind: 'x'; key: string }
+                  | { kind: 'suspect'; key: string; suspect: (typeof caseDef.suspects)[number] };
+                const allItems: DockItem[] = [
+                  { kind: 'x', key: 'x-tool' },
+                  ...caseDef.suspects.map((suspect) => ({
+                    kind: 'suspect' as const,
+                    key: suspect.id,
+                    suspect,
+                  })),
+                ];
+
+                const renderItem = (item: DockItem, showMeta: boolean) => {
+                  if (item.kind === 'x') {
+                    return (
+                      <div key={item.key} className="medallion-slot">
+                        <button
+                          type="button"
+                          className={`medallion-btn x-medallion ${
+                            activeSlot === 'x' ? 'selected' : ''
+                          } ${cardOpen ? 'receded' : ''}`}
+                          onClick={() => {
+                            setActiveSlot('x');
+                            setCardOpen(false);
+                            playSound('select');
+                          }}
+                          title="Режим ✕ — вычеркнуть клетку (клавиша X или ПКМ)"
+                          aria-label="Исключить клетку"
+                        >
+                          ✕
+                        </button>
+                        {showMeta && <span className="medallion-rmb-pill">ПКМ</span>}
+                      </div>
+                    );
+                  }
+                  const s = item.suspect;
+                  const isFocused = cardOpen && inspectedId === s.id;
+                  const isSelected = activeSlot === s.id;
+                  const isReceded = cardOpen && !isFocused;
+                  const isPlaced = Object.values(board.placedTokens).includes(s.id);
+                  const isHinted = activeHint?.suspectId === s.id;
+                  return (
+                    <div key={item.key} className="medallion-slot">
+                      <button
+                        type="button"
+                        className={`medallion-btn ${isFocused ? 'focused' : ''} ${
+                          isSelected ? 'selected' : ''
+                        } ${isReceded ? 'receded' : ''} ${isPlaced ? 'placed' : ''} ${
+                          isHinted ? 'hinted' : ''
+                        }`}
+                        style={{ borderColor: s.ringColor, background: s.accent }}
+                        onClick={() => {
+                          if (isFocused) {
+                            setCardOpen(false);
+                            playSound('clear');
+                          } else {
+                            setActiveSlot(s.id);
+                            setInspectedId(s.id);
+                            setCardOpen(true);
+                            playSound('select');
+                          }
+                        }}
+                        title={s.name}
+                      >
+                        <span className="medallion-face-clip">
+                          <img src={s.portrait} alt={s.name} className="medallion-img" />
+                        </span>
+                        <span className="medallion-letter" style={{ background: s.ringColor }}>
+                          {s.initial}
+                        </span>
+                        {isPlaced && <span className="medallion-done">✓</span>}
+                      </button>
+                      {showMeta && <span className="medallion-name-label">{s.name}</span>}
+                    </div>
+                  );
+                };
+
+                const rows = splitSymmetricalRows(allItems);
+                return (
+                  <>
+                    {cardOpen && (
+                      <div className="medallion-row has-focus mobile-only-focus" data-count={allItems.length}>
+                        {allItems.map((it) => renderItem(it, false))}
+                      </div>
+                    )}
+                    <div
+                      className={`medallion-grid-box ${cardOpen ? 'mobile-hidden' : ''}`}
+                      data-count={allItems.length}
+                    >
+                      {rows.map((row, rIdx) => (
+                        <div key={rIdx} className="medallion-grid-row">
+                          {row.map((it) => renderItem(it, true))}
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+
+            <div
+              className={`witness-spotlight unfurl ${cardOpen ? '' : 'mobile-hidden'}`}
+              key={inspectedSuspect.id}
+            >
+              <button
+                type="button"
+                className="witness-corner-close"
+                onClick={() => {
+                  setCardOpen(false);
+                  playSound('clear');
+                }}
+                title="Закрыть показание"
+                aria-label="Закрыть показание"
+              >
+                ✕
+              </button>
+              <div className="witness-portrait-box" style={{ background: inspectedSuspect.accent }}>
+                <img
+                  src={inspectedSuspect.portrait}
+                  alt={inspectedSuspect.name}
+                  className="card-portrait"
+                />
+                <span
+                  className="card-initial-badge"
+                  style={{ background: inspectedSuspect.ringColor }}
+                >
+                  {inspectedSuspect.initial}
+                </span>
+                {caseDef.suspects.find((x) => x.id === inspectedSuspect.id)?.isVictim && (
+                  <span className="victim-tag">ЖЕРТВА</span>
+                )}
+              </div>
+              <div className="witness-body">
+                <div className="witness-head">
+                  <span className="witness-name">{inspectedSuspect.name}</span>
+                  {Object.values(board.placedTokens).includes(inspectedSuspect.id) && (
+                    <span className="witness-placed-tag">✓ На плане</span>
+                  )}
+                </div>
+                <p className={`witness-quote ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}>
+                  {renderNarrativeClue(inspectedSuspect.clue, shouldHighlightClues)}
+                </p>
+              </div>
+            </div>
+
+            {!cardOpen && (
+              <p className="dock-whisper">
+                {totalEvidenceNotes > 0 && inspectedEvidenceCount < totalEvidenceNotes
+                  ? `Осмотрено улик: ${inspectedEvidenceCount}/${totalEvidenceNotes} · ищи предметы на полу · На плане ${placedCount}/${totalSuspects}`
+                  : activeSlot === 'x'
+                    ? `Режим ✕ · проведи пальцем по пустым клеткам (${placedCount}/${totalSuspects})`
+                    : `Выбери жетон персонажа для допроса (${placedCount}/${totalSuspects})`}
+              </p>
+            )}
+          </section>
+
+          <div className="verdict-bar-5">
+            <div className="bar-slot bar-slot-dossier">
+              <button
+                type="button"
+                className={`brass-round-btn ${showBriefing ? 'active' : ''}`}
+                onClick={() => {
+                  setDossierTab('story');
+                  setShowBriefing(true);
+                  playSound('select');
+                }}
+                title="Досье дела, улики и показания (D)"
+                aria-label="Досье"
+              >
                 <svg
                   viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
+                  width="21"
+                  height="21"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.2"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 4h10l4 4v12H5z" />
+                  <path d="M15 4v4h4" />
+                  <line x1="8.5" y1="12" x2="15.5" y2="12" />
+                  <line x1="8.5" y1="15.5" x2="13.5" y2="15.5" />
+                </svg>
+              </button>
+              <span className="bar-caption">Досье</span>
+            </div>
+
+            <div className="bar-slot bar-slot-hint">
+              <button
+                type="button"
+                className={`brass-round-btn ${activeHint ? 'active' : ''}`}
+                onClick={handleSmartHint}
+                title="Умная лупа — следующий логический шаг (H)"
+                aria-label={`Умная лупа, осталось ${hintsLeft}`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
                 >
                   <circle cx="10.5" cy="10.5" r="6.5" />
                   <line x1="15.5" y1="15.5" x2="21" y2="21" strokeLinecap="round" />
                 </svg>
-                {activeHint.title}
-              </span>
-              <button
-                type="button"
-                className="hint-close"
-                onClick={() => setActiveHint(null)}
-                aria-label="Закрыть подсказку"
-              >
-                ✕
+                <span className="round-count-badge">{hintsLeft}</span>
               </button>
+              <span className="bar-caption">Лупа</span>
             </div>
-            <p className="smart-hint-body">{activeHint.explanation}</p>
-          </aside>
-        )}
 
-        <FloorplanView
-          spec={caseDef.floorplan}
-          suspects={suspectsById}
-          xMarks={board.manualX}
-          autoX={autoX}
-          autoCrossOpacity={defaultGridTuning.autoCrossOpacity}
-          placedTokens={board.placedTokens}
-          conflictCells={conflicts}
-          activeTool={activeSlot === 'x' ? 'x' : 'place'}
-          showTargetDots={defaultGridTuning.showTargetDots}
-          highlightCells={hintHighlight}
-          highlightRoomId={highlightedRoomId}
-          inspectedEvidenceKeys={totalEvidenceNotes > 0 ? inspectedEvidence : undefined}
-          onCellPointerDown={handleCellPointerDown}
-          onCellPointerEnter={handleCellPointerEnter}
-          onBoardPointerUp={() => {
-            dragModeRef.current = null;
-          }}
-        />
-      </section>
-
-      <section className="interrogation-dock" aria-live="polite">
-        {(() => {
-          type DockItem =
-            | { kind: 'x'; key: string }
-            | { kind: 'suspect'; key: string; suspect: (typeof caseDef.suspects)[number] };
-          const allItems: DockItem[] = [
-            { kind: 'x', key: 'x-tool' },
-            ...caseDef.suspects.map((suspect) => ({
-              kind: 'suspect' as const,
-              key: suspect.id,
-              suspect,
-            })),
-          ];
-
-          const renderItem = (item: DockItem) => {
-            if (item.kind === 'x') {
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  className={`medallion-btn x-medallion ${
-                    activeSlot === 'x' && !cardOpen ? 'selected' : ''
-                  } ${cardOpen ? 'receded' : ''}`}
-                  onClick={() => {
-                    setActiveSlot('x');
-                    setCardOpen(false);
-                    playSound('select');
-                  }}
-                  title="Режим ✕ — вычеркнуть клетку"
-                  aria-label="Исключить клетку"
-                >
-                  ✕
-                </button>
-              );
-            }
-            const s = item.suspect;
-            const isFocused = cardOpen && inspectedId === s.id;
-            const isSelected = activeSlot === s.id;
-            const isReceded = cardOpen && !isFocused;
-            const isPlaced = Object.values(board.placedTokens).includes(s.id);
-            const isHinted = activeHint?.suspectId === s.id;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                className={`medallion-btn ${isFocused ? 'focused' : ''} ${
-                  isSelected && !cardOpen ? 'selected' : ''
-                } ${isReceded ? 'receded' : ''} ${isPlaced ? 'placed' : ''} ${
-                  isHinted ? 'hinted' : ''
-                }`}
-                style={{ borderColor: s.ringColor, background: s.accent }}
-                onClick={() => {
-                  if (isFocused) {
-                    setCardOpen(false);
-                    playSound('clear');
-                  } else {
-                    setActiveSlot(s.id);
-                    setInspectedId(s.id);
-                    setCardOpen(true);
-                    playSound('select');
-                  }
-                }}
-                title={s.name}
-              >
-                <span className="medallion-face-clip">
-                  <img src={s.portrait} alt={s.name} className="medallion-img" />
-                </span>
-                <span className="medallion-letter" style={{ background: s.ringColor }}>
-                  {s.initial}
-                </span>
-                {isPlaced && <span className="medallion-done">✓</span>}
-              </button>
-            );
-          };
-
-          if (cardOpen) {
-            return (
-              <div className="medallion-row has-focus" data-count={allItems.length}>
-                {allItems.map(renderItem)}
-              </div>
-            );
-          }
-
-          const rows = splitSymmetricalRows(allItems);
-          return (
-            <div className="medallion-grid-box" data-count={allItems.length}>
-              {rows.map((row, rIdx) => (
-                <div key={rIdx} className="medallion-grid-row">
-                  {row.map(renderItem)}
-                </div>
-              ))}
-            </div>
-          );
-        })()}
-
-        {cardOpen ? (
-          <div className="witness-spotlight unfurl" key={inspectedSuspect.id}>
             <button
               type="button"
-              className="witness-corner-close"
-              onClick={() => {
-                setCardOpen(false);
-                playSound('clear');
-              }}
-              title="Закрыть показание"
-              aria-label="Закрыть показание"
+              className={`seal-btn bar-slot-verdict ${allPlaced ? 'ready' : ''}`}
+              onClick={handleOpenVerdict}
             >
-              ✕
+              ВЕРДИКТ
             </button>
-            <div className="witness-portrait-box" style={{ background: inspectedSuspect.accent }}>
-              <img
-                src={inspectedSuspect.portrait}
-                alt={inspectedSuspect.name}
-                className="card-portrait"
-              />
-              <span
-                className="card-initial-badge"
-                style={{ background: inspectedSuspect.ringColor }}
+
+            <div className="bar-slot bar-slot-undo">
+              <button
+                type="button"
+                className="brass-round-btn"
+                disabled={board.history.length === 0}
+                onClick={handleUndo}
+                title="Отменить последний ход (Z)"
+                aria-label="Назад"
               >
-                {inspectedSuspect.initial}
-              </span>
-              {caseDef.suspects.find((x) => x.id === inspectedSuspect.id)?.isVictim && (
-                <span className="victim-tag">ЖЕРТВА</span>
-              )}
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M9 14 4 9l5-5" />
+                  <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                </svg>
+              </button>
+              <span className="bar-caption">Назад</span>
             </div>
-            <div className="witness-body">
-              <div className="witness-head">
-                <span className="witness-name">{inspectedSuspect.name}</span>
-              </div>
-              <p className={`witness-quote ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}>
-                {renderNarrativeClue(inspectedSuspect.clue, shouldHighlightClues)}
-              </p>
+
+            <div className="bar-slot bar-slot-restart">
+              <button
+                type="button"
+                className="brass-round-btn"
+                onClick={resetCase}
+                title="Начать дело заново"
+                aria-label="Рестарт"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+              <span className="bar-caption">Рестарт</span>
             </div>
           </div>
-        ) : (
-          <p className="dock-whisper">
-            {totalEvidenceNotes > 0 && inspectedEvidenceCount < totalEvidenceNotes
-              ? `Осмотрено улик: ${inspectedEvidenceCount}/${totalEvidenceNotes} · ищи предметы на полу · На плане ${placedCount}/${totalSuspects}`
-              : activeSlot === 'x'
-                ? `Режим ✕ · проведи пальцем по пустым клеткам (${placedCount}/${totalSuspects})`
-                : `Выбери жетон персонажа для допроса (${placedCount}/${totalSuspects})`}
-          </p>
-        )}
-      </section>
-
-      <div className="verdict-bar-5">
-        <div className="bar-slot">
-          <button
-            type="button"
-            className={`brass-round-btn ${showBriefing ? 'active' : ''}`}
-            onClick={() => {
-              setDossierTab('story');
-              setShowBriefing(true);
-              playSound('select');
-            }}
-            title="Досье дела, улики и показания"
-            aria-label="Досье"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="21"
-              height="21"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 4h10l4 4v12H5z" />
-              <path d="M15 4v4h4" />
-              <line x1="8.5" y1="12" x2="15.5" y2="12" />
-              <line x1="8.5" y1="15.5" x2="13.5" y2="15.5" />
-            </svg>
-          </button>
-          <span className="bar-caption">Досье</span>
-        </div>
-
-        <div className="bar-slot">
-          <button
-            type="button"
-            className={`brass-round-btn ${activeHint ? 'active' : ''}`}
-            onClick={handleSmartHint}
-            title="Умная лупа — следующий логический шаг"
-            aria-label={`Умная лупа, осталось ${hintsLeft}`}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.1"
-            >
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <line x1="15.5" y1="15.5" x2="21" y2="21" strokeLinecap="round" />
-            </svg>
-            <span className="round-count-badge">{hintsLeft}</span>
-          </button>
-          <span className="bar-caption">Лупа</span>
-        </div>
-
-        <button
-          type="button"
-          className={`seal-btn ${allPlaced ? 'ready' : ''}`}
-          onClick={handleOpenVerdict}
-        >
-          ВЕРДИКТ
-        </button>
-
-        <div className="bar-slot">
-          <button
-            type="button"
-            className="brass-round-btn"
-            disabled={board.history.length === 0}
-            onClick={handleUndo}
-            title="Отменить последний ход"
-            aria-label="Назад"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="21"
-              height="21"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M9 14 4 9l5-5" />
-              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-            </svg>
-          </button>
-          <span className="bar-caption">Назад</span>
-        </div>
-
-        <div className="bar-slot">
-          <button
-            type="button"
-            className="brass-round-btn"
-            onClick={resetCase}
-            title="Начать дело заново"
-            aria-label="Рестарт"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-          </button>
-          <span className="bar-caption">Рестарт</span>
         </div>
       </div>
 
