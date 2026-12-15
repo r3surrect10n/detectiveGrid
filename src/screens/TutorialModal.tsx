@@ -1,4 +1,5 @@
 import { playSound } from '../core/audio';
+import { FurnitureSvg } from '../view/FurnitureSvg';
 
 interface TutorialModalProps {
   onClose: () => void;
@@ -52,14 +53,7 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
           <div className="tut-item">
             <svg viewBox="0 0 100 100" className="tut-icon">
               <rect x="4" y="4" width="92" height="92" fill="#BA8E4E" rx="4" />
-              <image
-                href="./assets/sprites/furn_sofa.webp"
-                x="6"
-                y="6"
-                width="88"
-                height="88"
-                preserveAspectRatio="xMidYMid meet"
-              />
+              <FurnitureSvg kind="sofa" x={0} y={0} />
             </svg>
             <div>
               <b>Кресло и диван — можно!</b>
@@ -70,14 +64,7 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
           <div className="tut-item">
             <svg viewBox="0 0 100 100" className="tut-icon">
               <rect x="4" y="4" width="92" height="92" fill="#1F534C" rx="4" />
-              <image
-                href="./assets/sprites/furn_plant.webp"
-                x="6"
-                y="6"
-                width="88"
-                height="88"
-                preserveAspectRatio="xMidYMid meet"
-              />
+              <FurnitureSvg kind="plant" x={0} y={0} />
             </svg>
             <div>
               <b>Стол, шкаф, рояль, пальма — занято</b>
