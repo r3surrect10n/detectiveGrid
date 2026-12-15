@@ -125,6 +125,15 @@ export function FloorplanView({
 
   const windowSet = new Set<string>(windows.map((w) => openingKey(w.r, w.c, w.side)));
 
+  const WALL_T = 14;
+  const WALL_WIN_H = (72 * WALL_T) / 46;
+  const WALL_DOOR_H = (60 * WALL_T) / 46;
+  const WALL_JOINT_S = (84 * WALL_T) / 46;
+
+  // Canonical edge maps for architectural walls/openings (horizontal & vertical grid edges)
+  const hEdges = new Set<string>(); // "vr,vc" connects (vr, vc) -> (vr, vc+1)
+  const vEdges = new Set<string>(); // "vr,vc" connects (vr, vc) -> (vr+1, vc)
+
   const wallSegments: Array<{ x1: number; y1: number; x2: number; y2: number; outer: boolean }> = [];
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
@@ -132,39 +141,76 @@ export function FloorplanView({
       const x = padLeft + c * cell;
       const y = padTop + r * cell;
 
-      if (r === 0 && !doorSet.has(openingKey(r, c, 'top')) && !windowSet.has(openingKey(r, c, 'top'))) {
-        wallSegments.push({ x1: x, y1: y, x2: x + cell, y2: y, outer: true });
+      if (r === 0) {
+        hEdges.add(`${r},${c}`);
+        if (!doorSet.has(openingKey(r, c, 'top')) && !windowSet.has(openingKey(r, c, 'top'))) {
+          wallSegments.push({ x1: x, y1: y, x2: x + cell, y2: y, outer: true });
+        }
       }
-      if (c === 0 && !doorSet.has(openingKey(r, c, 'left')) && !windowSet.has(openingKey(r, c, 'left'))) {
-        wallSegments.push({ x1: x, y1: y, x2: x, y2: y + cell, outer: true });
+      if (c === 0) {
+        vEdges.add(`${r},${c}`);
+        if (!doorSet.has(openingKey(r, c, 'left')) && !windowSet.has(openingKey(r, c, 'left'))) {
+          wallSegments.push({ x1: x, y1: y, x2: x, y2: y + cell, outer: true });
+        }
       }
       const rightDifferent = c === size - 1 || roomGrid[r][c + 1] !== roomId;
-      if (
-        rightDifferent &&
-        !doorSet.has(openingKey(r, c, 'right')) &&
-        !windowSet.has(openingKey(r, c, 'right'))
-      ) {
-        wallSegments.push({
-          x1: x + cell,
-          y1: y,
-          x2: x + cell,
-          y2: y + cell,
-          outer: c === size - 1,
-        });
+      if (rightDifferent) {
+        vEdges.add(`${r},${c + 1}`);
+        if (!doorSet.has(openingKey(r, c, 'right')) && !windowSet.has(openingKey(r, c, 'right'))) {
+          wallSegments.push({
+            x1: x + cell,
+            y1: y,
+            x2: x + cell,
+            y2: y + cell,
+            outer: c === size - 1,
+          });
+        }
       }
       const bottomDifferent = r === size - 1 || roomGrid[r + 1][c] !== roomId;
-      if (
-        bottomDifferent &&
-        !doorSet.has(openingKey(r, c, 'bottom')) &&
-        !windowSet.has(openingKey(r, c, 'bottom'))
-      ) {
-        wallSegments.push({
-          x1: x,
-          y1: y + cell,
-          x2: x + cell,
-          y2: y + cell,
-          outer: r === size - 1,
-        });
+      if (bottomDifferent) {
+        hEdges.add(`${r + 1},${c}`);
+        if (!doorSet.has(openingKey(r, c, 'bottom')) && !windowSet.has(openingKey(r, c, 'bottom'))) {
+          wallSegments.push({
+            x1: x,
+            y1: y + cell,
+            x2: x + cell,
+            y2: y + cell,
+            outer: r === size - 1,
+          });
+        }
+      }
+    }
+  }
+
+  // Compute mitered L / T / Cross joints at every grid vertex where perpendicular wall edges meet
+  const wallJoints: Array<{ vx: number; vy: number; src: string; rot: number }> = [];
+  for (let vr = 0; vr <= size; vr++) {
+    for (let vc = 0; vc <= size; vc++) {
+      const hasN = vr > 0 && vEdges.has(`${vr - 1},${vc}`);
+      const hasS = vr < size && vEdges.has(`${vr},${vc}`);
+      const hasW = vc > 0 && hEdges.has(`${vr},${vc - 1}`);
+      const hasE = vc < size && hEdges.has(`${vr},${vc}`);
+      const mask = (hasN ? 1 : 0) | (hasE ? 2 : 0) | (hasS ? 4 : 0) | (hasW ? 8 : 0);
+      const vx = padLeft + vc * cell;
+      const vy = padTop + vr * cell;
+      if (mask === 15) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_x.webp', rot: 0 });
+      } else if (mask === 14) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 0 });
+      } else if (mask === 13) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 90 });
+      } else if (mask === 11) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 180 });
+      } else if (mask === 7) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 270 });
+      } else if (mask === 6) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 0 });
+      } else if (mask === 12) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 90 });
+      } else if (mask === 9) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 180 });
+      } else if (mask === 3) {
+        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 270 });
       }
     }
   }
@@ -325,16 +371,15 @@ export function FloorplanView({
         </text>
       ))}
 
-      {/* Outer walnut plinth */}
+      {/* Outer recessed shadow backing behind painted carved walnut walls */}
       <rect
-        x={padLeft - 8}
-        y={padTop - 8}
-        width={boardPx + 16}
-        height={boardPx + 16}
-        rx={4}
-        fill={palette.walnutDark}
-        stroke={palette.brass}
-        strokeWidth={2.5}
+        x={padLeft - 6}
+        y={padTop - 6}
+        width={boardPx + 12}
+        height={boardPx + 12}
+        rx={3}
+        fill="#1E1510"
+        filter="url(#softShadow)"
       />
 
       {/* Cells */}
@@ -508,85 +553,93 @@ export function FloorplanView({
         );
       })}
 
-      {/* Cutaway walnut-and-brass walls */}
+      {/* Painted carved walnut cutaway walls, glowing windows, thresholds & mitered joints */}
       <g filter="url(#softShadow)" style={{ pointerEvents: 'none' }}>
-        {wallSegments.map((w, i) => (
-          <g key={`wall-${i}`}>
-            <line
-              x1={w.x1}
-              y1={w.y1}
-              x2={w.x2}
-              y2={w.y2}
-              stroke={palette.walnutDark}
-              strokeWidth={w.outer ? 15 : 13}
-              strokeLinecap="square"
+        {wallSegments.map((w, i) => {
+          const isHoriz = w.y1 === w.y2;
+          const cx = (w.x1 + w.x2) / 2;
+          const cy = (w.y1 + w.y2) / 2;
+          return (
+            <image
+              key={`wall-${i}`}
+              href="./assets/sprites/wall_straight.webp"
+              x={cx - cell / 2}
+              y={cy - WALL_T / 2}
+              width={cell}
+              height={WALL_T}
+              transform={isHoriz ? undefined : `rotate(90 ${cx} ${cy})`}
+              preserveAspectRatio="none"
             />
-            <line
-              x1={w.x1}
-              y1={w.y1}
-              x2={w.x2}
-              y2={w.y2}
-              stroke={palette.walnut}
-              strokeWidth={w.outer ? 10 : 8.5}
-              strokeLinecap="square"
+          );
+        })}
+
+        {/* Painted glowing windows */}
+        {windows.map((win, idx) => {
+          const x = padLeft + win.c * cell;
+          const y = padTop + win.r * cell;
+          const cx =
+            win.side === 'top' || win.side === 'bottom'
+              ? x + cell / 2
+              : win.side === 'left'
+                ? x
+                : x + cell;
+          const cy =
+            win.side === 'left' || win.side === 'right'
+              ? y + cell / 2
+              : win.side === 'top'
+                ? y
+                : y + cell;
+          const rot =
+            win.side === 'top' ? 0 : win.side === 'right' ? 90 : win.side === 'bottom' ? 180 : 270;
+          return (
+            <image
+              key={`win-${idx}`}
+              href="./assets/sprites/wall_window.webp"
+              x={cx - cell / 2}
+              y={cy - WALL_WIN_H / 2}
+              width={cell}
+              height={WALL_WIN_H}
+              transform={rot ? `rotate(${rot} ${cx} ${cy})` : undefined}
+              preserveAspectRatio="none"
             />
-            <line
-              x1={w.x1}
-              y1={w.y1}
-              x2={w.x2}
-              y2={w.y2}
-              stroke={palette.brass}
-              strokeWidth={1.6}
-              opacity={0.78}
+          );
+        })}
+
+        {/* Painted doorway thresholds */}
+        {doors.map((d, idx) => {
+          const x = padLeft + d.c * cell;
+          const y = padTop + d.r * cell;
+          const isHoriz = d.side === 'top' || d.side === 'bottom';
+          const cx = isHoriz ? x + cell / 2 : d.side === 'left' ? x : x + cell;
+          const cy = isHoriz ? (d.side === 'top' ? y : y + cell) : y + cell / 2;
+          return (
+            <image
+              key={`door-${idx}`}
+              href="./assets/sprites/wall_door.webp"
+              x={cx - cell / 2}
+              y={cy - WALL_DOOR_H / 2}
+              width={cell}
+              height={WALL_DOOR_H}
+              transform={isHoriz ? undefined : `rotate(90 ${cx} ${cy})`}
+              preserveAspectRatio="none"
             />
-          </g>
+          );
+        })}
+
+        {/* Painted mitered corner / T / Cross joints */}
+        {wallJoints.map((j, idx) => (
+          <image
+            key={`joint-${idx}`}
+            href={j.src}
+            x={j.vx - WALL_JOINT_S / 2}
+            y={j.vy - WALL_JOINT_S / 2}
+            width={WALL_JOINT_S}
+            height={WALL_JOINT_S}
+            transform={j.rot ? `rotate(${j.rot} ${j.vx} ${j.vy})` : undefined}
+            preserveAspectRatio="none"
+          />
         ))}
       </g>
-
-      {/* Glowing windows */}
-      {windows.map((win, idx) => {
-        const x = padLeft + win.c * cell;
-        const y = padTop + win.r * cell;
-        const isHoriz = win.side === 'top' || win.side === 'bottom';
-        const wx = isHoriz ? x + 16 : win.side === 'left' ? x - 6 : x + cell - 6;
-        const wy = isHoriz ? (win.side === 'top' ? y - 6 : y + cell - 6) : y + 16;
-        return (
-          <g key={`win-${idx}`} style={{ pointerEvents: 'none' }}>
-            <rect
-              x={wx}
-              y={wy}
-              width={isHoriz ? cell - 32 : 12}
-              height={isHoriz ? 12 : cell - 32}
-              rx={2}
-              fill="#FFE4A3"
-              stroke={palette.walnutDark}
-              strokeWidth={2.5}
-            />
-          </g>
-        );
-      })}
-
-      {/* Brass doorway thresholds */}
-      {doors.map((d, idx) => {
-        const x = padLeft + d.c * cell;
-        const y = padTop + d.r * cell;
-        const isHoriz = d.side === 'top' || d.side === 'bottom';
-        const dx = isHoriz ? x + 22 : d.side === 'left' ? x - 4 : x + cell - 4;
-        const dy = isHoriz ? (d.side === 'top' ? y - 4 : y + cell - 4) : y + 22;
-        return (
-          <rect
-            key={`door-${idx}`}
-            x={dx}
-            y={dy}
-            width={isHoriz ? cell - 44 : 8}
-            height={isHoriz ? 8 : cell - 44}
-            rx={2}
-            fill={palette.brass}
-            opacity={0.6}
-            style={{ pointerEvents: 'none' }}
-          />
-        );
-      })}
 
       {/* Placed circular suspect portrait medallions */}
       {Object.entries(placedTokens).map(([key, suspectId]) => {
