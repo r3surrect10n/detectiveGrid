@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { playSound, soundEngine } from '../core/audio';
-import type { ActiveCaseProgress, GameSettings, StoryChoiceRecord } from '../core/save';
+import type { ActiveCaseProgress, GameSettings } from '../core/save';
 import palette from '../data/palette.json';
 import defaultGridTuning from '../data/tuning/grid.json';
 import defaultVerdictTuning from '../data/tuning/verdict.json';
@@ -16,7 +16,7 @@ import {
   toggleManualXAt,
   undoBoard,
 } from '../systems/grid/gridState';
-import type { CaseDef, DetectiveChoiceOption, FloorEvidenceNote } from '../systems/grid/types';
+import type { CaseDef, EverydayDifficulty, FloorEvidenceNote } from '../systems/grid/types';
 import { computeSmartHint, type SmartHint } from '../systems/solver/smartHint';
 import {
   evaluateAccusation,
@@ -25,24 +25,10 @@ import {
 } from '../systems/verdict/verdict';
 import { EvidenceSvg } from '../view/EvidenceSvg';
 import { FloorplanView, type SuspectView } from '../view/FloorplanView';
+import { CaseDossierModal } from './CaseDossierModal';
+import { CaseAccusationModal, CaseVerdictOutcomeModal } from './CaseVerdictModal';
+import { renderNarrativeClue } from './clueText';
 import { SettingsModal } from './SettingsCreditsModal';
-
-function renderNarrativeClue(text: string, highlight = true) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      const inner = part.slice(2, -2);
-      return highlight ? (
-        <strong key={i} className="clue-key">
-          {inner}
-        </strong>
-      ) : (
-        <span key={i}>{inner}</span>
-      );
-    }
-    return <span key={i}>{part}</span>;
-  });
-}
 
 function formatRoomPillName(raw: string): string {
   const lower = raw.toLowerCase();
@@ -51,10 +37,10 @@ function formatRoomPillName(raw: string): string {
 
 interface CasePlayScreenProps {
   caseDef: CaseDef;
-  mode: 'campaign' | 'daily';
+  mode: 'campaign' | 'daily' | 'ordinary';
   dailyMeta?: { dateKey: string; templateName: string };
+  ordinaryMeta?: { difficulty: EverydayDifficulty; difficultyLabel: string; seed: number };
   initialProgress?: ActiveCaseProgress | null;
-  existingChoice?: StoryChoiceRecord | null;
   settings: GameSettings;
   platform: PlatformBridge;
   hasNextCampaignCase?: boolean;
@@ -69,8 +55,8 @@ interface CasePlayScreenProps {
     hintsUsed: number;
     wrongVerdicts: number;
   }) => void;
-  onDecisionMade?: (choice: StoryChoiceRecord) => void;
   onNextCase?: () => void;
+  onPlayAnotherOrdinary?: () => void;
   onOpenBoard?: () => void;
   onExitToMenu: () => void;
 }
@@ -79,8 +65,8 @@ export function CasePlayScreen({
   caseDef,
   mode,
   dailyMeta,
+  ordinaryMeta,
   initialProgress,
-  existingChoice = null,
   settings,
   platform,
   hasNextCampaignCase = false,
@@ -89,8 +75,8 @@ export function CasePlayScreen({
   onChangeSettings,
   onProgressChange,
   onCaseSolved,
-  onDecisionMade,
   onNextCase,
+  onPlayAnotherOrdinary,
   onOpenBoard,
   onExitToMenu,
 }: CasePlayScreenProps) {
@@ -117,7 +103,9 @@ export function CasePlayScreen({
   const [mutedQuick, setMutedQuick] = useState(() => soundEngine.isMuted());
 
   // Forensic floor evidence inspection state + interactive room legend highlight
-  const [inspectedEvidence, setInspectedEvidence] = useState<Record<string, boolean>>({});
+  const [inspectedEvidence, setInspectedEvidence] = useState<Record<string, boolean>>(() =>
+    resumed?.inspectedEvidence ? { ...resumed.inspectedEvidence } : {},
+  );
   const [openEvidenceNote, setOpenEvidenceNote] = useState<FloorEvidenceNote | null>(null);
   const [highlightedRoomId, setHighlightedRoomId] = useState<string | null>(null);
   const roomHighlightTimerRef = useRef<number | null>(null);
@@ -149,18 +137,13 @@ export function CasePlayScreen({
   const [wrongVerdicts, setWrongVerdicts] = useState(resumed?.wrongVerdicts ?? 0);
   const [activeHint, setActiveHint] = useState<SmartHint | null>(null);
 
-  // M03 2-Step Verdict + Detective Decision
+  // M03 2-Step Verdict
   const [showAccusation, setShowAccusation] = useState(false);
   const [verdictStep, setVerdictStep] = useState<'killer' | 'motive'>('killer');
   const [selectedAccused, setSelectedAccused] = useState<string | null>(null);
   const [selectedMotiveId, setSelectedMotiveId] = useState<string | null>(null);
   const [motiveError, setMotiveError] = useState<string | null>(null);
   const [verdictEval, setVerdictEval] = useState<VerdictEvaluation | null>(null);
-  const [showDecisionModal, setShowDecisionModal] = useState(false);
-  const [chosenDecision, setChosenDecision] = useState<DetectiveChoiceOption | null>(() => {
-    if (!existingChoice || !caseDef.decision) return null;
-    return caseDef.decision.options.find((o) => o.id === existingChoice.optionId) ?? null;
-  });
   const [shareCopied, setShareCopied] = useState(false);
 
   const startTimeRef = useRef<number>(Date.now());
@@ -216,13 +199,23 @@ export function CasePlayScreen({
   // Autosave mid-case state
   useEffect(() => {
     if (verdictEval?.ok) return;
-    if (board.moves === 0 && placedCount === 0 && Object.keys(board.manualX).length === 0) return;
+    if (
+      board.moves === 0 &&
+      placedCount === 0 &&
+      Object.keys(board.manualX).length === 0 &&
+      inspectedEvidenceCount === 0
+    ) {
+      return;
+    }
     onProgressChange({
       caseId: caseDef.id,
       mode,
       dailyDateKey: dailyMeta?.dateKey,
+      ordinaryDifficulty: ordinaryMeta?.difficulty,
+      ordinarySeed: ordinaryMeta?.seed,
       placedTokens: board.placedTokens,
       manualX: board.manualX,
+      inspectedEvidence,
       moves: board.moves,
       hintsUsed,
       wrongVerdicts,
@@ -234,8 +227,12 @@ export function CasePlayScreen({
     caseDef.id,
     dailyMeta?.dateKey,
     hintsUsed,
+    inspectedEvidence,
+    inspectedEvidenceCount,
     mode,
     onProgressChange,
+    ordinaryMeta?.difficulty,
+    ordinaryMeta?.seed,
     placedCount,
     verdictEval?.ok,
     wrongVerdicts,
@@ -265,6 +262,7 @@ export function CasePlayScreen({
   const resetCase = () => {
     setBoard(createBoardState());
     setCheckedClues({});
+    setInspectedEvidence({});
     setActiveHint(null);
     setShowAccusation(false);
     setVerdictStep('killer');
@@ -272,7 +270,6 @@ export function CasePlayScreen({
     setSelectedMotiveId(null);
     setMotiveError(null);
     setVerdictEval(null);
-    setShowDecisionModal(false);
     onProgressChange(null);
     playSound('clear');
   };
@@ -437,18 +434,6 @@ export function CasePlayScreen({
     });
     setShowAccusation(false);
     setVerdictEval(result);
-  };
-
-  const handlePickDecision = (opt: DetectiveChoiceOption) => {
-    setChosenDecision(opt);
-    playSound('clue_ping');
-    platform.haptic('medium');
-    onDecisionMade?.({
-      caseId: caseDef.id,
-      optionId: opt.id,
-      title: opt.title,
-      tag: opt.tag,
-    });
   };
 
   useEffect(() => {
@@ -888,464 +873,81 @@ export function CasePlayScreen({
 
       {/* Case Dossier Modal (Story + Evidence Notes + All Testimonies) */}
       {showBriefing && (
-        <div className="stamp-overlay" onClick={() => setShowBriefing(false)}>
-          <div className="briefing-card" onClick={(e) => e.stopPropagation()}>
-            <div className="briefing-kicker">
-              {mode === 'daily' ? 'ДЕЛО ДНЯ · ЕДИНЫЙ СИД' : 'МАТЕРИАЛЫ ДЕЛА · ГРАНД-ОТЕЛЬ «МИРАЖ»'}
-            </div>
-            <h2 className="briefing-title">{caseDef.title}</h2>
-
-            <div className={`dossier-tabs ${totalEvidenceNotes > 0 ? 'three' : ''}`}>
-              <button
-                type="button"
-                className={`dossier-tab ${dossierTab === 'story' ? 'active' : ''}`}
-                onClick={() => setDossierTab('story')}
-              >
-                Сюжет
-              </button>
-              {totalEvidenceNotes > 0 && (
-                <button
-                  type="button"
-                  className={`dossier-tab ${dossierTab === 'evidence' ? 'active' : ''}`}
-                  onClick={() => setDossierTab('evidence')}
-                >
-                  Улики ({inspectedEvidenceCount}/{totalEvidenceNotes})
-                </button>
-              )}
-              <button
-                type="button"
-                className={`dossier-tab ${dossierTab === 'clues' ? 'active' : ''}`}
-                onClick={() => setDossierTab('clues')}
-              >
-                Показания ({placedCount}/{totalSuspects})
-              </button>
-            </div>
-
-            {dossierTab === 'story' && <p className="briefing-body">{caseDef.intro}</p>}
-
-            {dossierTab === 'evidence' && (
-              <div className="dossier-clues-list">
-                {(caseDef.evidenceNotes ?? []).map((note) => {
-                  const key = `${note.r},${note.c}`;
-                  const seen = Boolean(inspectedEvidence[key]);
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      className={`forensic-dossier-item ${seen ? 'seen' : ''}`}
-                      onClick={() => {
-                        if (!seen) {
-                          setShowBriefing(false);
-                          playSound('select');
-                          return;
-                        }
-                        setShowBriefing(false);
-                        setOpenEvidenceNote(note);
-                        playSound('clue_ping');
-                      }}
-                    >
-                      {seen ? (
-                        <svg viewBox="0 0 100 100" width="42" height="42">
-                          <EvidenceSvg kind={note.kind} x={0} y={0} ring={false} />
-                        </svg>
-                      ) : (
-                        <span
-                          style={{
-                            width: 42,
-                            height: 42,
-                            borderRadius: '50%',
-                            border: '1.5px dashed rgba(201,164,98,0.55)',
-                            display: 'grid',
-                            placeItems: 'center',
-                            color: '#e2c382',
-                            fontWeight: 800,
-                            fontSize: 16,
-                            flexShrink: 0,
-                          }}
-                        >
-                          ?
-                        </span>
-                      )}
-                      <div className="forensic-dossier-text">
-                        <b>{seen ? note.title : 'Ненайденная улика'}</b>
-                        <span>
-                          {seen
-                            ? renderNarrativeClue(note.inspectionNote)
-                            : 'Найди предмет на полу плана и нажми на него, чтобы осмотреть'}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {dossierTab === 'clues' && (
-              <div className="dossier-clues-list">
-                {caseDef.suspects.map((s) => {
-                  const done = Boolean(checkedClues[s.id]);
-                  return (
-                    <div key={s.id} className={`clue-item ${done ? 'done' : ''}`}>
-                      <button
-                        type="button"
-                        className="clue-check-btn"
-                        onClick={() => setCheckedClues((p) => ({ ...p, [s.id]: !p[s.id] }))}
-                      >
-                        {done ? '✓' : ''}
-                      </button>
-                      <div
-                        className="clue-item-body"
-                        onClick={() => {
-                          setActiveSlot(s.id);
-                          setInspectedId(s.id);
-                          setCardOpen(true);
-                          setShowBriefing(false);
-                        }}
-                      >
-                        <b style={{ color: s.ringColor }}>
-                          [{s.initial}] {s.name}
-                          {s.isVictim ? ' (ЖЕРТВА)' : ''}:
-                        </b>{' '}
-                        {renderNarrativeClue(s.clue, shouldHighlightClues)}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            <button
-              type="button"
-              className="briefing-start-btn"
-              onClick={() => {
-                soundEngine.startAmbience();
-                setShowBriefing(false);
-                playSound('select');
-              }}
-            >
-              {board.moves > 0 ? 'Вернуться к плану' : 'Начать расследование →'}
-            </button>
-          </div>
-        </div>
+        <CaseDossierModal
+          caseDef={caseDef}
+          mode={mode}
+          dossierTab={dossierTab}
+          inspectedEvidence={inspectedEvidence}
+          checkedClues={checkedClues}
+          placedCount={placedCount}
+          shouldHighlightClues={shouldHighlightClues}
+          moves={board.moves}
+          onChangeTab={setDossierTab}
+          onToggleCheckedClue={(sid) => setCheckedClues((p) => ({ ...p, [sid]: !p[sid] }))}
+          onInspectSuspect={(sid) => {
+            setActiveSlot(sid);
+            setInspectedId(sid);
+            setCardOpen(true);
+            setShowBriefing(false);
+          }}
+          onOpenEvidenceNote={(note) => {
+            setShowBriefing(false);
+            setOpenEvidenceNote(note);
+          }}
+          onClose={() => setShowBriefing(false)}
+        />
       )}
 
-      {/* 2-Step Story Verdict Modal (Step 1: Killer -> Step 2: Key Evidence / Motive) */}
+      {/* 2-Step Story Verdict Modal */}
       {showAccusation && (
-        <div className="stamp-overlay" onClick={() => setShowAccusation(false)}>
-          <div className="accusation-card" onClick={(e) => e.stopPropagation()}>
-            {verdictStep === 'killer' ? (
-              <>
-                <div className="briefing-kicker">
-                  {caseDef.motiveQuestion ? 'ВЕРДИКТ · ШАГ 1 ИЗ 2' : 'ВЕРДИКТ ДЕТЕКТИВА'}
-                </div>
-                <h2 className="briefing-title">Кто убийца?</h2>
-                <p className="accusation-sub">
-                  Вспомни свой план: виновник остался в одной комнате с жертвой наедине. Выбери его:
-                </p>
-                <div className="accusation-rows">
-                  {splitSymmetricalRows(livingSuspects).map((row, rowIdx) => (
-                    <div key={rowIdx} className="accusation-row">
-                      {row.map((s) => {
-                        const picked = selectedAccused === s.id;
-                        return (
-                          <button
-                            key={s.id}
-                            type="button"
-                            className={`accuse-tile ${picked ? 'picked' : ''}`}
-                            style={picked ? { borderColor: s.ringColor } : undefined}
-                            onClick={() => {
-                              setSelectedAccused(s.id);
-                              playSound('select');
-                            }}
-                          >
-                            <div className="accuse-img-wrap" style={{ background: s.accent }}>
-                              <img src={s.portrait} alt={s.name} className="card-portrait" />
-                              <span
-                                className="card-initial-badge"
-                                style={{ background: s.ringColor }}
-                              >
-                                {s.initial}
-                              </span>
-                            </div>
-                            <span className="accuse-name">{s.name}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ))}
-                </div>
-                <div className="accusation-actions">
-                  <button
-                    type="button"
-                    className="mini-btn"
-                    onClick={() => setShowAccusation(false)}
-                  >
-                    ← К плану
-                  </button>
-                  <button
-                    type="button"
-                    className="briefing-start-btn accuse-submit"
-                    disabled={!selectedAccused}
-                    onClick={handleProceedFromKiller}
-                  >
-                    {caseDef.motiveQuestion ? 'ДАЛЕЕ: УЛИКА И МОТИВ →' : 'ОБВИНИТЬ'}
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="briefing-kicker">ВЕРДИКТ · ШАГ 2 ИЗ 2</div>
-                <h2 className="briefing-title">Докажи обвинение</h2>
-                <p className="accusation-sub">{caseDef.motiveQuestion?.prompt}</p>
-                {caseDef.evidenceNotes && caseDef.evidenceNotes.length > 0 && (
-                  <div className="verdict-clues-reminder">
-                    <div className="reminder-kicker">УЛИКИ С МЕСТА ПРЕСТУПЛЕНИЯ:</div>
-                    {caseDef.evidenceNotes.map((note) => {
-                      const k = `${note.r},${note.c}`;
-                      return (
-                        <div key={k} className="reminder-line">
-                          <b>{note.title}:</b> {renderNarrativeClue(note.inspectionNote, true)}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-                <div className="motive-options">
-                  {caseDef.motiveQuestion?.options.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      className={`motive-opt-btn ${selectedMotiveId === opt.id ? 'picked' : ''}`}
-                      onClick={() => {
-                        setSelectedMotiveId(opt.id);
-                        setMotiveError(null);
-                        playSound('select');
-                      }}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-                {motiveError && <div className="motive-error-box">{motiveError}</div>}
-                <div className="accusation-actions">
-                  <button
-                    type="button"
-                    className="mini-btn"
-                    onClick={() => setVerdictStep('killer')}
-                  >
-                    ← Назад
-                  </button>
-                  <button
-                    type="button"
-                    className="briefing-start-btn accuse-submit"
-                    disabled={!selectedMotiveId}
-                    onClick={handleSubmitFinalVerdict}
-                  >
-                    ВЫНЕСТИ ВЕРДИКТ
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
+        <CaseAccusationModal
+          caseDef={caseDef}
+          livingSuspects={livingSuspects}
+          verdictStep={verdictStep}
+          selectedAccused={selectedAccused}
+          selectedMotiveId={selectedMotiveId}
+          motiveError={motiveError}
+          onSelectAccused={setSelectedAccused}
+          onSelectMotive={(id) => {
+            setSelectedMotiveId(id);
+            setMotiveError(null);
+          }}
+          onBackToKiller={() => setVerdictStep('killer')}
+          onProceedFromKiller={handleProceedFromKiller}
+          onSubmitFinal={handleSubmitFinalVerdict}
+          onClose={() => setShowAccusation(false)}
+        />
       )}
 
       {/* Verdict Outcome */}
-      {verdictEval && !showDecisionModal && (
-        <div className="stamp-overlay" onClick={() => setVerdictEval(null)}>
-          <div className="stamp-box" onClick={(e) => e.stopPropagation()}>
-            <div className={`stamp-ring ${verdictEval.ok ? 'win slam' : 'retry'}`}>
-              {verdictEval.ok ? 'ВИНОВЕН · ДЕЛО ЗАКРЫТО' : 'ОШИБКА ВЕРДИКТА'}
-            </div>
-
-            {verdictEval.ok && verdictEval.killerId && (
-              <>
-                <div className="stars-row" aria-label={`Оценка: ${verdictEval.stars} из 3 звёзд`}>
-                  {[1, 2, 3].map((n) => (
-                    <span key={n} className={`star ${n <= verdictEval.stars ? 'lit' : ''}`}>
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <div className="killer-banner">
-                  <img
-                    src={suspectsById[verdictEval.killerId].portrait}
-                    alt={verdictEval.killerName ?? ''}
-                    className="killer-avatar"
-                  />
-                  <div>
-                    <div className="killer-reveal">{verdictEval.killerName}</div>
-                    <div className="killer-room">Комната: {verdictEval.killerRoomName}</div>
-                  </div>
-                </div>
-                {verdictEval.confession && (
-                  <blockquote className="killer-confession">{verdictEval.confession}</blockquote>
-                )}
-                {unlockedClueNote && (
-                  <div className="unlock-reward-pill">
-                    На Доске улик открыто: {unlockedClueNote}
-                  </div>
-                )}
-                <div className="verdict-stats">
-                  Ходов: <b>{board.moves}</b> · Луп: <b>{hintsUsed}</b> · Ошибок:{' '}
-                  <b>{wrongVerdicts}</b>
-                </div>
-              </>
-            )}
-
-            {!verdictEval.ok && <p className="stamp-sub">{verdictEval.message}</p>}
-
-            <div className="stamp-btns wrap">
-              {verdictEval.reason === 'wrong_killer' && (
-                <button
-                  type="button"
-                  className="mini-tab active"
-                  onClick={() => {
-                    setVerdictEval(null);
-                    setVerdictStep('killer');
-                    setShowAccusation(true);
-                  }}
-                >
-                  Выбрать другого подозреваемого
-                </button>
-              )}
-
-              {verdictEval.ok && caseDef.decision && !chosenDecision && (
-                <button
-                  type="button"
-                  className="briefing-start-btn"
-                  onClick={() => {
-                    setShowDecisionModal(true);
-                    playSound('clue_ping');
-                  }}
-                >
-                  Принять решение детектива →
-                </button>
-              )}
-
-              {verdictEval.ok && (!caseDef.decision || chosenDecision) && (
-                <>
-                  {dailyShareText && (
-                    <button
-                      type="button"
-                      className="briefing-start-btn"
-                      onClick={async () => {
-                        await platform.shareText(dailyShareText);
-                        setShareCopied(true);
-                        playSound('clue_ping');
-                      }}
-                    >
-                      {shareCopied ? 'Результат скопирован ✓' : 'Поделиться без спойлеров'}
-                    </button>
-                  )}
-
-                  {hasNextCampaignCase && onNextCase && (
-                    <button
-                      type="button"
-                      className="briefing-start-btn"
-                      onClick={() => {
-                        playSound('select');
-                        onNextCase();
-                      }}
-                    >
-                      Следующее дело →
-                    </button>
-                  )}
-
-                  {!hasNextCampaignCase && mode === 'campaign' && onOpenBoard && (
-                    <button
-                      type="button"
-                      className="briefing-start-btn"
-                      onClick={() => {
-                        playSound('clue_ping');
-                        onOpenBoard();
-                      }}
-                    >
-                      На Доску улик →
-                    </button>
-                  )}
-                </>
-              )}
-
-              <button
-                type="button"
-                className="mini-btn"
-                onClick={() => (verdictEval.ok ? onExitToMenu() : setVerdictEval(null))}
-              >
-                {verdictEval.ok ? 'В меню' : 'Исправить план'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Post-Verdict Detective Decision Modal */}
-      {showDecisionModal && caseDef.decision && (
-        <div className="stamp-overlay">
-          <div className="briefing-card decision-modal">
-            <div className="briefing-kicker">{caseDef.decision.kicker}</div>
-            <h2 className="briefing-title">Решение Блэквелла</h2>
-            <p className="briefing-body">{caseDef.decision.prompt}</p>
-
-            {!chosenDecision ? (
-              <div className="decision-choices">
-                {caseDef.decision.options.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`decision-choice-btn ${opt.tag}`}
-                    onClick={() => handlePickDecision(opt)}
-                  >
-                    <span className="decision-tag">
-                      {opt.tag === 'order' ? 'ПО ЗАКОНУ' : 'ХИТРОСТЬ СЫЩИКА'}
-                    </span>
-                    <b>{opt.title}</b>
-                    <small>{opt.subtitle}</small>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <>
-                <div className="decision-outcome">
-                  <div className="decision-tag">
-                    {chosenDecision.tag === 'order' ? 'ВЫБРАНО: ПО ЗАКОНУ' : 'ВЫБРАНО: ХИТРОСТЬ'}
-                  </div>
-                  <p>{chosenDecision.effectText}</p>
-                </div>
-                <div className="stamp-btns wrap">
-                  {hasNextCampaignCase && onNextCase ? (
-                    <button
-                      type="button"
-                      className="briefing-start-btn"
-                      onClick={() => {
-                        playSound('select');
-                        onNextCase();
-                      }}
-                    >
-                      К следующему делу →
-                    </button>
-                  ) : (
-                    onOpenBoard && (
-                      <button
-                        type="button"
-                        className="briefing-start-btn"
-                        onClick={() => {
-                          playSound('clue_ping');
-                          onOpenBoard();
-                        }}
-                      >
-                        На Доску улик →
-                      </button>
-                    )
-                  )}
-                  <button type="button" className="mini-btn" onClick={onExitToMenu}>
-                    В меню
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
+      {verdictEval && (
+        <CaseVerdictOutcomeModal
+          verdictEval={verdictEval}
+          mode={mode}
+          suspectsById={suspectsById}
+          unlockedClueNote={unlockedClueNote}
+          moves={board.moves}
+          hintsUsed={hintsUsed}
+          wrongVerdicts={wrongVerdicts}
+          dailyShareText={dailyShareText}
+          shareCopied={shareCopied}
+          hasNextCampaignCase={hasNextCampaignCase}
+          ordinaryNextLabel={
+            ordinaryMeta ? `Ещё (${ordinaryMeta.difficultyLabel}) →` : undefined
+          }
+          platform={platform}
+          onShareCopied={() => setShareCopied(true)}
+          onRetryKiller={() => {
+            setVerdictEval(null);
+            setVerdictStep('killer');
+            setShowAccusation(true);
+          }}
+          onNextCase={onNextCase}
+          onPlayAnotherOrdinary={onPlayAnotherOrdinary}
+          onOpenBoard={onOpenBoard}
+          onCloseOutcome={() => setVerdictEval(null)}
+          onExitToMenu={onExitToMenu}
+        />
       )}
 
       {showPause && (

@@ -119,6 +119,9 @@ export function evaluateAccusation(
     };
   }
 
+  const victim = caseDef.suspects.find((s) => s.isVictim);
+  const victimLabel = victim?.name ?? 'жертвой';
+
   if (accusedSuspectId !== solved.killerId) {
     const accused = caseDef.suspects.find((s) => s.id === accusedSuspectId);
     return {
@@ -130,9 +133,9 @@ export function evaluateAccusation(
       killerName: null,
       killerRoomName: null,
       confession: null,
-      message: `Инспектор Гроувз: «План расставлен безупречно, Блэквелл, но ${
+      message: `Инспектор Гроувз: «План расставлен безупречно, но ${
         accused?.name ?? 'этот гость'
-      } невиновен! Посмотри, кто именно остался в одной комнате с Бароном наедине.»`,
+      } невиновен! Посмотри, кто именно остался в одной комнате с жертвой (${victimLabel}) наедине.»`,
     };
   }
 
@@ -150,6 +153,6 @@ export function evaluateAccusation(
     killerName: killer?.name ?? solved.killerId,
     killerRoomName: room?.name ?? '',
     confession: killer?.confession ?? null,
-    message: `${killer?.name ?? ''} оказался наедине с Бароном в комнате «${room?.name ?? ''}».`,
+    message: `${killer?.name ?? ''} оказался наедине с жертвой (${victimLabel}) в комнате «${room?.name ?? ''}».`,
   };
 }

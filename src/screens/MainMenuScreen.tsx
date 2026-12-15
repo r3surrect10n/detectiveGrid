@@ -9,6 +9,7 @@ interface MainMenuScreenProps {
   todayDailySolved: boolean;
   onStartOrContinue: () => void;
   onOpenCampaign: () => void;
+  onOpenOrdinary: () => void;
   onOpenDaily: () => void;
   onOpenBoard: () => void;
   onOpenTutorial: () => void;
@@ -22,6 +23,7 @@ export function MainMenuScreen({
   todayDailySolved,
   onStartOrContinue,
   onOpenCampaign,
+  onOpenOrdinary,
   onOpenDaily,
   onOpenBoard,
   onOpenTutorial,
@@ -31,6 +33,7 @@ export function MainMenuScreen({
   const totalStars = getTotalStars(save);
   const rank = getDetectiveRank(totalStars);
   const solvedCount = M01_CASES.filter((c) => Boolean(save.solvedCases[c.id])).length;
+  const totalOrdinarySolved = Object.values(save.ordinarySolvedByTier).reduce((a, b) => a + b, 0);
   const hasProgress = save.introSeen || solvedCount > 0 || Boolean(save.activeCaseProgress);
   const hasNewLinkHint =
     save.unlockedEvidenceIds.length >= 2 && save.foundBoardLinks.length === 0;
@@ -53,7 +56,7 @@ export function MainMenuScreen({
         {save.dailyStreak > 0 && <span className="streak-chip">🔥 {save.dailyStreak} дн.</span>}
       </div>
 
-      <section className="menu-hero">
+      <section className="menu-hero compact">
         <div className="menu-kicker">АРХИВ СЫЩИКА · АНТОЛОГИЯ</div>
         <h1 className="menu-logo">MURDOKU</h1>
         <p className="menu-tagline">Детективная головоломка · 0% угадывания</p>
@@ -83,14 +86,14 @@ export function MainMenuScreen({
         </button>
       </section>
 
-      <nav className="menu-cards" aria-label="Режимы игры">
+      <nav className="menu-cards four" aria-label="Режимы игры">
         <button
           type="button"
           className="menu-card"
           onClick={() => ensureAudioAndGo(onOpenCampaign)}
         >
           <div className="menu-card-left">
-            <span className="menu-card-kicker">СЕЗОН 1 · 1928</span>
+            <span className="menu-card-kicker">СЮЖЕТ · СЕЗОН 1 (1928)</span>
             <span className="menu-card-title">Гранд-Отель «Мираж»</span>
           </div>
           <span className="menu-card-badge">
@@ -101,10 +104,24 @@ export function MainMenuScreen({
         <button
           type="button"
           className="menu-card"
+          onClick={() => ensureAudioAndGo(onOpenOrdinary)}
+        >
+          <div className="menu-card-left">
+            <span className="menu-card-kicker">ОБЫЧНАЯ ИГРА · 5×5 – 8×8</span>
+            <span className="menu-card-title">4 уровня сложности</span>
+          </div>
+          <span className="menu-card-badge">
+            {totalOrdinarySolved > 0 ? `✓ ${totalOrdinarySolved}` : 'Играть'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="menu-card"
           onClick={() => ensureAudioAndGo(onOpenDaily)}
         >
           <div className="menu-card-left">
-            <span className="menu-card-kicker">ДЕЛО ДНЯ · DAILY</span>
+            <span className="menu-card-kicker">ДЕЛО ДНЯ · ЕДИНЫЙ СИД</span>
             <span className="menu-card-title">{todayDailyName}</span>
           </div>
           <span className={`menu-card-badge ${todayDailySolved ? 'done' : 'live'}`}>
@@ -118,7 +135,7 @@ export function MainMenuScreen({
           onClick={() => ensureAudioAndGo(onOpenBoard)}
         >
           <div className="menu-card-left">
-            <span className="menu-card-kicker">СЮЖЕТНАЯ НИТЬ</span>
+            <span className="menu-card-kicker">РАССЛЕДОВАНИЕ</span>
             <span className="menu-card-title">Доска улик Блэквелла</span>
           </div>
           <span className={`menu-card-badge ${hasNewLinkHint ? 'alert' : ''}`}>

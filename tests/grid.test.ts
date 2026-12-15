@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
-import { getBlockedCells, solveCase } from '../src/systems/grid/caseVerify';
+import { areCellsConnected, getBlockedCells, solveCase } from '../src/systems/grid/caseVerify';
 import {
   computeAutoCrosses,
   createBoardState,
@@ -46,5 +46,15 @@ describe('M01 grid state pure logic', () => {
     const conflicts = findRowColConflicts(board.placedTokens);
     expect(conflicts['1,2']).toBe(true);
     expect(conflicts['1,4']).toBe(true);
+  });
+
+  it('test_are_cells_connected_respects_solid_walls_and_doors', () => {
+    const case2 = M01_CASES[1];
+    // E3 (2,4 Bar) and D3 (2,3 Hall): separated by solid wall (door was moved to E3-E4)
+    expect(areCellsConnected(case2.floorplan, { r: 2, c: 4 }, { r: 2, c: 3 })).toBe(false);
+    // E3 (2,4 Bar) and E4 (3,4 Hall): connected via doorway {r:2,c:4,side:'bottom'}
+    expect(areCellsConnected(case2.floorplan, { r: 2, c: 4 }, { r: 3, c: 4 })).toBe(true);
+    // Same room cells (A1 and A2 in Lounge)
+    expect(areCellsConnected(case2.floorplan, { r: 0, c: 0 }, { r: 1, c: 0 })).toBe(true);
   });
 });

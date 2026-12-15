@@ -1,4 +1,5 @@
 import {
+  areCellsConnected,
   getBlockedCells,
   getCandidateCells,
   solveCase,
@@ -59,7 +60,7 @@ function fitsRelativeToPlaced(
     }
     case 'adjacent_to_person': {
       const t = placed[constraint.targetId];
-      return !t || Math.abs(pos.r - t.r) + Math.abs(pos.c - t.c) === 1;
+      return !t || areCellsConnected(caseDef.floorplan, pos, t);
     }
     case 'same_room_as': {
       const t = placed[constraint.targetId];

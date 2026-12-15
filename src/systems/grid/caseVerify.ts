@@ -1,4 +1,5 @@
 import { isBlockingFurniture } from '../../view/furnitureMeta';
+import type { FloorplanSpec } from '../../view/FloorplanView';
 import type { CaseDef, CaseSuspect, ClueConstraint } from './types';
 
 export interface CellPos {
@@ -33,6 +34,24 @@ export function getBlockedCells(caseDef: CaseDef): Set<string> {
 
 function isOrthogonalAdjacent(a: CellPos, b: CellPos): boolean {
   return Math.abs(a.r - b.r) + Math.abs(a.c - b.c) === 1;
+}
+
+/**
+ * Checks whether two orthogonally adjacent cells are connected directly
+ * (same room OR separated by an explicit doorway, NEVER across a solid wall).
+ */
+export function areCellsConnected(floorplan: FloorplanSpec, a: CellPos, b: CellPos): boolean {
+  if (!isOrthogonalAdjacent(a, b)) return false;
+  if (floorplan.roomGrid[a.r][a.c] === floorplan.roomGrid[b.r][b.c]) return true;
+
+  const hasDoor = (r: number, c: number, side: 'top' | 'right' | 'bottom' | 'left') =>
+    floorplan.doors.some((d) => d.r === r && d.c === c && d.side === side);
+
+  if (b.r === a.r && b.c === a.c + 1) return hasDoor(a.r, a.c, 'right') || hasDoor(b.r, b.c, 'left');
+  if (b.r === a.r && b.c === a.c - 1) return hasDoor(a.r, a.c, 'left') || hasDoor(b.r, b.c, 'right');
+  if (b.r === a.r + 1 && b.c === a.c) return hasDoor(a.r, a.c, 'bottom') || hasDoor(b.r, b.c, 'top');
+  if (b.r === a.r - 1 && b.c === a.c) return hasDoor(a.r, a.c, 'top') || hasDoor(b.r, b.c, 'bottom');
+  return false;
 }
 
 export function satisfiesUnaryConstraint(
@@ -70,7 +89,7 @@ export function satisfiesUnaryConstraint(
       return floorplan.evidence.some(
         (ev) =>
           ev.kind === constraint.kind &&
-          ((ev.r === r && ev.c === c) || isOrthogonalAdjacent(pos, ev)),
+          ((ev.r === r && ev.c === c) || areCellsConnected(floorplan, pos, ev)),
       );
     case 'in_row':
       return r === constraint.row;
@@ -109,7 +128,7 @@ function satisfiesRelationalConstraint(
     }
     case 'adjacent_to_person': {
       const t = placed[constraint.targetId];
-      return !t || isOrthogonalAdjacent(pos, t);
+      return !t || areCellsConnected(floorplan, pos, t);
     }
     case 'same_room_as': {
       const t = placed[constraint.targetId];

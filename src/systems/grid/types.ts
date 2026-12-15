@@ -2,6 +2,8 @@ import type { EvidenceKind } from '../../view/EvidenceSvg';
 import type { FloorplanSpec, SuspectView } from '../../view/FloorplanView';
 import type { FurnitureKind } from '../../view/furnitureMeta';
 
+export type EverydayDifficulty = 'easy' | 'medium' | 'hard' | 'expert';
+
 export type ClueConstraint =
   | { type: 'in_room'; roomId: string }
   | { type: 'not_in_room'; roomId: string }

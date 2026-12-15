@@ -6,6 +6,7 @@ import {
   parseSaveData,
   recordCampaignCaseSolved,
   recordDailyCaseSolved,
+  recordOrdinaryCaseSolved,
   SAVE_SCHEMA_VERSION,
 } from '../src/core/save';
 
@@ -45,7 +46,7 @@ describe('SaveData schema & progression', () => {
     expect(getDetectiveRank(getTotalStars(save))).toBe('Старший инспектор');
   });
 
-  it('tracks Daily records and increments streak once per calendar date', () => {
+  it('tracks Daily calendar streak strictly (+1 only on consecutive day) and Ordinary counters separately', () => {
     let save = createDefaultSave();
     save = recordDailyCaseSolved(save, {
       dateKey: '2026-12-14',
@@ -68,5 +69,61 @@ describe('SaveData schema & progression', () => {
     });
     expect(save.dailyStreak).toBe(1);
     expect(save.dailyRecords[0].elapsedSeconds).toBe(61);
+
+    // Next consecutive calendar day increments streak to 2
+    save = recordDailyCaseSolved(save, {
+      dateKey: '2026-12-15',
+      templateName: 'Пекарня «Круассан»',
+      stars: 3,
+      elapsedSeconds: 90,
+      hintsUsed: 0,
+      wrongVerdicts: 0,
+    });
+    expect(save.dailyStreak).toBe(2);
+
+    // Solving an older archive date must NOT inflate dailyStreak
+    save = recordDailyCaseSolved(save, {
+      dateKey: '2026-12-10',
+      templateName: 'Кофейня «Зерно»',
+      stars: 3,
+      elapsedSeconds: 70,
+      hintsUsed: 0,
+      wrongVerdicts: 0,
+    });
+    expect(save.dailyStreak).toBe(2);
+
+    // Solving after a gap resets streak to 1
+    save = recordDailyCaseSolved(save, {
+      dateKey: '2026-12-18',
+      templateName: 'Редакция «Вестник»',
+      stars: 3,
+      elapsedSeconds: 100,
+      hintsUsed: 0,
+      wrongVerdicts: 0,
+    });
+    expect(save.dailyStreak).toBe(1);
+
+    // Ordinary mode increments its own tier counter without touching dailyStreak
+    save = recordOrdinaryCaseSolved(save, 'expert');
+    expect(save.ordinarySolvedByTier.expert).toBe(1);
+    expect(save.dailyStreak).toBe(1);
+
+    // inspectedEvidence inside activeCaseProgress round-trips through parseSaveData
+    const withProgress = parseSaveData(
+      JSON.stringify({
+        ...save,
+        activeCaseProgress: {
+          caseId: 's01_c01_lobby',
+          mode: 'campaign',
+          placedTokens: {},
+          manualX: {},
+          inspectedEvidence: { '1,0': true },
+          moves: 1,
+          hintsUsed: 0,
+          wrongVerdicts: 0,
+        },
+      }),
+    );
+    expect(withProgress.activeCaseProgress?.inspectedEvidence).toEqual({ '1,0': true });
   });
 });

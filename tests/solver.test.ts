@@ -53,6 +53,24 @@ describe('M03 Verdict accusation and stars', () => {
     expect(right.confession).toBeTruthy();
   });
 
+  it('test_verdict_uses_actual_victim_name_for_non_baron_cases', () => {
+    const case3 = M01_CASES[2]; // Victim is banker Walter (Вальтер), killer is Paul
+    const solved = solveCase(case3, 1);
+    const tokens: Record<string, string> = {};
+    for (const [id, pos] of Object.entries(solved.solutions[0])) {
+      tokens[`${pos.r},${pos.c}`] = id;
+    }
+    const wrong = evaluateAccusation(case3, tokens, 'clara', 0, 0);
+    expect(wrong.ok).toBe(false);
+    expect(wrong.message).toContain('Вальтер');
+    expect(wrong.message).not.toContain('Барон');
+
+    const right = evaluateAccusation(case3, tokens, 'paul', 0, 0);
+    expect(right.ok).toBe(true);
+    expect(right.message).toContain('Вальтер');
+    expect(right.message).not.toContain('Барон');
+  });
+
   it('test_stars_formula_respects_tuning_thresholds', () => {
     expect(calculateStars(0, 0)).toBe(3);
     expect(calculateStars(1, 0)).toBe(2);

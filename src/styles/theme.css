@@ -1962,10 +1962,35 @@ body {
   font-size: 14px;
 }
 
+.menu-hero.compact {
+  gap: 5px;
+  padding: 6px 8px 4px;
+}
+
+.menu-hero.compact .menu-logo {
+  font-size: clamp(28px, 7.6vw, 36px);
+}
+
+.menu-hero.compact .menu-crest-cast {
+  margin: 2px 0;
+}
+
 .menu-cards {
   display: flex;
   flex-direction: column;
   gap: 9px;
+}
+
+.menu-cards.four {
+  gap: 7px;
+}
+
+.menu-cards.four .menu-card {
+  padding: 9px 12px;
+}
+
+.menu-cards.four .menu-card-title {
+  font-size: 18px;
 }
 
 .menu-card {
@@ -2667,4 +2692,78 @@ body {
 
 .clue-discovered-pop {
   animation: clueDiscoverPop 0.28s ease-out;
+}
+
+/* ========== Ordinary 4-Tier Selector & Hub Tabs ========== */
+.hub-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hub-tab-btn {
+  padding: 8px 10px;
+  background: rgba(16, 28, 30, 0.92);
+  border: 1.5px solid var(--brass-soft);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hub-tab-btn.active {
+  background: rgba(201, 164, 98, 0.24);
+  border-color: var(--brass-bright);
+  color: var(--brass-bright);
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tier-btn {
+  padding: 10px 11px;
+  background: linear-gradient(180deg, rgba(24, 42, 44, 0.92), rgba(14, 25, 27, 0.96));
+  border: 1.5px solid var(--brass-soft);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tier-btn.active {
+  border-color: var(--brass-bright);
+  background: linear-gradient(180deg, rgba(201, 164, 98, 0.22), rgba(20, 35, 37, 0.96));
+  box-shadow: 0 0 0 1px rgba(226, 195, 130, 0.4);
+}
+
+.tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.tier-size {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--brass-bright);
+}
+
+.tier-bottom {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.ordinary-tier-hint {
+  font-size: 12px;
+  color: var(--brass-bright);
+  font-weight: 600;
 }

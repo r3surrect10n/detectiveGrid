@@ -1,3 +1,5 @@
+import type { EverydayDifficulty } from '../systems/grid/types';
+
 export const SAVE_SCHEMA_VERSION = 1;
 const STORAGE_KEY = 'murdoku_save_v1';
 
@@ -18,10 +20,13 @@ export interface DailySaveRecord {
 
 export interface ActiveCaseProgress {
   caseId: string;
-  mode: 'campaign' | 'daily';
+  mode: 'campaign' | 'daily' | 'ordinary';
   dailyDateKey?: string;
+  ordinaryDifficulty?: EverydayDifficulty;
+  ordinarySeed?: number;
   placedTokens: Record<string, string>;
   manualX: Record<string, boolean>;
+  inspectedEvidence?: Record<string, boolean>;
   moves: number;
   hintsUsed: number;
   wrongVerdicts: number;
@@ -55,6 +60,7 @@ export interface SaveData {
   storyChoices: Record<string, StoryChoiceRecord>;
   dailyRecords: DailySaveRecord[];
   dailyStreak: number;
+  ordinarySolvedByTier: Record<EverydayDifficulty, number>;
   settings: GameSettings;
   activeCaseProgress: ActiveCaseProgress | null;
 }
@@ -77,6 +83,12 @@ export function createDefaultSave(): SaveData {
     storyChoices: {},
     dailyRecords: [],
     dailyStreak: 0,
+    ordinarySolvedByTier: {
+      easy: 0,
+      medium: 0,
+      hard: 0,
+      expert: 0,
+    },
     settings: {
       musicVolume: 0.55,
       sfxVolume: 0.85,
@@ -102,6 +114,10 @@ export function parseSaveData(raw: string | null | undefined): SaveData {
     if (!parsed || typeof parsed !== 'object') return def;
 
     const settingsRaw = parsed.settings ?? ({} as Partial<GameSettings>);
+    const tiersRaw = parsed.ordinarySolvedByTier ?? ({} as Partial<Record<EverydayDifficulty, number>>);
+    const nonNegInt = (v: unknown) =>
+      typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+
     return {
       schemaVersion: SAVE_SCHEMA_VERSION,
       introSeen: Boolean(parsed.introSeen),
@@ -121,6 +137,12 @@ export function parseSaveData(raw: string | null | undefined): SaveData {
         typeof parsed.dailyStreak === 'number' && parsed.dailyStreak >= 0
           ? Math.floor(parsed.dailyStreak)
           : 0,
+      ordinarySolvedByTier: {
+        easy: nonNegInt(tiersRaw.easy),
+        medium: nonNegInt(tiersRaw.medium),
+        hard: nonNegInt(tiersRaw.hard),
+        expert: nonNegInt(tiersRaw.expert),
+      },
       settings: {
         musicVolume: clamp01(settingsRaw.musicVolume, def.settings.musicVolume),
         sfxVolume: clamp01(settingsRaw.sfxVolume, def.settings.sfxVolume),
@@ -200,11 +222,41 @@ export function recordCampaignCaseSolved(
   };
 }
 
+function parseCalendarDayNumber(dateKey: string): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
+  if (!m) return null;
+  const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isFinite(ms) ? Math.floor(ms / 86_400_000) : null;
+}
+
 export function recordDailyCaseSolved(save: SaveData, rec: DailySaveRecord): SaveData {
   const alreadySolvedDate = save.dailyRecords.some((r) => r.dateKey === rec.dateKey);
+  const curDay = parseCalendarDayNumber(rec.dateKey);
+  let nextStreak = save.dailyStreak;
+
+  if (curDay !== null) {
+    if (alreadySolvedDate) {
+      nextStreak = Math.max(1, save.dailyStreak);
+    } else {
+      const prevDays = save.dailyRecords
+        .map((r) => parseCalendarDayNumber(r.dateKey))
+        .filter((d): d is number => d !== null);
+      if (prevDays.length === 0) {
+        nextStreak = 1;
+      } else {
+        const latestPrevDay = Math.max(...prevDays);
+        if (curDay === latestPrevDay + 1) {
+          nextStreak = save.dailyStreak + 1;
+        } else if (curDay > latestPrevDay + 1) {
+          nextStreak = 1;
+        }
+        // If curDay < latestPrevDay (solved an older archive date), keep streak unchanged.
+      }
+    }
+  }
+
   const filtered = save.dailyRecords.filter((r) => r.dateKey !== rec.dateKey);
   const nextRecords = [rec, ...filtered].slice(0, 14);
-  const nextStreak = alreadySolvedDate ? Math.max(1, save.dailyStreak) : save.dailyStreak + 1;
 
   return {
     ...save,
@@ -212,6 +264,21 @@ export function recordDailyCaseSolved(save: SaveData, rec: DailySaveRecord): Sav
     dailyStreak: nextStreak,
     activeCaseProgress:
       save.activeCaseProgress?.mode === 'daily' ? null : save.activeCaseProgress,
+  };
+}
+
+export function recordOrdinaryCaseSolved(
+  save: SaveData,
+  difficulty: EverydayDifficulty,
+): SaveData {
+  return {
+    ...save,
+    ordinarySolvedByTier: {
+      ...save.ordinarySolvedByTier,
+      [difficulty]: (save.ordinarySolvedByTier[difficulty] ?? 0) + 1,
+    },
+    activeCaseProgress:
+      save.activeCaseProgress?.mode === 'ordinary' ? null : save.activeCaseProgress,
   };
 }
 
