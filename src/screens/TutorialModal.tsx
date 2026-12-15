@@ -1,6 +1,4 @@
 import { playSound } from '../core/audio';
-import { EvidenceSvg } from '../view/EvidenceSvg';
-import { FurnitureSvg } from '../view/FurnitureSvg';
 
 interface TutorialModalProps {
   onClose: () => void;
@@ -54,7 +52,14 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
           <div className="tut-item">
             <svg viewBox="0 0 100 100" className="tut-icon">
               <rect x="4" y="4" width="92" height="92" fill="#BA8E4E" rx="4" />
-              <FurnitureSvg kind="sofa" x={0} y={0} />
+              <image
+                href="./assets/sprites/furn_sofa.webp"
+                x="6"
+                y="6"
+                width="88"
+                height="88"
+                preserveAspectRatio="xMidYMid meet"
+              />
             </svg>
             <div>
               <b>Кресло и диван — можно!</b>
@@ -65,34 +70,36 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
           <div className="tut-item">
             <svg viewBox="0 0 100 100" className="tut-icon">
               <rect x="4" y="4" width="92" height="92" fill="#1F534C" rx="4" />
-              <FurnitureSvg kind="plant" x={0} y={0} />
+              <image
+                href="./assets/sprites/furn_plant.webp"
+                x="6"
+                y="6"
+                width="88"
+                height="88"
+                preserveAspectRatio="xMidYMid meet"
+              />
             </svg>
             <div>
-              <b>Цветок, стол, рояль — занято</b>
-              <span>На эти клетки нельзя ни встать, ни сесть.</span>
+              <b>Стол, шкаф, рояль, пальма — занято</b>
+              <span>У каждой комнаты свой предмет-якорь. Встать на него нельзя.</span>
             </div>
           </div>
 
           <div className="tut-item full">
             <svg viewBox="0 0 100 100" className="tut-icon">
-              <rect x="4" y="4" width="92" height="92" fill="#132122" rx="4" />
-              <EvidenceSvg kind="champagne" x={0} y={0} />
-              <circle cx="78" cy="22" r="13" fill="#C8323F" stroke="#EFE4CE" strokeWidth="2.5" />
-              <text
-                x="78"
-                y="22"
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill="#EFE4CE"
-                fontSize="15"
-                fontWeight="800"
-              >
-                !
-              </text>
+              <rect x="4" y="4" width="92" height="92" fill="#E6D9BE" rx="4" />
+              <image
+                href="./assets/sprites/clue_champagne.webp"
+                x="10"
+                y="10"
+                width="80"
+                height="80"
+                preserveAspectRatio="xMidYMid meet"
+              />
             </svg>
             <div>
-              <b>Улика на полу (!)</b>
-              <span>Нажми на предмет, чтобы осмотреть детали — они помогут доказать мотив в Вердикте.</span>
+              <b>Поиск улик на полу (в Сюжете)</b>
+              <span>Улики лежат на полу без обводки — найди предмет глазами и нажми на него, чтобы обвести и прочитать зацепку.</span>
             </div>
           </div>
         </div>

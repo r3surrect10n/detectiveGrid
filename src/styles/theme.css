@@ -2635,3 +2635,36 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
+
+/* ========== Hidden-Object Floor Clue Glint & Discovery Pop (Decision #23) ========== */
+@keyframes clueGlint {
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+  84% {
+    opacity: 0.92;
+  }
+  92% {
+    opacity: 0.25;
+  }
+}
+
+.clue-glint-star {
+  animation: clueGlint 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 240, 180, 0.85));
+}
+
+@keyframes clueDiscoverPop {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.clue-discovered-pop {
+  animation: clueDiscoverPop 0.28s ease-out;
+}

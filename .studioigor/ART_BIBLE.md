@@ -78,16 +78,17 @@ Stylized 2D editorial mystery game character portrait in the style of Overboard!
 - **Export spec:** resize/crop to `256×320` WebP (`quality=85`, target `8–12 KB`).
 - **Circular token crop math (1:1 match across Floorplan & Dock):** `width: 127.5%`, `height: 157.5%`, `left: -13.75%`, `top: -12%`, crisp `1.5px` inner `#EFE4CE` cream rim, outer colored enamel ring + centered circular letter badge (`dominantBaseline="central"`).
 
-### 2. Floor Evidence Prop / Sprite Prompt Template (1:1 square, 128×128 / 256×256)
+### 2. Floor Evidence Prop / Sprite Prompt Template — LOCKED STYLE B: Miniature Tactile Diorama (1:1 square, 192×192 WebP)
 ```text
-Stylized 2D mystery game item icon of [ITEM, e.g. spilled crystal champagne coupe / ornate gold monocle on chain / red wax-sealed letter / brass hotel key #14 / pearl necklace], slight 3/4 top-down angle, bold clean dark ink outline (#1B2022), rich warm matte brass (#C9A462), cream (#EFE4CE), and enameled highlights in 1920s Art Deco editorial gouache style. Centered object with clear silhouette readable at 44px on mobile. Isolated on solid flat deep emerald-charcoal background (#132122) with zero text, zero frame, zero photorealism, zero emoji look.
+Handcrafted luxury tabletop miniature 2D game sprite of [ITEM, e.g. spilled crystal champagne coupe with golden bubbles / ornate gold monocle on chain / red wax-sealed letter / antique brass hotel key / crimson velvet rose / ceramic espresso cup], high 3/4 top-down angle, NO harsh black ink outlines — soft painterly edges, tactile polished brass (#C9A462), glossy crystal glass, warm cream (#EFE4CE), directional studio lamp lighting from top-left with soft ambient occlusion and subtle miniature drop shadow. Centered object with clear silhouette readable at 44px on mobile. Isolated on solid flat deep emerald-charcoal background (#132122) for clean cutout, zero text, zero frame, zero emoji look.
 ```
-- **In-game presentation:** rendered inside double crimson ring (`#C8323F` glow) directly on a floor tile; never overlaid on suspect portraits.
+- **In-game presentation:** in Story cases, lies naturally on the floor tile without red ring until the player taps to discover it (subtle warm periodic glint); on tap, highlighted with double crimson ring (`#C8323F` glow) and forensic card opens. Never overlaid on suspect portraits.
 
-### 3. Top-Down Cutaway Furniture & Map Prop Prompt Template (1:1 tile, 90° orthographic)
+### 3. Room Furniture & Signature Room Anchors — LOCKED STYLE B: Miniature Tactile Diorama (1:1 tile, ~65–70° dollhouse cutaway top-down)
 ```text
-Strict 90-degree orthographic top-down 2D game tile sprite of [FURNITURE, e.g. Art Deco velvet armchair / mahogany grand piano / round marble café table with espresso cups / brass bar counter with stools / potted monstera palm], matching a warm miniature architectural dollhouse diorama in 1920s Art Deco style. Clean dark ink outlines (#231812), rich walnut wood (#5E4332), matte brass accents (#C9A462), soft stylized shading, subtle short drop shadow bottom-right, strictly centered inside a square tile with 10% margin. Zero perspective distortion, zero text, isolated on solid flat magenta/transparent background for clean cutout.
+Handcrafted luxury tabletop miniature dollhouse 2D game furniture sprite of [FURNITURE, e.g. burgundy velvet Art Deco two-seater sofa / emerald club armchair / white-cloth round dining table with brass plates & two chairs / walnut & brass bar counter with three barstools / dark walnut library bookshelf packed with leather books / green-felt billiard table with balls & cues / mahogany grand piano with ivory keys / potted palm in brass planter], high ~65–70 degree top-down diorama angle (shows top surface + tiny bit of front silhouette so books, keys, and stools read instantly). NO harsh black outlines — tactile carved walnut wood (#5E4332), brushed brass (#C9A462), plush sculpted velvet, warm top-left lamp light with subtle drop shadow. Strictly centered with 10% margin, isolated on solid flat deep emerald-charcoal (#132122) for clean cutout, zero text.
 ```
+- **Room Anchor Rule (Decision #22):** Every room on a floorplan MUST carry one unmistakable signature anchor prop (Bar → bar counter, Library → bookshelf, Billiard Room → pool table, Music Hall → grand piano, Dining Hall → set dining table, Conservatory → palms/plants ONLY there and nowhere else on that map).
 
 ### 4. Comic Cutscene Panel Prompt Template (CS01–CS05, 16:9 or 4:3)
 ```text

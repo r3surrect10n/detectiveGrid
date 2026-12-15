@@ -7,7 +7,36 @@ export interface FurnitureProps {
   rot?: number;
 }
 
+const DIORAMA_SPRITES: Partial<Record<FurnitureKind, { src: string; inset: number }>> = {
+  armchair: { src: './assets/sprites/furn_armchair.webp', inset: 5 },
+  sofa: { src: './assets/sprites/furn_sofa.webp', inset: 2 },
+  dining_table: { src: './assets/sprites/furn_dining_table.webp', inset: 3 },
+  plant: { src: './assets/sprites/furn_plant.webp', inset: 3 },
+  bar_counter: { src: './assets/sprites/furn_bar_counter.webp', inset: 2 },
+  bookshelf: { src: './assets/sprites/furn_bookshelf.webp', inset: 4 },
+  billiard_table: { src: './assets/sprites/furn_billiard_table.webp', inset: 2 },
+  piano: { src: './assets/sprites/furn_piano.webp', inset: 3 },
+};
+
 export function FurnitureSvg({ kind, x, y, rot = 0 }: FurnitureProps) {
+  const sprite = DIORAMA_SPRITES[kind];
+  if (sprite) {
+    const pad = sprite.inset;
+    const dim = 100 - pad * 2;
+    return (
+      <g filter="url(#softShadow)">
+        <image
+          href={sprite.src}
+          x={x + pad}
+          y={y + pad}
+          width={dim}
+          height={dim}
+          preserveAspectRatio="xMidYMid meet"
+        />
+      </g>
+    );
+  }
+
   const cx = x + 50;
   const cy = y + 50;
   const transform = rot ? `rotate(${rot} ${cx} ${cy})` : undefined;

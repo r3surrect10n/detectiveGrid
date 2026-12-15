@@ -13,11 +13,28 @@ interface EvidenceSvgProps {
   y: number;
   size?: number;
   ring?: boolean;
+  /** Subtle glint for undiscovered Story hidden-object clues lying naturally on the floor */
+  glint?: boolean;
 }
 
-export function EvidenceSvg({ kind, x, y, size = 100, ring = true }: EvidenceSvgProps) {
+const DIORAMA_CLUE_SPRITES: Partial<Record<EvidenceKind, string>> = {
+  champagne: './assets/sprites/clue_champagne.webp',
+  monocle: './assets/sprites/clue_monocle.webp',
+  key: './assets/sprites/clue_key.webp',
+  rose: './assets/sprites/clue_rose.webp',
+};
+
+export function EvidenceSvg({
+  kind,
+  x,
+  y,
+  size = 100,
+  ring = true,
+  glint = false,
+}: EvidenceSvgProps) {
   const scale = size / 100;
   const uid = `ev-${kind}-${x}-${y}`;
+  const spriteSrc = DIORAMA_CLUE_SPRITES[kind];
 
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
@@ -38,17 +55,45 @@ export function EvidenceSvg({ kind, x, y, size = 100, ring = true }: EvidenceSvg
           <stop offset="100%" stopColor="#9E6A1C" stopOpacity="0.4" />
         </radialGradient>
         <radialGradient id={`${uid}-medallion`} cx="40%" cy="32%" r="65%">
-          <stop offset="0%" stopColor="#263B3D" />
-          <stop offset="100%" stopColor="#0E191A" />
+          <stop offset="0%" stopColor="#263B3D" stopOpacity="0.86" />
+          <stop offset="100%" stopColor="#0E191A" stopOpacity="0.92" />
         </radialGradient>
+        <filter id={`${uid}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" floodColor="#091011" floodOpacity="0.52" />
+        </filter>
+        <filter id={`${uid}-glow`} x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4.5" floodColor="#E04856" floodOpacity="0.65" />
+        </filter>
       </defs>
 
       {ring && (
-        <g filter="url(#crimsonGlow)">
+        <g filter={`url(#${uid}-glow)`}>
           <circle cx={50} cy={50} r={39} fill={`url(#${uid}-medallion)`} stroke="#C8323F" strokeWidth={4.5} />
           <circle cx={50} cy={50} r={33} fill="none" stroke="#F07A84" strokeWidth={1.3} opacity={0.85} />
         </g>
       )}
+
+      {spriteSrc ? (
+        <g filter={ring ? undefined : `url(#${uid}-shadow)`}>
+          <image
+            href={spriteSrc}
+            x={ring ? 18 : 11}
+            y={ring ? 18 : 11}
+            width={ring ? 64 : 78}
+            height={ring ? 64 : 78}
+            preserveAspectRatio="xMidYMid meet"
+          />
+          {glint && !ring && (
+            <g className="clue-glint-star" transform="translate(68 30)">
+              <path
+                d="M 0 -10 L 2.2 -2.2 L 10 0 L 2.2 2.2 L 0 10 L -2.2 2.2 L -10 0 L -2.2 -2.2 Z"
+                fill="#FFF4C8"
+              />
+            </g>
+          )}
+        </g>
+      ) : (
+        <>
 
       {kind === 'champagne' && (
         <g>
@@ -174,6 +219,16 @@ export function EvidenceSvg({ kind, x, y, size = 100, ring = true }: EvidenceSvg
           <path d="M 29 47 A 7 7 0 0 1 37 44" fill="none" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" />
           <path d="M 59 47 A 7 7 0 0 1 67 44" fill="none" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" />
         </g>
+      )}
+          {glint && !ring && (
+            <g className="clue-glint-star" transform="translate(68 30)">
+              <path
+                d="M 0 -10 L 2.2 -2.2 L 10 0 L 2.2 2.2 L 0 10 L -2.2 2.2 L -10 0 L -2.2 -2.2 Z"
+                fill="#FFF4C8"
+              />
+            </g>
+          )}
+        </>
       )}
     </g>
   );

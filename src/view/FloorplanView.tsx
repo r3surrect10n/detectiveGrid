@@ -416,22 +416,34 @@ export function FloorplanView({
         style={{ pointerEvents: 'none' }}
       />
 
-      {/* Floor Evidence items (M09 + interactive inspection indicator) */}
+      {/* Floor Evidence items (M09 + Story Hidden-Object Discovery) */}
       {evidence.map((ev, idx) => {
         const evKey = `${ev.r},${ev.c}`;
         const ex = padLeft + ev.c * cell;
         const ey = padTop + ev.r * cell;
+        const isStoryDiscovery = Boolean(inspectedEvidenceKeys);
         const isInspected = Boolean(inspectedEvidenceKeys?.[evKey]);
+        const showRing = !isStoryDiscovery || isInspected;
         return (
-          <g key={`ev-${idx}`} style={{ pointerEvents: 'none' }}>
-            <EvidenceSvg kind={ev.kind} x={ex} y={ey} />
-            {inspectedEvidenceKeys && (
+          <g
+            key={`ev-${idx}-${showRing ? 'found' : 'raw'}`}
+            className={isStoryDiscovery && isInspected ? 'clue-discovered-pop' : undefined}
+            style={{ pointerEvents: 'none' }}
+          >
+            <EvidenceSvg
+              kind={ev.kind}
+              x={ex}
+              y={ey}
+              ring={showRing}
+              glint={isStoryDiscovery && !isInspected}
+            />
+            {isStoryDiscovery && isInspected && (
               <g>
                 <circle
                   cx={ex + 78}
                   cy={ey + 22}
                   r={11.5}
-                  fill={isInspected ? '#1F534C' : '#C8323F'}
+                  fill="#1F534C"
                   stroke="#EFE4CE"
                   strokeWidth={2}
                 />
@@ -445,7 +457,7 @@ export function FloorplanView({
                   fontWeight={800}
                   fontFamily="var(--font-ui)"
                 >
-                  {isInspected ? '✓' : '!'}
+                  ✓
                 </text>
               </g>
             )}

@@ -6,6 +6,8 @@ export type FurnitureKind =
   | 'plant'
   | 'piano'
   | 'bar_counter'
+  | 'bookshelf'
+  | 'billiard_table'
   | 'rug'
   | 'chair'
   | 'desk';
@@ -17,6 +19,8 @@ export function isBlockingFurniture(kind: FurnitureKind): boolean {
     kind === 'plant' ||
     kind === 'piano' ||
     kind === 'bar_counter' ||
+    kind === 'bookshelf' ||
+    kind === 'billiard_table' ||
     kind === 'desk'
   );
 }

@@ -736,7 +736,7 @@ export function CasePlayScreen({
         ) : (
           <p className="dock-whisper">
             {totalEvidenceNotes > 0 && inspectedEvidenceCount < totalEvidenceNotes
-              ? `Нажми на улику (!) на плане, чтобы осмотреть её · На плане ${placedCount}/${totalSuspects}`
+              ? `Осмотрено улик: ${inspectedEvidenceCount}/${totalEvidenceNotes} · ищи предметы на полу · На плане ${placedCount}/${totalSuspects}`
               : activeSlot === 'x'
                 ? `Режим ✕ · проведи пальцем по пустым клеткам (${placedCount}/${totalSuspects})`
                 : `Выбери жетон персонажа для допроса (${placedCount}/${totalSuspects})`}
@@ -934,21 +934,44 @@ export function CasePlayScreen({
                       type="button"
                       className={`forensic-dossier-item ${seen ? 'seen' : ''}`}
                       onClick={() => {
-                        setInspectedEvidence((prev) => ({ ...prev, [key]: true }));
+                        if (!seen) {
+                          setShowBriefing(false);
+                          playSound('select');
+                          return;
+                        }
                         setShowBriefing(false);
                         setOpenEvidenceNote(note);
                         playSound('clue_ping');
                       }}
                     >
-                      <svg viewBox="0 0 100 100" width="42" height="42">
-                        <EvidenceSvg kind={note.kind} x={0} y={0} ring={false} />
-                      </svg>
+                      {seen ? (
+                        <svg viewBox="0 0 100 100" width="42" height="42">
+                          <EvidenceSvg kind={note.kind} x={0} y={0} ring={false} />
+                        </svg>
+                      ) : (
+                        <span
+                          style={{
+                            width: 42,
+                            height: 42,
+                            borderRadius: '50%',
+                            border: '1.5px dashed rgba(201,164,98,0.55)',
+                            display: 'grid',
+                            placeItems: 'center',
+                            color: '#e2c382',
+                            fontWeight: 800,
+                            fontSize: 16,
+                            flexShrink: 0,
+                          }}
+                        >
+                          ?
+                        </span>
+                      )}
                       <div className="forensic-dossier-text">
-                        <b>{note.title}</b>
+                        <b>{seen ? note.title : 'Ненайденная улика'}</b>
                         <span>
                           {seen
                             ? renderNarrativeClue(note.inspectionNote)
-                            : 'Не осмотрено — нажми, чтобы исследовать улику'}
+                            : 'Найди предмет на полу плана и нажми на него, чтобы осмотреть'}
                         </span>
                       </div>
                     </button>

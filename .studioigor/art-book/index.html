@@ -567,6 +567,7 @@
 
       <nav class="nav-bar">
         <a href="#direction">Стиль</a>
+        <a href="#prop-styles">Спрайты предметов (A / B / C)</a>
         <a href="#palette">Палитра HEX</a>
         <a href="#portraits">Портреты и жетоны</a>
         <a href="#gallery">Референсы и экраны</a>
@@ -633,9 +634,30 @@
         <div class="portrait-grid" id="portrait-grid"></div>
       </section>
 
+      <!-- 3B. Prop & Furniture Style Concepts (Selection Round) -->
+      <section id="prop-styles">
+        <div class="sec-kicker">04 · ВЫБОР СТИЛЯ СПРАЙТОВ ПРЕДМЕТОВ И ЯКОРЕЙ КОМНАТ</div>
+        <h2>3 варианта спрайтов (улики · мебель · якоря комнат)</h2>
+        <p style="margin-top: 0; opacity: 0.88; font-size: 13.5px">
+          На каждом листе — одинаковый набор из 12 предметов: <strong>ряд 1</strong> (улики:
+          бокал, монокль, ключ, роза), <strong>ряд 2</strong> (мебель: диван, кресло, обеденный
+          стол, пальма), <strong>ряд 3</strong> (узнаваемые якоря комнат: барная стойка, книжный
+          стеллаж, бильярдный стол, рояль). Кликни по любому листу, чтобы открыть крупно.
+        </p>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 14px;
+          "
+          id="prop-styles-grid"
+        ></div>
+      </section>
+
       <!-- 4. Gallery -->
       <section id="gallery">
-        <div class="sec-kicker">04 · ВИЗУАЛЬНЫЕ ЯКОРЯ И ЖИВОЙ БИЛД</div>
+        <div class="sec-kicker">05 · ВИЗУАЛЬНЫЕ ЯКОРЯ И ЖИВОЙ БИЛД</div>
         <h2>Утверждённые референсы и экраны игры</h2>
         <div class="gallery-grid" id="gallery-grid"></div>
       </section>
@@ -861,14 +883,14 @@
           text: `Stylized 2D editorial mystery game character portrait in the style of Overboard! and 1920s Art Deco gouache book illustration. [ОПИСАНИЕ ПЕРСОНАЖА: возраст, эпоха/профессия, характерный силуэт, выражение лица, одежда]. Head-and-shoulders bust centered vertically with generous top headroom (top of head ~12% from top edge, shoulders filling lower third) so it crops cleanly into both a 4:5 card and a circular close-up token. Clean dark ink outlines (#1B2022), warm soft cel-shaded gouache colors, expressive eyes, zero photorealism, zero 3D render look, zero text or badges. Flat softly vignetted solid [ЦВЕТ ФОНА + HEX, напр. muted emerald #1F4E46] studio background.`,
         },
         {
-          title: '2. Вещдок / предмет-улика на пол (1:1 · 256×256)',
-          spec: 'Бокал, монокль, ключ, роза, бинокль, чашка латте, письмо — читаемо на 44px в алом кольце',
-          text: `Stylized 2D mystery game item icon of [ПРЕДМЕТ: напр. spilled crystal champagne coupe / ornate gold monocle on chain / brass hotel key #14 / ceramic espresso cup with spill], slight 3/4 top-down angle, bold clean dark ink outline (#1B2022), rich warm matte brass (#C9A462), cream (#EFE4CE), and enameled highlights in 1920s Art Deco editorial gouache style. Centered object with clear silhouette readable at 44px on mobile. Isolated on solid flat deep emerald-charcoal background (#132122) with zero text, zero frame, zero photorealism, zero emoji look.`,
+          title: '2. Вещдок / предмет-улика на пол — Стиль B: Диорама (1:1 · 192×192 WebP)',
+          spec: 'Бокал, монокль, ключ, роза, бинокль, чашка латте, письмо — без чёрной обводки, с тёплым бликом',
+          text: `Handcrafted luxury tabletop miniature 2D game sprite of [ПРЕДМЕТ: напр. spilled crystal champagne coupe with golden bubbles / ornate gold monocle on chain / antique brass hotel key / ceramic espresso cup with spill], high 3/4 top-down angle, NO harsh black ink outlines — soft painterly edges, tactile polished brass (#C9A462), glossy crystal glass, warm cream (#EFE4CE), directional studio lamp lighting from top-left with soft ambient occlusion and subtle miniature drop shadow. Centered object with clear silhouette readable at 44px on mobile. Isolated on solid flat deep emerald-charcoal background (#132122) for clean cutout, zero text, zero frame, zero emoji look.`,
         },
         {
-          title: '3. Мебель и реквизит на карту (1:1 · строго сверху 90°)',
-          spec: 'Кресло, диван, рояль, стол, барная стойка, витрина кофейни, растение — строго в клетке 100×100',
-          text: `Strict 90-degree orthographic top-down 2D game tile sprite of [МЕБЕЛЬ: напр. Art Deco velvet armchair / mahogany grand piano / round marble cafe table / brass bar counter with stools / potted palm], matching a warm miniature architectural dollhouse diorama in 1920s Art Deco style. Clean dark ink outlines (#231812), rich walnut wood (#5E4332), matte brass accents (#C9A462), soft stylized shading, subtle short drop shadow bottom-right, strictly centered inside a square tile with 10% margin. Zero perspective distortion, zero text, isolated on solid flat neutral background for clean cutout.`,
+          title: '3. Мебель и якоря комнат — Стиль B: Диорама (1:1 · ракурс ~65–70°)',
+          spec: 'Кресло, диван, рояль, обеденный стол, барная стойка, книжный стеллаж, бильярд, пальма',
+          text: `Handcrafted luxury tabletop miniature dollhouse 2D game furniture sprite of [МЕБЕЛЬ: напр. burgundy velvet Art Deco two-seater sofa / emerald club armchair / white-cloth round dining table with brass plates & two chairs / walnut & brass bar counter with three barstools / dark walnut library bookshelf packed with leather books / green-felt billiard table with balls & cues / mahogany grand piano with ivory keys / potted palm in brass planter], high ~65-70 degree top-down diorama angle so books, keys, and stools read instantly. NO harsh black outlines — tactile carved walnut wood (#5E4332), brushed brass (#C9A462), plush sculpted velvet, warm top-left lamp light with subtle drop shadow. Strictly centered with 10% margin, isolated on solid flat deep emerald-charcoal (#132122) for clean cutout, zero text.`,
         },
         {
           title: '4. Кадр комикс-катсцены CS01–CS05 (16:9 или 4:3)',
@@ -940,6 +962,44 @@
           </div>
         `;
         pGrid.appendChild(card);
+      });
+
+      const PROP_STYLES = [
+        {
+          id: 'B',
+          tag: '✓ УТВЕРЖДЕНО · Вариант B · Миниатюрная диорама (Основной стиль)',
+          src: './prop-concepts/style_b_diorama.jpg',
+          cap: 'УТВЕРЖДЁННЫЙ ЭТАЛОН для всех предметов и мебели Murdoku. Мягкие живописные края без чёрного контура, тактильное полированное дерево, бархат и блеск стекла — ощущается как дорогая физическая настолка с фигурками.',
+        },
+        {
+          id: 'A',
+          tag: 'Архив · Вариант A · Тушь и гуашь Ар-Деко',
+          src: './prop-concepts/style_a_gouache.jpg',
+          cap: 'Отклонённый вариант с жёсткой обводкой тушью (сохранён как референс линии для портретов).',
+        },
+        {
+          id: 'C',
+          tag: 'Архив · Вариант C · Чёткий векторный Ар-Деко',
+          src: './prop-concepts/style_c_vector.jpg',
+          cap: 'Отклонённый вариант с плоскими геометрическими блоками.',
+        },
+      ];
+
+      const psGrid = document.getElementById('prop-styles-grid');
+      PROP_STYLES.forEach((ps) => {
+        const fig = document.createElement('figure');
+        fig.className = 'gal-item';
+        fig.style.margin = '0';
+        fig.innerHTML = `
+          <img src="${ps.src}" alt="${ps.tag}" style="width:100%;height:auto;max-height:none;object-fit:contain;background:#132122" />
+          <figcaption style="padding:14px 16px"><span class="gal-tag" style="font-size:12px">${ps.tag}</span><br /><span style="display:inline-block;margin-top:4px;font-size:13.5px">${ps.cap}</span></figcaption>
+        `;
+        fig.onclick = () => {
+          document.getElementById('lb-img').src = ps.src;
+          document.getElementById('lb-cap').textContent = `${ps.tag} — ${ps.cap}`;
+          document.getElementById('lightbox').classList.add('open');
+        };
+        psGrid.appendChild(fig);
       });
 
       const gGrid = document.getElementById('gallery-grid');
