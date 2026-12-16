@@ -5,12 +5,19 @@ import { computeSmartHint } from '../src/systems/solver/smartHint';
 import { calculateStars, evaluateAccusation, splitSymmetricalRows } from '../src/systems/verdict/verdict';
 
 describe('M02 Smart Hint solver', () => {
-  it('cross-checks the two possible armchairs for Moreau in case 2', () => {
+  it('solves case 2 by successive single choices without revealing a cross-deduction', () => {
     const case2 = M01_CASES[1];
-    const hint = computeSmartHint(case2, {});
-    expect(hint.kind).toBe('cross_deduce');
-    expect(hint.suspectId).toBe('moreau');
-    expect(hint.cell).toEqual({ r: 0, c: 0 });
+    const placed: Record<string, string> = {};
+    for (const [id, r, c] of [
+      ['moreau', 0, 0], ['ned', 1, 5], ['clara', 2, 2],
+      ['beatrice', 3, 4], ['ashby', 5, 1], ['finch', 4, 3],
+    ] as const) {
+      expect(computeSmartHint(case2, placed)).toMatchObject({
+        kind: 'deduce_next', suspectId: id, cell: { r, c },
+      });
+      placed[`${r},${c}`] = id;
+    }
+    expect(computeSmartHint(case2, placed).kind).toBe('ready_for_verdict');
   });
 
   it('test_smart_hint_detects_wrongly_placed_suspect', () => {

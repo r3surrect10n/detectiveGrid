@@ -176,8 +176,6 @@ export const M01_CASES: CaseDef[] = [
       furniture: [
         { r: 1, c: 4, kind: 'armchair', rot: 135 },
         { r: 0, c: 0, kind: 'armchair', rot: 315 },
-        { r: 0, c: 1, kind: 'armchair', rot: 0 },
-        { r: 1, c: 0, kind: 'armchair', rot: 270 },
         { r: 1, c: 1, kind: 'round_table' },
         { r: 2, c: 0, kind: 'bookshelf', rot: 270 },
         { r: 2, c: 1, kind: 'sofa', rot: 180 },
@@ -186,9 +184,10 @@ export const M01_CASES: CaseDef[] = [
         { r: 0, c: 5, kind: 'piano', rot: 0 },
         { r: 3, c: 0, kind: 'dining_table' },
         { r: 5, c: 0, kind: 'dining_table' },
+        { r: 5, c: 1, kind: 'chair', rot: 90 },
         { r: 5, c: 2, kind: 'dining_table' },
         { r: 3, c: 5, kind: 'desk', rot: 90 },
-        { r: 5, c: 3, kind: 'plant' },
+        { r: 4, c: 4, kind: 'chair', rot: 225 },
         { r: 5, c: 5, kind: 'plant' },
       ],
       doors: [
@@ -245,10 +244,10 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/dr_moreau.webp',
         accent: '#3F5A45',
         ringColor: '#A8DC78',
-        clue: '«Видите, как меня кашель душит? Я нарочно выбрал **кресло** **подальше от окон**.»',
+        clue: '«В **гостиной** я задремал в **зелёном кресле**. Проснулся от первого удара часов, а на последнем кто-то закричал.»',
         constraints: [
+          { type: 'in_room', roomId: 'lounge' },
           { type: 'on_furniture', kind: 'armchair' },
-          { type: 'not_adjacent_to_window' },
         ],
       },
       {
@@ -258,8 +257,11 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/m_journalist.webp',
         accent: '#7D4834',
         ringColor: '#FF9E6D',
-        clue: '«Я носом к **окну** прилип, ждал машину из редакции. Дождь такой, что даже вывеску напротив не прочесть.»',
-        constraints: [{ type: 'adjacent_to_window' }],
+        clue: '«Я в **баре** дописывал заметку про Анри. Стоял **вплотную к роялю**, пристроил блокнот на крышке. И тут этот крик!»',
+        constraints: [
+          { type: 'in_room', roomId: 'bar' },
+          { type: 'adjacent_to_furniture', kind: 'piano' },
+        ],
       },
       {
         id: 'ashby',
@@ -268,11 +270,8 @@ export const M01_CASES: CaseDef[] = [
         portrait: './assets/portraits/lord_ashby.webp',
         accent: '#9E7840',
         ringColor: '#F3C969',
-        clue: '«Я из **обеденного зала** видел, как увозили Анри. Так и простоял **у окна** до полуночи.»',
-        constraints: [
-          { type: 'in_room', roomId: 'dining' },
-          { type: 'adjacent_to_window' },
-        ],
+        clue: '«Сидел на **стуле с золотистой обивкой**. Он так скрипел, что к полуночи я уже боялся пошевелиться.»',
+        constraints: [{ type: 'on_furniture', kind: 'chair' }],
       },
       {
         id: 'clara',
@@ -282,7 +281,7 @@ export const M01_CASES: CaseDef[] = [
         accent: '#1F4E46',
         ringColor: '#67D5B5',
         evidenceKind: 'champagne',
-        clue: '«Да это же лента с пакета Неда! Я и нагнуться не успела. Хрустнуло **у самых ног**, пришлось замереть.»',
+        clue: '«Да это же лента с пакета Неда! **Осколки** блестели **совсем рядом**. Я носком туфли отодвинула самый крупный.»',
         constraints: [{ type: 'on_or_adjacent_evidence', kind: 'champagne' }],
       },
       {

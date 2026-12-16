@@ -81,8 +81,11 @@ function explainConstraints(caseDef: CaseDef, suspect: CaseSuspect, cell: CellPo
   const hints: string[] = [];
 
   for (const c of suspect.constraints) {
-    if (c.type === 'on_furniture') hints.push('подходящую мебель');
-    else if (c.type === 'adjacent_to_window') hints.push('клетку у окна');
+    if (c.type === 'on_furniture') {
+      hints.push(c.kind === 'chair' ? 'места со стульями' : 'подходящую мебель');
+    } else if (c.type === 'adjacent_to_furniture') {
+      hints.push(c.kind === 'piano' ? 'места вплотную к роялю' : 'места рядом с мебелью');
+    } else if (c.type === 'adjacent_to_window') hints.push('клетку у окна');
     else if (c.type === 'not_adjacent_to_window') hints.push('место вдали от окна');
     else if (c.type === 'on_or_adjacent_evidence') hints.push('вещдок на полу');
     else if (c.type === 'in_room' || c.type === 'not_in_room') hints.push(`комнату «${room.name}»`);

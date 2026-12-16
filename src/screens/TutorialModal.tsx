@@ -62,8 +62,8 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
               />
             </svg>
             <div>
-              <b>Кресло и диван — можно!</b>
-              <span>Сюда можно посадить персонажа.</span>
+              <b>Куда можно сесть</b>
+              <span>На кресло, диван или стул. «Вплотную» — у любой стороны, не по диагонали.</span>
             </div>
           </div>
 
