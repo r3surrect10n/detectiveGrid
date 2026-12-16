@@ -357,18 +357,13 @@ export function CasePlayScreen({
   };
 
   const handleSmartHint = () => {
-    if (missing.length) {
-      const note = missing[0];
-      setActiveHint({
-        kind: 'deduce_next', suspectId: null, cell: note,
-        title: 'Осмотри предмет на плане',
-        explanation: 'Нажми на подсвеченный предмет. Свидетель уточнит показания. Лупа не потрачена.',
-      });
-      playSound('clue_ping');
-      return;
-    }
-    const hint = computeSmartHint(caseDef, board.placedTokens);
-    if (hint.kind !== 'ready_for_verdict' && hintsLeft <= 0) {
+    const hint = computeSmartHint(
+      caseDef,
+      board.placedTokens,
+      totalEvidenceNotes > 0 ? inspectedEvidence : undefined,
+    );
+    const isFreeHint = hint.kind === 'ready_for_verdict' || hint.kind === 'inspect_clue';
+    if (!isFreeHint && hintsLeft <= 0) {
       setActiveHint({
         kind: 'ready_for_verdict',
         suspectId: null,
@@ -379,12 +374,12 @@ export function CasePlayScreen({
       return;
     }
 
-    if (hint.kind !== 'ready_for_verdict') {
+    if (!isFreeHint) {
       setHintsLeft((h) => Math.max(0, h - 1));
       setHintsUsed((u) => u + 1);
     }
     setActiveHint(hint);
-    if (hint.suspectId) {
+    if (hint.suspectId && hint.kind !== 'inspect_clue') {
       setActiveSlot(hint.suspectId);
       setInspectedId(hint.suspectId);
       setCardOpen(true);

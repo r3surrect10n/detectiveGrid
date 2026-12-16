@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 export type EvidenceKind =
   | 'champagne'
   | 'monocle'
@@ -54,7 +56,8 @@ export function EvidenceSvg({
   glint = false,
 }: EvidenceSvgProps) {
   const scale = size / 100;
-  const uid = `ev-${kind}-${x}-${y}`;
+  const reactId = useId().replace(/:/g, '');
+  const uid = `ev-${kind}-${reactId}`;
   const spriteSrc = DIORAMA_CLUE_SPRITES[kind];
 
   return (

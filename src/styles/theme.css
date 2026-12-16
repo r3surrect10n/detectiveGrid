@@ -987,6 +987,12 @@ body {
   border-right-color: #f0606d;
 }
 
+.side-hint-toast.inspect_clue {
+  background: linear-gradient(180deg, rgba(40, 48, 30, 0.97), rgba(18, 25, 19, 0.98));
+  border-color: #f2cf7c;
+  border-right-color: #f2cf7c;
+}
+
 .hint-badge-title {
   display: inline-flex;
   align-items: center;
@@ -3376,6 +3382,10 @@ body {
   font: bold 22px var(--font-display);
 }
 .verdict-formula div:last-child strong { border-radius: 50%; background: #842536; color: var(--cream); }
+.verdict-formula div:last-child strong.verdict-proof-orb {
+  background: radial-gradient(circle at 35% 30%, #24403f, #112122);
+  border: 2px solid var(--brass-bright);
+}
 details.verdict-clues-reminder { display: block; max-height: none; }
 .reminder-kicker { font-size: 14px; letter-spacing: .03em; cursor: pointer; }
 .reminder-line { display: flex; gap: 8px; margin-top: 9px; font-size: 14px; }

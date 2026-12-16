@@ -42,6 +42,9 @@ export function CaseAccusationModal({
   const [r, c] = position ? position[0].split(',').map(Number) : [];
   const room = caseDef.floorplan.rooms[caseDef.floorplan.roomGrid[r]?.[c]];
   const proof = caseDef.motiveQuestion?.options.find((o) => o.id === selectedMotiveId)?.proof;
+  const formulaClue =
+    caseDef.evidenceNotes?.find((n) => n.followUp.suspectId === accused?.id) ??
+    caseDef.evidenceNotes?.[0];
   return (
     <div className="stamp-overlay" onClick={onClose}>
       <div className="accusation-card" onClick={(e) => e.stopPropagation()}>
@@ -109,7 +112,18 @@ export function CaseAccusationModal({
                 <span>+</span>
                 <div><strong>{String.fromCharCode(65 + c)}{r + 1}</strong>{room.name}</div>
                 <span>+</span>
-                <div><strong>{proof ? '◆' : '?'}</strong>{proof ?? 'Улика'}</div>
+                <div>
+                  <strong className={proof && formulaClue ? 'verdict-proof-orb' : undefined}>
+                    {proof && formulaClue ? (
+                      <svg aria-hidden="true" viewBox="0 0 100 100" width="32" height="32">
+                        <EvidenceSvg kind={formulaClue.kind} x={0} y={0} ring={false} />
+                      </svg>
+                    ) : (
+                      proof ? '◆' : '?'
+                    )}
+                  </strong>
+                  {proof ?? 'Улика'}
+                </div>
               </div>
             )}
             <p className="accusation-sub">{caseDef.motiveQuestion?.prompt}</p>
