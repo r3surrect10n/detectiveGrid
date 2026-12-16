@@ -37,11 +37,13 @@ export interface FloorEvidenceNote {
   kind: EvidenceKind;
   title: string;
   inspectionNote: string;
+  followUp: { suspectId: string; initialClue: string };
 }
 
 export interface MotiveOption {
   id: string;
   label: string;
+  proof: string;
   correct: boolean;
   wrongFeedback: string;
 }
@@ -49,20 +51,6 @@ export interface MotiveOption {
 export interface CaseMotiveQuestion {
   prompt: string;
   options: MotiveOption[];
-}
-
-export interface DetectiveChoiceOption {
-  id: string;
-  title: string;
-  subtitle: string;
-  effectText: string;
-  tag: 'order' | 'cunning';
-}
-
-export interface DetectiveDecision {
-  kicker: string;
-  prompt: string;
-  options: [DetectiveChoiceOption, DetectiveChoiceOption];
 }
 
 export interface CaseDef {
@@ -74,7 +62,6 @@ export interface CaseDef {
   suspects: CaseSuspect[];
   evidenceNotes?: FloorEvidenceNote[];
   motiveQuestion?: CaseMotiveQuestion;
-  decision?: DetectiveDecision;
 }
 
 export interface GridTuning {

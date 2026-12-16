@@ -1,3 +1,4 @@
+import { mirageComplete } from '../content/campaigns/s01-mirage/evidence_board';
 import { M01_CASES } from '../content/campaigns/s01-mirage/m01_cases';
 import { playSound } from '../core/audio';
 import type { SaveData } from '../core/save';
@@ -17,7 +18,9 @@ export function CampaignScreen({
   onSelectCase,
   onOpenBoard,
 }: CampaignScreenProps) {
-  const allSliceSolved = M01_CASES.every((c) => Boolean(save.solvedCases[c.id]));
+  const allSolved = M01_CASES.every((c) => Boolean(save.solvedCases[c.id]));
+
+  const complete = mirageComplete(save);
 
   return (
     <main className="lookdev-shell campaign-shell">
@@ -52,7 +55,7 @@ export function CampaignScreen({
 
       <section className="campaign-list">
         <div className="chapter-header-card">
-          <span className="chapter-kicker">ГЛАВА 1 · ЗАВЯЗКА</span>
+          <span className="chapter-kicker">ГЛАВА 1 · {complete ? 'ЗАВЕРШЕНА' : 'ЗАВЯЗКА'}</span>
           <h2 className="chapter-title">Убийства в отеле «Мираж»</h2>
           <button
             type="button"
@@ -62,13 +65,12 @@ export function CampaignScreen({
               onPlayIntro();
             }}
           >
-            ▶ Пересмотреть комикс-вступление (CS01)
+            ▶ Вступление
           </button>
         </div>
 
         {M01_CASES.map((c, idx) => {
           const solved = save.solvedCases[c.id];
-          const choice = save.storyChoices[c.id];
           const isInProgress = save.activeCaseProgress?.caseId === c.id;
           return (
             <button
@@ -86,11 +88,6 @@ export function CampaignScreen({
                     {c.floorplan.size}×{c.floorplan.size}
                   </span>
                   {isInProgress && <span className="case-progress-pill">В процессе</span>}
-                  {choice && (
-                    <span className={`case-choice-pill ${choice.tag}`}>
-                      {choice.tag === 'order' ? 'По закону' : 'Хитрость'}
-                    </span>
-                  )}
                 </div>
                 <div className="case-row-title">{c.title}</div>
                 <div className="case-row-sub">
@@ -113,12 +110,13 @@ export function CampaignScreen({
           );
         })}
 
-        {allSliceSolved && (
+        {allSolved && (
           <div className="slice-complete-banner">
-            <div className="ev-breakthrough-tag">ДЕЛА ВЕРТИКАЛЬНОГО СРЕЗА РАСКРЫТЫ!</div>
+            <div className="ev-breakthrough-tag">{complete ? 'ГЛАВА 1 · ДЕЛО ЗАКРЫТО' : 'ЧЕТЫРЕ ДЕЛА РАСКРЫТЫ'}</div>
             <p>
-              Отличная работа, детектив! На <b>Доске улик</b> уже приколоты обе зацепки — соедини
-              их алой нитью, чтобы выйти на след «Дирижёра».
+              {complete
+                ? 'В архиве Блэквелла хранится последнее письмо из «Миража».'
+                : 'Кто свёл этих людей в отеле? Найди три связи между четырьмя уликами на доске.'}
             </p>
             <button
               type="button"
@@ -128,7 +126,7 @@ export function CampaignScreen({
                 onOpenBoard();
               }}
             >
-              Открыть Доску улик →
+              {complete ? 'К финалу главы →' : 'Открыть доску улик →'}
             </button>
           </div>
         )}

@@ -17,6 +17,7 @@ import {
   undoBoard,
 } from '../systems/grid/gridState';
 import type { CaseDef, EverydayDifficulty, FloorEvidenceNote } from '../systems/grid/types';
+import { investigationState } from '../systems/story/investigation';
 import { computeSmartHint, type SmartHint } from '../systems/solver/smartHint';
 import {
   evaluateAccusation,
@@ -208,7 +209,8 @@ export function CasePlayScreen({
   }, [caseDef.evidenceNotes]);
 
   const totalEvidenceNotes = caseDef.evidenceNotes?.length ?? 0;
-  const inspectedEvidenceCount = Object.values(inspectedEvidence).filter(Boolean).length;
+  const { testimony, missing, count: inspectedEvidenceCount } = investigationState(caseDef, inspectedEvidence);
+  const witness = openEvidenceNote && suspectsById[openEvidenceNote.followUp.suspectId];
 
   const livingSuspects = useMemo(
     () => caseDef.suspects.filter((s) => !s.isVictim),
@@ -239,6 +241,7 @@ export function CasePlayScreen({
     return Object.keys(map).length > 0 ? map : undefined;
   }, [activeHint, highlightedEvidenceKey]);
 
+  const hintBelow = activeHint?.cell && activeHint.cell.r < caseDef.floorplan.size / 2;
   const placedCount = Object.keys(board.placedTokens).length;
   const totalSuspects = caseDef.suspects.length;
   const allPlaced = placedCount === totalSuspects;
@@ -309,8 +312,16 @@ export function CasePlayScreen({
 
   const resetCase = () => {
     setBoard(createBoardState());
+    setActiveSlot('x');
+    setCardOpen(false);
+    setHighlightedEvidenceKey(null);
     setCheckedClues({});
     setInspectedEvidence({});
+    setHintsLeft(defaultVerdictTuning.maxSmartHintsPerCase);
+    setHintsUsed(0);
+    setWrongVerdicts(0);
+    startTimeRef.current = Date.now();
+    setElapsedSec(0);
     setActiveHint(null);
     setShowAccusation(false);
     setVerdictStep('killer');
@@ -330,6 +341,16 @@ export function CasePlayScreen({
   };
 
   const handleSmartHint = () => {
+    if (missing.length) {
+      const note = missing[0];
+      setActiveHint({
+        kind: 'deduce_next', suspectId: null, cell: note,
+        title: 'Осмотри предмет на плане',
+        explanation: 'Нажми на подсвеченный предмет. Свидетель уточнит показания. Лупа не потрачена.',
+      });
+      playSound('clue_ping');
+      return;
+    }
     const hint = computeSmartHint(caseDef, board.placedTokens);
     if (hint.kind !== 'ready_for_verdict' && hintsLeft <= 0) {
       setActiveHint({
@@ -363,8 +384,9 @@ export function CasePlayScreen({
 
     // First tap on an uninspected floor evidence prop opens its forensic inspection card!
     const evNote = evidenceNotesByKey[key];
-    if (evNote && !inspectedEvidence[key] && !board.placedTokens[key] && button !== 2) {
+    if (evNote && !inspectedEvidence[key] && button !== 2) {
       setInspectedEvidence((prev) => ({ ...prev, [key]: true }));
+      setCheckedClues((prev) => ({ ...prev, [evNote.followUp.suspectId]: false }));
       setOpenEvidenceNote(evNote);
       playSound('clue_ping');
       platform.haptic('medium');
@@ -412,6 +434,11 @@ export function CasePlayScreen({
 
   const handleOpenVerdict = () => {
     playSound('select');
+    if (missing.length) {
+      setDossierTab('evidence');
+      setShowBriefing(true);
+      return;
+    }
     if (!allPlaced) {
       setVerdictEval(evaluateAccusation(caseDef, board.placedTokens, '', hintsUsed, wrongVerdicts));
       return;
@@ -497,6 +524,10 @@ export function CasePlayScreen({
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
 
+      if (verdictEval) {
+        if (e.code === 'Escape' && !verdictEval.ok) setVerdictEval(null);
+        return;
+      }
       if (e.code === 'Escape') {
         if (openEvidenceNote || showAccusation || showBriefing || activeHint || cardOpen) {
           setOpenEvidenceNote(null);
@@ -623,7 +654,7 @@ export function CasePlayScreen({
           <div className="board-with-evidence-row">
             <section className="floorplan-stage">
               {activeHint && (
-                <aside className={`side-hint-toast ${activeHint.kind}`} role="status">
+                <aside className={`side-hint-toast ${activeHint.kind} ${hintBelow ? 'hint-below' : ''}`} role="status">
                   <div className="smart-hint-head">
                     <span className="hint-badge-title">
                       <svg
@@ -887,7 +918,7 @@ export function CasePlayScreen({
                   )}
                 </div>
                 <p className={`witness-quote ${checkedClues[inspectedSuspect.id] ? 'done' : ''}`}>
-                  {renderNarrativeClue(inspectedSuspect.clue, shouldHighlightClues)}
+                  {renderNarrativeClue(testimony[inspectedSuspect.id], shouldHighlightClues)}
                 </p>
               </div>
             </div>
@@ -961,7 +992,7 @@ export function CasePlayScreen({
 
             <button
               type="button"
-              className={`seal-btn bar-slot-verdict ${allPlaced ? 'ready' : ''}`}
+              className={`seal-btn bar-slot-verdict ${allPlaced && !missing.length ? 'ready' : ''}`}
               onClick={handleOpenVerdict}
             >
               ВЕРДИКТ
@@ -1033,15 +1064,29 @@ export function CasePlayScreen({
             </div>
             <h2 className="briefing-title">{openEvidenceNote.title}</h2>
             <p className="forensic-note">{renderNarrativeClue(openEvidenceNote.inspectionNote)}</p>
+            {witness && (
+              <div className="follow-up">
+                <img src={witness.portrait} alt="" />
+                <div>
+                  <b>{witness.name} · уточнение</b>
+                  <p>{renderNarrativeClue(witness.clue, shouldHighlightClues)}</p>
+                </div>
+              </div>
+            )}
             <button
               type="button"
               className="briefing-start-btn"
               onClick={() => {
                 setOpenEvidenceNote(null);
+                if (witness) {
+                  setActiveSlot(witness.id);
+                  setInspectedId(witness.id);
+                  setCardOpen(true);
+                }
                 playSound('select');
               }}
             >
-              Записать в блокнот дела ✓
+              {witness ? `К плану · ${witness.name} →` : 'К плану →'}
             </button>
           </div>
         </div>
@@ -1054,6 +1099,8 @@ export function CasePlayScreen({
           mode={mode}
           dossierTab={dossierTab}
           inspectedEvidence={inspectedEvidence}
+          testimony={testimony}
+          inspectedEvidenceCount={inspectedEvidenceCount}
           checkedClues={checkedClues}
           placedCount={placedCount}
           shouldHighlightClues={shouldHighlightClues}
@@ -1079,6 +1126,7 @@ export function CasePlayScreen({
         <CaseAccusationModal
           caseDef={caseDef}
           livingSuspects={livingSuspects}
+          placedTokens={board.placedTokens}
           verdictStep={verdictStep}
           selectedAccused={selectedAccused}
           selectedMotiveId={selectedMotiveId}
@@ -1088,7 +1136,10 @@ export function CasePlayScreen({
             setSelectedMotiveId(id);
             setMotiveError(null);
           }}
-          onBackToKiller={() => setVerdictStep('killer')}
+          onBackToKiller={() => {
+            setVerdictStep('killer');
+            setSelectedMotiveId(null);
+          }}
           onProceedFromKiller={handleProceedFromKiller}
           onSubmitFinal={handleSubmitFinalVerdict}
           onClose={() => setShowAccusation(false)}
@@ -1121,7 +1172,9 @@ export function CasePlayScreen({
           onNextCase={onNextCase}
           onPlayAnotherOrdinary={onPlayAnotherOrdinary}
           onOpenBoard={onOpenBoard}
-          onCloseOutcome={() => setVerdictEval(null)}
+          onCloseOutcome={() => {
+            if (!verdictEval.ok) setVerdictEval(null);
+          }}
           onExitToMenu={onExitToMenu}
         />
       )}

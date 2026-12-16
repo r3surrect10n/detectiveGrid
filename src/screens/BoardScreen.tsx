@@ -1,4 +1,5 @@
-import { SEASON1_CH1_BOARD } from '../content/campaigns/s01-mirage/evidence_board';
+import { useState } from 'react';
+import { mirageComplete, SEASON1_CH1_BOARD } from '../content/campaigns/s01-mirage/evidence_board';
 import { playSound } from '../core/audio';
 import type { SaveData } from '../core/save';
 import { EvidenceBoard } from '../view/EvidenceBoard';
@@ -10,12 +11,9 @@ interface BoardScreenProps {
   onLinkFound: (linkId: string) => void;
 }
 
-export function BoardScreen({
-  save,
-  onBack,
-  onOpenCampaign,
-  onLinkFound,
-}: BoardScreenProps) {
+export function BoardScreen({ save, onBack, onOpenCampaign, onLinkFound }: BoardScreenProps) {
+  const complete = mirageComplete(save);
+  const [reading, setReading] = useState(complete);
   const unlockedSet = new Set(save.unlockedEvidenceIds);
   const foundSet = new Set(save.foundBoardLinks);
 
@@ -50,12 +48,57 @@ export function BoardScreen({
         </button>
       </header>
 
-      <EvidenceBoard
-        spec={SEASON1_CH1_BOARD}
-        unlockedIds={unlockedSet}
-        foundLinks={foundSet}
-        onLinkFound={onLinkFound}
-      />
+      {reading && complete ? (
+        <section className="mirage-ending">
+          <div className="chapter-kicker">ГЛАВА 1 · РАССЛЕДОВАНИЕ ЗАВЕРШЕНО</div>
+          <h2>Последняя подпись</h2>
+          <p>
+            Гроувз поднёс обгоревший патент к лампе. Под печатью консорциума проступили четыре
+            подписи. И все четверо погибли этой ночью. Инспектор обвёл пятое имя.
+          </p>
+          <p>— Марта Вэнс. Архитектор. Вот у кого они украли «Мираж».</p>
+          <p>К билету был приклеен крохотный конверт. Я сломал печать.</p>
+          <blockquote>
+            «Вы нашли всех четверых, мистер Блэквелл. Теперь найдите того, кто разослал им
+            приглашения. Начните с пассажира напротив вас».
+            <cite>Дирижёр</cite>
+          </blockquote>
+          <div className="express-ticket">
+            <div>
+              <small>СЛЕДУЮЩАЯ ГЛАВА</small>
+              <b>Ночной экспресс</b>
+            </div>
+            <strong>23:00</strong>
+          </div>
+          <button type="button" className="briefing-start-btn" onClick={onBack}>
+            В главное меню
+          </button>
+          <button type="button" className="mini-btn" onClick={() => setReading(false)}>
+            К доске улик
+          </button>
+        </section>
+      ) : (
+        <>
+          <EvidenceBoard
+            spec={SEASON1_CH1_BOARD}
+            unlockedIds={unlockedSet}
+            foundLinks={foundSet}
+            onLinkFound={onLinkFound}
+          />
+          {complete && (
+            <button
+              type="button"
+              className="briefing-start-btn chapter-letter"
+              onClick={() => {
+                playSound('verdict');
+                setReading(true);
+              }}
+            >
+              Вскрыть конверт «Дирижёра» →
+            </button>
+          )}
+        </>
+      )}
     </main>
   );
 }

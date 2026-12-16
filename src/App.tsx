@@ -199,7 +199,7 @@ export function App() {
       }
     }
 
-    if (!save.introSeen) {
+    if (!save.introSeen && !M01_CASES.some((c) => save.solvedCases[c.id])) {
       setScreen({ kind: 'comic', nextCaseIdx: 0 });
       return;
     }
@@ -208,7 +208,7 @@ export function App() {
     if (nextUnsolved >= 0) {
       setScreen({ kind: 'play_campaign', caseIdx: nextUnsolved });
     } else {
-      setScreen({ kind: 'campaign' });
+      setScreen({ kind: 'board' });
     }
   };
 
@@ -285,6 +285,7 @@ export function App() {
 
   if (screen.kind === 'play_campaign') {
     const caseDef = M01_CASES[screen.caseIdx];
+    const nextIdx = M01_CASES.findIndex((c, i) => i !== screen.caseIdx && !save.solvedCases[c.id]);
     const unlockedNode = SEASON1_CH1_BOARD.nodes.find((n) => n.caseId === caseDef.id);
     return (
       <>
@@ -295,15 +296,15 @@ export function App() {
           initialProgress={save.activeCaseProgress}
           settings={save.settings}
           platform={platform}
-          hasNextCampaignCase={screen.caseIdx + 1 < M01_CASES.length}
-          unlockedClueNote={unlockedNode?.title ?? null}
+          hasNextCampaignCase={nextIdx >= 0}
+          unlockedClueNote={unlockedNode ? `${unlockedNode.title}. ${unlockedNode.caption}` : null}
           onOpenTutorial={() => setShowTutorial(true)}
           onChangeSettings={handleSettingsChange}
           onProgressChange={handleProgressChange}
           onCaseSolved={({ stars, moves }) => {
             setSave((prev) => recordCampaignCaseSolved(prev, caseDef.id, stars, moves));
           }}
-          onNextCase={() => setScreen({ kind: 'play_campaign', caseIdx: screen.caseIdx + 1 })}
+          onNextCase={() => enterCampaignCase(nextIdx)}
           onOpenBoard={() => setScreen({ kind: 'board' })}
           onExitToMenu={() => setScreen({ kind: 'menu' })}
         />

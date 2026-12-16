@@ -3,11 +3,13 @@ import type { PlatformBridge } from '../platform/bridge';
 import type { CaseDef, CaseSuspect } from '../systems/grid/types';
 import { splitSymmetricalRows, type VerdictEvaluation } from '../systems/verdict/verdict';
 import type { SuspectView } from '../view/FloorplanView';
+import { EvidenceSvg } from '../view/EvidenceSvg';
 import { renderNarrativeClue } from './clueText';
 
 interface AccusationModalProps {
   caseDef: CaseDef;
   livingSuspects: CaseSuspect[];
+  placedTokens: Record<string, string>;
   verdictStep: 'killer' | 'motive';
   selectedAccused: string | null;
   selectedMotiveId: string | null;
@@ -23,6 +25,7 @@ interface AccusationModalProps {
 export function CaseAccusationModal({
   caseDef,
   livingSuspects,
+  placedTokens,
   verdictStep,
   selectedAccused,
   selectedMotiveId,
@@ -34,6 +37,11 @@ export function CaseAccusationModal({
   onSubmitFinal,
   onClose,
 }: AccusationModalProps) {
+  const accused = livingSuspects.find((s) => s.id === selectedAccused);
+  const position = Object.entries(placedTokens).find(([, id]) => id === selectedAccused);
+  const [r, c] = position ? position[0].split(',').map(Number) : [];
+  const room = caseDef.floorplan.rooms[caseDef.floorplan.roomGrid[r]?.[c]];
+  const proof = caseDef.motiveQuestion?.options.find((o) => o.id === selectedMotiveId)?.proof;
   return (
     <div className="stamp-overlay" onClick={onClose}>
       <div className="accusation-card" onClick={(e) => e.stopPropagation()}>
@@ -44,7 +52,7 @@ export function CaseAccusationModal({
             </div>
             <h2 className="briefing-title">Кто убийца?</h2>
             <p className="accusation-sub">
-              Вспомни свой план: виновник остался в одной комнате с жертвой наедине. Выбери его:
+              Кто из них остался наедине с жертвой в одной комнате?
             </p>
             <div className="accusation-rows">
               {splitSymmetricalRows(livingSuspects).map((row, rowIdx) => (
@@ -88,33 +96,45 @@ export function CaseAccusationModal({
                 disabled={!selectedAccused}
                 onClick={onProceedFromKiller}
               >
-                {caseDef.motiveQuestion ? 'ДАЛЕЕ: УЛИКА И МОТИВ →' : 'ОБВИНИТЬ'}
+                {caseDef.motiveQuestion ? 'К доказательствам →' : 'ОБВИНИТЬ'}
               </button>
             </div>
           </>
         ) : (
           <>
             <div className="briefing-kicker">ВЕРДИКТ · ШАГ 2 ИЗ 2</div>
-            <h2 className="briefing-title">Докажи обвинение</h2>
+            {accused && room && (
+              <div className="verdict-formula" aria-live="polite">
+                <div><img src={accused.portrait} alt="" />{accused.name}</div>
+                <span>+</span>
+                <div><strong>{String.fromCharCode(65 + c)}{r + 1}</strong>{room.name}</div>
+                <span>+</span>
+                <div><strong>{proof ? '◆' : '?'}</strong>{proof ?? 'Улика'}</div>
+              </div>
+            )}
             <p className="accusation-sub">{caseDef.motiveQuestion?.prompt}</p>
             {caseDef.evidenceNotes && caseDef.evidenceNotes.length > 0 && (
-              <div className="verdict-clues-reminder">
-                <div className="reminder-kicker">УЛИКИ С МЕСТА ПРЕСТУПЛЕНИЯ:</div>
+              <details className="verdict-clues-reminder">
+                <summary className="reminder-kicker">Осмотренные улики · {caseDef.evidenceNotes.length}</summary>
                 {caseDef.evidenceNotes.map((note) => {
                   const k = `${note.r},${note.c}`;
                   return (
                     <div key={k} className="reminder-line">
-                      <b>{note.title}:</b> {renderNarrativeClue(note.inspectionNote, true)}
+                      <svg aria-hidden="true" viewBox="0 0 100 100" width="36" height="36">
+                        <EvidenceSvg kind={note.kind} x={0} y={0} ring={false} />
+                      </svg>
+                      <span><b>{note.title}</b> {renderNarrativeClue(note.inspectionNote, true)}</span>
                     </div>
                   );
                 })}
-              </div>
+              </details>
             )}
             <div className="motive-options">
               {caseDef.motiveQuestion?.options.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={selectedMotiveId === opt.id}
                   className={`motive-opt-btn ${selectedMotiveId === opt.id ? 'picked' : ''}`}
                   onClick={() => {
                     onSelectMotive(opt.id);
@@ -193,7 +213,7 @@ export function CaseVerdictOutcomeModal({
     <div className="stamp-overlay" onClick={onCloseOutcome}>
       <div className="stamp-box" onClick={(e) => e.stopPropagation()}>
         <div className={`stamp-ring ${verdictEval.ok ? 'win slam' : 'retry'}`}>
-          {verdictEval.ok ? 'ВИНОВЕН · ДЕЛО ЗАКРЫТО' : 'ОШИБКА ВЕРДИКТА'}
+          {verdictEval.ok ? 'ДЕЛО ЗАКРЫТО' : 'ОШИБКА ВЕРДИКТА'}
         </div>
 
         {verdictEval.ok && verdictEval.killerId && (
@@ -221,7 +241,7 @@ export function CaseVerdictOutcomeModal({
             )}
             {unlockedClueNote && (
               <div className="unlock-reward-pill">
-                На Доске улик открыто: {unlockedClueNote}
+                <b>На доске улик</b> {unlockedClueNote}
               </div>
             )}
             <div className="verdict-stats">

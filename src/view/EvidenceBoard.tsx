@@ -65,7 +65,7 @@ export function EvidenceBoard({
 
   const nodesById = Object.fromEntries(spec.nodes.map((n) => [n.id, n]));
   const totalLinks = spec.links.length;
-  const solvedCount = foundLinks.size;
+  const solvedCount = spec.links.filter((link) => foundLinks.has(link.id)).length;
 
   const handleNodeTap = (node: EvidenceNode) => {
     if (!unlockedIds.has(node.id)) {
@@ -135,20 +135,22 @@ export function EvidenceBoard({
               <g key={link.id}>
                 <line
                   x1={a.x}
-                  y1={a.y - 12}
+                  y1={a.y}
                   x2={b.x}
-                  y2={b.y - 12}
+                  y2={b.y}
                   stroke="#0B1314"
-                  strokeWidth="1.6"
+                  vectorEffect="non-scaling-stroke"
+                  strokeWidth="5"
                   opacity="0.55"
                 />
                 <line
                   x1={a.x}
-                  y1={a.y - 12}
+                  y1={a.y}
                   x2={b.x}
-                  y2={b.y - 12}
+                  y2={b.y}
                   stroke="#C8323F"
-                  strokeWidth="1.15"
+                  vectorEffect="non-scaling-stroke"
+                  strokeWidth="3"
                   strokeLinecap="round"
                   className="crimson-thread"
                 />
@@ -164,13 +166,14 @@ export function EvidenceBoard({
             <button
               key={node.id}
               type="button"
-              className={`ev-pin-card ${unlocked ? 'unlocked' : 'locked'} ${
+              className={`ev-pin-card ${node.y < 50 ? 'pin-bottom' : ''} ${unlocked ? 'unlocked' : 'locked'} ${
                 isSelected ? 'selected' : ''
               }`}
               style={{
                 left: `${node.x}%`,
                 top: `${node.y}%`,
-                transform: `translate(-50%, -50%) rotate(${node.tiltDeg}deg)`,
+                transformOrigin: node.y < 50 ? '50% 100%' : '50% 0',
+                transform: `translate(-50%, ${node.y < 50 ? '-100%' : '0'}) rotate(${node.tiltDeg}deg)`,
               }}
               onClick={() => handleNodeTap(node)}
             >
@@ -206,17 +209,7 @@ export function EvidenceBoard({
         })}
       </div>
 
-      <div className={`ev-feedback-box ${feedback.kind}`}>{feedback.text}</div>
-
-      {solvedCount === totalLinks && (
-        <div className="ev-breakthrough">
-          <div className="ev-breakthrough-tag">ПРОРЫВ ГЛАВЫ 1</div>
-          <p>
-            Все нити сходятся к инициалам <b>М.В.</b> — архитектору «Миража». Следующий акт в{' '}
-            <b>Главе 2: «Ночной экспресс»</b>!
-          </p>
-        </div>
-      )}
+      <div className={`ev-feedback-box ${feedback.kind}`} role="status">{feedback.text}</div>
     </section>
   );
 }

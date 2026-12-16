@@ -1,5 +1,5 @@
 import { M01_CASES } from '../content/campaigns/s01-mirage/m01_cases';
-import { SEASON1_CH1_BOARD } from '../content/campaigns/s01-mirage/evidence_board';
+import { mirageComplete, SEASON1_CH1_BOARD } from '../content/campaigns/s01-mirage/evidence_board';
 import { playSound, soundEngine } from '../core/audio';
 import { getDetectiveRank, getTotalStars, type SaveData } from '../core/save';
 
@@ -34,6 +34,7 @@ export function MainMenuScreen({
   const rank = getDetectiveRank(totalStars);
   const solvedCount = M01_CASES.filter((c) => Boolean(save.solvedCases[c.id])).length;
   const totalOrdinarySolved = Object.values(save.ordinarySolvedByTier).reduce((a, b) => a + b, 0);
+  const complete = mirageComplete(save);
   const hasProgress = save.introSeen || solvedCount > 0 || Boolean(save.activeCaseProgress);
   const hasNewLinkHint =
     save.unlockedEvidenceIds.length >= 2 && save.foundBoardLinks.length === 0;
@@ -81,6 +82,8 @@ export function MainMenuScreen({
         >
           {save.activeCaseProgress
             ? 'Продолжить дело →'
+            : solvedCount === M01_CASES.length
+              ? complete ? 'Перечитать финал →' : 'Завершить главу →'
             : hasProgress
               ? 'Продолжить Сезон 1 →'
               : 'Начать расследование →'}
@@ -98,7 +101,7 @@ export function MainMenuScreen({
             <span className="menu-card-title">Гранд-Отель «Мираж»</span>
           </div>
           <span className="menu-card-badge">
-            {solvedCount}/{M01_CASES.length} дел
+            {complete ? 'Глава 1 ✓' : `${solvedCount}/${M01_CASES.length} дел`}
           </span>
         </button>
 

@@ -8,6 +8,8 @@ interface CaseDossierModalProps {
   mode: 'campaign' | 'daily' | 'ordinary';
   dossierTab: 'story' | 'clues' | 'evidence';
   inspectedEvidence: Record<string, boolean>;
+  testimony: Record<string, string>;
+  inspectedEvidenceCount: number;
   checkedClues: Record<string, boolean>;
   placedCount: number;
   shouldHighlightClues: boolean;
@@ -24,6 +26,8 @@ export function CaseDossierModal({
   mode,
   dossierTab,
   inspectedEvidence,
+  testimony,
+  inspectedEvidenceCount,
   checkedClues,
   placedCount,
   shouldHighlightClues,
@@ -35,7 +39,6 @@ export function CaseDossierModal({
   onClose,
 }: CaseDossierModalProps) {
   const totalEvidenceNotes = caseDef.evidenceNotes?.length ?? 0;
-  const inspectedEvidenceCount = Object.values(inspectedEvidence).filter(Boolean).length;
   const totalSuspects = caseDef.suspects.length;
 
   const kickerLabel =
@@ -81,6 +84,12 @@ export function CaseDossierModal({
 
         {dossierTab === 'evidence' && (
           <div className="dossier-clues-list">
+            {inspectedEvidenceCount < totalEvidenceNotes && (
+              <div className="investigation-tip">
+                До вердикта осмотри все предметы на плане. Они откроют новые показания.
+                Если предмет трудно найти, нажми «Лупа».
+              </div>
+            )}
             {(caseDef.evidenceNotes ?? []).map((note) => {
               const key = `${note.r},${note.c}`;
               const seen = Boolean(inspectedEvidence[key]);
@@ -126,7 +135,7 @@ export function CaseDossierModal({
                     <span>
                       {seen
                         ? renderNarrativeClue(note.inspectionNote)
-                        : 'Найди предмет на полу плана и нажми на него, чтобы осмотреть'}
+                        : 'Вернуться на план и найти предмет'}
                     </span>
                   </div>
                 </button>
@@ -156,7 +165,7 @@ export function CaseDossierModal({
                       [{s.initial}] {s.name}
                       {s.isVictim ? ' (ЖЕРТВА)' : ''}:
                     </b>{' '}
-                    {renderNarrativeClue(s.clue, shouldHighlightClues)}
+                    {renderNarrativeClue(testimony[s.id], shouldHighlightClues)}
                   </div>
                 </div>
               );
@@ -173,7 +182,7 @@ export function CaseDossierModal({
             playSound('select');
           }}
         >
-          {moves > 0 ? 'Вернуться к плану' : 'Начать расследование →'}
+          {moves > 0 || dossierTab !== 'story' || inspectedEvidenceCount > 0 ? 'Вернуться к плану' : 'Начать расследование →'}
         </button>
       </div>
     </div>

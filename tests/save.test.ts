@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { mirageComplete, SEASON1_CH1_BOARD } from '../src/content/campaigns/s01-mirage/evidence_board';
+import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
+import { getBlockedCells } from '../src/systems/grid/caseVerify';
+import { investigationState } from '../src/systems/story/investigation';
 import {
   createDefaultSave,
   getDetectiveRank,
@@ -11,6 +15,41 @@ import {
 } from '../src/core/save';
 
 describe('SaveData schema & progression', () => {
+  it('restores only the testimony unlocked by reachable floor evidence', () => {
+    for (const c of M01_CASES) {
+      const inspected: Record<string, boolean> = { '99,99': true };
+      for (const note of c.evidenceNotes!) {
+        const key = `${note.r},${note.c}`;
+        expect(getBlockedCells(c).has(key)).toBe(false);
+        expect(c.floorplan.evidence).toContainEqual(expect.objectContaining({
+          r: note.r, c: note.c, kind: note.kind,
+        }));
+        const { suspectId, initialClue } = note.followUp;
+        const before = investigationState(c, inspected);
+        expect(before.testimony[suspectId]).toBe(initialClue);
+        expect(before.missing).toContain(note);
+        inspected[key] = true;
+        const after = investigationState(c, inspected);
+        expect(after.testimony[suspectId]).toBe(c.suspects.find((s) => s.id === suspectId)?.clue);
+        expect(after.count).toBe(before.count + 1);
+      }
+      expect(investigationState(c, inspected).missing).toHaveLength(0);
+      expect(c.motiveQuestion?.options.filter((o) => o.correct)).toHaveLength(1);
+    }
+  });
+
+  it('requires all four solved cases and each real thread to restore the chapter ending', () => {
+    let save = createDefaultSave();
+    for (const c of M01_CASES) save = recordCampaignCaseSolved(save, c.id, 3, 10);
+    const links = SEASON1_CH1_BOARD.links.map((link) => link.id);
+    save.foundBoardLinks = [links[0], links[0], 'obsolete'];
+    expect(mirageComplete(save)).toBe(false);
+    save.foundBoardLinks = links;
+    expect(mirageComplete(parseSaveData(JSON.stringify(save)))).toBe(true);
+    delete save.solvedCases[M01_CASES[1].id];
+    expect(mirageComplete(save)).toBe(false);
+  });
+
   it('round-trips valid save JSON and handles corrupt data gracefully', () => {
     const def = createDefaultSave();
     expect(def.schemaVersion).toBe(SAVE_SCHEMA_VERSION);
