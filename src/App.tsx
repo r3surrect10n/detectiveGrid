@@ -1,7 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { SEASON1_CUTSCENES } from './content/campaigns/s01-mirage/cutscenes';
-import { SEASON1_CH1_BOARD } from './content/campaigns/s01-mirage/evidence_board';
+import { SEASON1_CH1_BOARD, SEASON1_CH2_BOARD } from './content/campaigns/s01-mirage/evidence_board';
 import { M01_CASES } from './content/campaigns/s01-mirage/m01_cases';
+import { EXPRESS_CASES } from './content/campaigns/s01-mirage/s02_express_cases';
 import { soundEngine } from './core/audio';
 import { parseDebugArgs } from './core/debugArgs';
 import {
@@ -53,11 +54,14 @@ const AvatarBuilderGym = lazy(() =>
   import('./gyms/AvatarBuilderGym').then((m) => ({ default: m.AvatarBuilderGym })),
 );
 
+const SEASON1_CASES = [...M01_CASES, ...EXPRESS_CASES];
+const ALL_BOARD_NODES = [...SEASON1_CH1_BOARD.nodes, ...SEASON1_CH2_BOARD.nodes];
+
 type ScreenState =
   | { kind: 'menu' }
-  | { kind: 'comic'; nextCaseIdx: number | null }
-  | { kind: 'campaign' }
-  | { kind: 'board' }
+  | { kind: 'comic'; cutsceneId: 'CS01' | 'CS02'; nextCaseIdx: number | null }
+  | { kind: 'campaign'; chapter?: 1 | 2 }
+  | { kind: 'board'; chapter?: 1 | 2 }
   | { kind: 'ordinary' }
   | { kind: 'daily' }
   | { kind: 'play_campaign'; caseIdx: number }
@@ -77,13 +81,18 @@ export function App() {
   const [save, setSave] = useState<SaveData>(() => loadSave());
   const [screen, setScreen] = useState<ScreenState>(() => {
     if (args.state === 'campaign') return { kind: 'campaign' };
+    if (args.state === 'ch2') return { kind: 'campaign', chapter: 2 };
     if (args.state === 'board') return { kind: 'board' };
+    if (args.state === 'board2') return { kind: 'board', chapter: 2 };
     if (args.state === 'ordinary') return { kind: 'ordinary' };
     if (args.state === 'daily') return { kind: 'daily' };
-    if (args.state === 'comic') return { kind: 'comic', nextCaseIdx: 0 };
+    if (args.state === 'comic') return { kind: 'comic', cutsceneId: 'CS01', nextCaseIdx: 0 };
+    if (args.state === 'cs02') return { kind: 'comic', cutsceneId: 'CS02', nextCaseIdx: 4 };
     if (args.state === 'play') return { kind: 'play_campaign', caseIdx: 0 };
     if (args.state === 'case3') return { kind: 'play_campaign', caseIdx: 2 };
     if (args.state === 'case4') return { kind: 'play_campaign', caseIdx: 3 };
+    if (args.state === 'case5') return { kind: 'play_campaign', caseIdx: 4 };
+    if (args.state === 'case7') return { kind: 'play_campaign', caseIdx: 6 };
     return { kind: 'menu' };
   });
   const [showSettings, setShowSettings] = useState(false);
@@ -202,23 +211,23 @@ export function App() {
         setScreen({ kind: 'play_ordinary', daily: resumedOrd, difficulty: diff });
         return;
       }
-      const idx = M01_CASES.findIndex((c) => c.id === save.activeCaseProgress?.caseId);
+      const idx = SEASON1_CASES.findIndex((c) => c.id === save.activeCaseProgress?.caseId);
       if (idx >= 0) {
         setScreen({ kind: 'play_campaign', caseIdx: idx });
         return;
       }
     }
 
-    if (!save.introSeen && !M01_CASES.some((c) => save.solvedCases[c.id])) {
-      setScreen({ kind: 'comic', nextCaseIdx: 0 });
+    if (!save.introSeen && !SEASON1_CASES.some((c) => save.solvedCases[c.id])) {
+      setScreen({ kind: 'comic', cutsceneId: 'CS01', nextCaseIdx: 0 });
       return;
     }
 
-    const nextUnsolved = M01_CASES.findIndex((c) => !save.solvedCases[c.id]);
+    const nextUnsolved = SEASON1_CASES.findIndex((c) => !save.solvedCases[c.id]);
     if (nextUnsolved >= 0) {
       setScreen({ kind: 'play_campaign', caseIdx: nextUnsolved });
     } else {
-      setScreen({ kind: 'board' });
+      setScreen({ kind: 'board', chapter: 2 });
     }
   };
 
@@ -230,17 +239,20 @@ export function App() {
   };
 
   if (screen.kind === 'comic') {
+    const targetChapter: 1 | 2 = screen.cutsceneId === 'CS02' ? 2 : 1;
     return (
       <main className="lookdev-shell">
         <div className="deco-corners" aria-hidden="true" />
         <ComicCutscene
-          cutscene={SEASON1_CUTSCENES.CS01}
+          cutscene={SEASON1_CUTSCENES[screen.cutsceneId]}
           onFinish={() => {
-            setSave((prev) => ({ ...prev, introSeen: true }));
+            if (screen.cutsceneId === 'CS01') {
+              setSave((prev) => ({ ...prev, introSeen: true }));
+            }
             if (screen.nextCaseIdx !== null) {
               enterCampaignCase(screen.nextCaseIdx);
             } else {
-              setScreen({ kind: 'campaign' });
+              setScreen({ kind: 'campaign', chapter: targetChapter });
             }
           }}
         />
@@ -252,10 +264,11 @@ export function App() {
     return (
       <CampaignScreen
         save={save}
+        initialChapter={screen.chapter}
         onBack={() => setScreen({ kind: 'menu' })}
-        onPlayIntro={() => setScreen({ kind: 'comic', nextCaseIdx: null })}
+        onPlayIntro={(cutsceneId) => setScreen({ kind: 'comic', cutsceneId, nextCaseIdx: null })}
         onSelectCase={enterCampaignCase}
-        onOpenBoard={() => setScreen({ kind: 'board' })}
+        onOpenBoard={(chapter) => setScreen({ kind: 'board', chapter })}
       />
     );
   }
@@ -264,8 +277,10 @@ export function App() {
     return (
       <BoardScreen
         save={save}
+        initialChapter={screen.chapter}
         onBack={() => setScreen({ kind: 'menu' })}
-        onOpenCampaign={() => setScreen({ kind: 'campaign' })}
+        onOpenCampaign={(chapter) => setScreen({ kind: 'campaign', chapter })}
+        onStartChapter2={() => setScreen({ kind: 'comic', cutsceneId: 'CS02', nextCaseIdx: 4 })}
         onLinkFound={(linkId) =>
           setSave((prev) =>
             prev.foundBoardLinks.includes(linkId)
@@ -294,9 +309,18 @@ export function App() {
   }
 
   if (screen.kind === 'play_campaign') {
-    const caseDef = M01_CASES[screen.caseIdx];
-    const nextIdx = M01_CASES.findIndex((c, i) => i !== screen.caseIdx && !save.solvedCases[c.id]);
-    const unlockedNode = SEASON1_CH1_BOARD.nodes.find((n) => n.caseId === caseDef.id);
+    const caseDef = SEASON1_CASES[screen.caseIdx];
+    const isCh2 = screen.caseIdx >= M01_CASES.length;
+    const chapterStart = isCh2 ? M01_CASES.length : 0;
+    const chapterEnd = isCh2 ? SEASON1_CASES.length : M01_CASES.length;
+    let nextIdx = -1;
+    for (let i = chapterStart; i < chapterEnd; i++) {
+      if (i !== screen.caseIdx && !save.solvedCases[SEASON1_CASES[i].id]) {
+        nextIdx = i;
+        break;
+      }
+    }
+    const unlockedNode = ALL_BOARD_NODES.find((n) => n.caseId === caseDef.id);
     return (
       <>
         <CasePlayScreen
@@ -315,7 +339,7 @@ export function App() {
             setSave((prev) => recordCampaignCaseSolved(prev, caseDef.id, stars, moves));
           }}
           onNextCase={() => enterCampaignCase(nextIdx)}
-          onOpenBoard={() => setScreen({ kind: 'board' })}
+          onOpenBoard={() => setScreen({ kind: 'board', chapter: isCh2 ? 2 : 1 })}
           onExitToMenu={() => setScreen({ kind: 'menu' })}
         />
         {showTutorial && (

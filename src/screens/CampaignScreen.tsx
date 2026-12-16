@@ -1,26 +1,40 @@
-import { mirageComplete } from '../content/campaigns/s01-mirage/evidence_board';
+import { useState } from 'react';
+import { expressComplete, mirageComplete } from '../content/campaigns/s01-mirage/evidence_board';
 import { M01_CASES } from '../content/campaigns/s01-mirage/m01_cases';
+import { EXPRESS_CASES } from '../content/campaigns/s01-mirage/s02_express_cases';
 import { playSound } from '../core/audio';
 import type { SaveData } from '../core/save';
 
 interface CampaignScreenProps {
   save: SaveData;
+  initialChapter?: 1 | 2;
   onBack: () => void;
-  onPlayIntro: () => void;
+  onPlayIntro: (cutsceneId: 'CS01' | 'CS02') => void;
   onSelectCase: (caseIdx: number) => void;
-  onOpenBoard: () => void;
+  onOpenBoard: (chapter: 1 | 2) => void;
 }
 
 export function CampaignScreen({
   save,
+  initialChapter,
   onBack,
   onPlayIntro,
   onSelectCase,
   onOpenBoard,
 }: CampaignScreenProps) {
-  const allSolved = M01_CASES.every((c) => Boolean(save.solvedCases[c.id]));
+  const ch1AllSolved = M01_CASES.every((c) => Boolean(save.solvedCases[c.id]));
+  const ch2AllSolved = EXPRESS_CASES.every((c) => Boolean(save.solvedCases[c.id]));
+  const ch1Complete = mirageComplete(save);
+  const ch2Complete = expressComplete(save);
 
-  const complete = mirageComplete(save);
+  const [chapter, setChapter] = useState<1 | 2>(
+    initialChapter ?? (ch1Complete ? 2 : 1),
+  );
+
+  const cases = chapter === 1 ? M01_CASES : EXPRESS_CASES;
+  const baseIdx = chapter === 1 ? 0 : M01_CASES.length;
+  const allSolved = chapter === 1 ? ch1AllSolved : ch2AllSolved;
+  const complete = chapter === 1 ? ch1Complete : ch2Complete;
 
   return (
     <main className="lookdev-shell campaign-shell">
@@ -39,14 +53,16 @@ export function CampaignScreen({
         </button>
         <div className="header-center">
           <h1 className="brand-title">СЕЗОН 1</h1>
-          <p className="brand-sub">Гранд-Отель «Мираж» · 1928</p>
+          <p className="brand-sub">
+            {chapter === 1 ? 'Гранд-Отель «Мираж» · 1928' : 'Ночной экспресс · 23:00'}
+          </p>
         </div>
         <button
           type="button"
           className="icon-btn"
           onClick={() => {
             playSound('select');
-            onOpenBoard();
+            onOpenBoard(chapter);
           }}
         >
           Доска
@@ -54,22 +70,56 @@ export function CampaignScreen({
       </header>
 
       <section className="campaign-list">
+        <div className="hub-tabs" role="tablist" aria-label="Выбор главы">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={chapter === 1}
+            className={`hub-tab-btn ${chapter === 1 ? 'active' : ''}`}
+            onClick={() => {
+              playSound('select');
+              setChapter(1);
+            }}
+          >
+            Глава 1 · Мираж {ch1Complete ? '✓' : ''}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={chapter === 2}
+            className={`hub-tab-btn ${chapter === 2 ? 'active' : ''}`}
+            onClick={() => {
+              playSound('select');
+              setChapter(2);
+            }}
+          >
+            Глава 2 · Экспресс {ch2Complete ? '✓' : 'NEW'}
+          </button>
+        </div>
+
         <div className="chapter-header-card">
-          <span className="chapter-kicker">ГЛАВА 1 · {complete ? 'ЗАВЕРШЕНА' : 'ЗАВЯЗКА'}</span>
-          <h2 className="chapter-title">Убийства в отеле «Мираж»</h2>
+          <span className="chapter-kicker">
+            {chapter === 1
+              ? `ГЛАВА 1 · ${complete ? 'ЗАВЕРШЕНА' : 'ЗАВЯЗКА'}`
+              : `ГЛАВА 2 · ${complete ? 'ЗАВЕРШЕНА' : 'НОВОЕ ПРАВИЛО · ОБЗОР ЧЕРЕЗ ДВЕРИ'}`}
+          </span>
+          <h2 className="chapter-title">
+            {chapter === 1 ? 'Убийства в отеле «Мираж»' : 'Ночной экспресс'}
+          </h2>
           <button
             type="button"
             className="mini-tab"
             onClick={() => {
               playSound('select');
-              onPlayIntro();
+              onPlayIntro(chapter === 1 ? 'CS01' : 'CS02');
             }}
           >
             ▶ Вступление
           </button>
         </div>
 
-        {M01_CASES.map((c, idx) => {
+        {cases.map((c, localIdx) => {
+          const globalIdx = baseIdx + localIdx;
           const solved = save.solvedCases[c.id];
           const isInProgress = save.activeCaseProgress?.caseId === c.id;
           return (
@@ -79,7 +129,7 @@ export function CampaignScreen({
               className={`case-row-card ${solved ? 'solved' : ''}`}
               onClick={() => {
                 playSound('select');
-                onSelectCase(idx);
+                onSelectCase(globalIdx);
               }}
             >
               <div className="case-row-main">
@@ -112,18 +162,26 @@ export function CampaignScreen({
 
         {allSolved && (
           <div className="slice-complete-banner">
-            <div className="ev-breakthrough-tag">{complete ? 'ГЛАВА 1 · ДЕЛО ЗАКРЫТО' : 'ЧЕТЫРЕ ДЕЛА РАСКРЫТЫ'}</div>
-            <p>
+            <div className="ev-breakthrough-tag">
               {complete
-                ? 'В архиве Блэквелла хранится последнее письмо из «Миража».'
-                : 'Кто свёл этих людей в отеле? Найди три связи между четырьмя уликами на доске.'}
+                ? `ГЛАВА ${chapter} · ДЕЛО ЗАКРЫТО`
+                : 'ЧЕТЫРЕ ДЕЛА РАСКРЫТЫ'}
+            </div>
+            <p>
+              {chapter === 1
+                ? complete
+                  ? 'В архиве Блэквелла хранится последнее письмо из «Миража» — билет на Ночной экспресс.'
+                  : 'Кто свёл этих людей в отеле? Найди три связи между четырьмя уликами на доске.'
+                : complete
+                  ? 'Все нити поезда сходятся в ложе № 7 Оперного театра.'
+                  : 'Собери три связи между уликами «Ночного экспресса» на Доске улик.'}
             </p>
             <button
               type="button"
               className="briefing-start-btn"
               onClick={() => {
                 playSound('clue_ping');
-                onOpenBoard();
+                onOpenBoard(chapter);
               }}
             >
               {complete ? 'К финалу главы →' : 'Открыть доску улик →'}
@@ -132,11 +190,6 @@ export function CampaignScreen({
         )}
 
         <div className="upcoming-chapters">
-          <div className="upcoming-card">
-            <span className="upcoming-lock">🔒 Глава 2 · Скоро</span>
-            <b>Ночной экспресс</b>
-            <small>Новое правило: обзор через двери и окна (6×6–7×7)</small>
-          </div>
           <div className="upcoming-card">
             <span className="upcoming-lock">🔒 Глава 3 · Скоро</span>
             <b>Оперный театр</b>

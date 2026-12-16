@@ -3,7 +3,15 @@ export interface EvidenceNode {
   caseId: string;
   title: string;
   caption: string;
-  icon: 'baton_card' | 'blueprint_corner' | 'train_ticket' | 'patent_letter';
+  icon:
+    | 'baton_card'
+    | 'blueprint_corner'
+    | 'train_ticket'
+    | 'patent_letter'
+    | 'punched_ticket'
+    | 'sleep_vial'
+    | 'stopped_watch'
+    | 'opera_poster';
   /** Normalized board coordinates (0..100) for responsive SVG threads */
   x: number;
   y: number;

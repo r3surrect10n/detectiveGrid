@@ -1,4 +1,10 @@
-export type ComicArtKey = 'mirage_rain' | 'blackout_bar' | 'conductor_card';
+export type ComicArtKey =
+  | 'mirage_rain'
+  | 'blackout_bar'
+  | 'conductor_card'
+  | 'express_station'
+  | 'express_corridor'
+  | 'express_sightline';
 
 export interface ComicPanel {
   id: string;
@@ -45,6 +51,37 @@ export const SEASON1_CUTSCENES: Record<string, CutsceneDef> = {
         speakerRole: 'Найдена у тела',
         speakerColor: '#F0606D',
         text: '«Для вас я оставил план, мистер Блэквелл. У каждого гостя своя партия. Ваша — услышать, кто вступил первым».',
+      },
+    ],
+  },
+  CS02: {
+    id: 'CS02',
+    kicker: 'СЕЗОН 1 · ГЛАВА 2 · 23:00',
+    title: 'Посадка на «Ночной экспресс»',
+    panels: [
+      {
+        id: 'cs02_p1',
+        art: 'express_station',
+        speaker: 'Артур Блэквелл',
+        speakerRole: 'Частный сыщик',
+        speakerColor: '#E2C382',
+        text: '«В одиннадцать вечера перрон пуст, а состав уже трогается. Билет из чемодана привёл меня прямо в вагон первого класса».',
+      },
+      {
+        id: 'cs02_p2',
+        art: 'express_corridor',
+        speaker: 'Проводник Марсель',
+        speakerRole: 'Ночной экспресс',
+        speakerColor: '#90C2FF',
+        text: '«Месье Блэквелл! Вагон заперт на ходу, в буфете нашли тело нотариуса! Двери купе оставались приоткрыты — каждый видел своё...»',
+      },
+      {
+        id: 'cs02_p3',
+        art: 'express_sightline',
+        speaker: 'Записка «Дирижёра»',
+        speakerRole: 'Под билетом на полу',
+        speakerColor: '#F0606D',
+        text: '«В поезде стены тонки, но глухи. Смотрите строго по прямой сквозь открытые двери — и сразу поймёте, кто видел улику, а кто нет».',
       },
     ],
   },

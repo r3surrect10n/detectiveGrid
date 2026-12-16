@@ -70,6 +70,10 @@ const CASE_TO_EVIDENCE: Record<string, string> = {
   s01_c02_dinner: 'ev_blueprint',
   s01_c03_suite: 'ev_patent',
   s01_c04_roof: 'ev_ticket',
+  s02_c01_carriage: 'ev_exp_ticket',
+  s02_c02_dining: 'ev_exp_vial',
+  s02_c03_sleeper: 'ev_exp_watch',
+  s02_c04_engine: 'ev_exp_poster',
 };
 
 export function createDefaultSave(): SaveData {

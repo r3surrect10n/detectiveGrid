@@ -13,6 +13,9 @@ export type ClueConstraint =
   | { type: 'adjacent_to_window' }
   | { type: 'not_adjacent_to_window' }
   | { type: 'on_or_adjacent_evidence'; kind: EvidenceKind }
+  | { type: 'sees_evidence'; kind: EvidenceKind }
+  | { type: 'not_sees_evidence'; kind: EvidenceKind }
+  | { type: 'sees_furniture'; kind: FurnitureKind }
   | { type: 'in_row'; row: number }
   | { type: 'in_col'; col: number }
   | { type: 'north_of'; targetId: string }

@@ -93,6 +93,9 @@ function explainConstraints(caseDef: CaseDef, suspect: CaseSuspect, cell: CellPo
     } else if (c.type === 'adjacent_to_window') hints.push('клетку у окна');
     else if (c.type === 'not_adjacent_to_window') hints.push('место вдали от окна');
     else if (c.type === 'on_or_adjacent_evidence') hints.push('вещдок на полу');
+    else if (c.type === 'sees_evidence') hints.push('прямой обзор вещдока сквозь проём');
+    else if (c.type === 'not_sees_evidence') hints.push('место вне линии обзора вещдока');
+    else if (c.type === 'sees_furniture') hints.push('прямой обзор мебели без стен');
     else if (c.type === 'in_room' || c.type === 'not_in_room') hints.push(`комнату «${room.name}»`);
     else if (c.type === 'same_room_as' || c.type === 'south_of' || c.type === 'north_of') {
       hints.push('связь с другим гостем');

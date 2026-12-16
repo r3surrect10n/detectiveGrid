@@ -42,6 +42,47 @@ function EvidenceCardIcon({ icon }: { icon: EvidenceNode['icon'] }) {
       </svg>
     );
   }
+  if (icon === 'punched_ticket') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <path d="M6,14 H42 V21 A3,3 0 0 0 42,27 V34 H6 V27 A3,3 0 0 0 6,21 Z" fill="#E2C382" stroke="#5E4332" strokeWidth="2" />
+        <circle cx="16" cy="24" r="3" fill="#132122" />
+        <line x1="23" y1="20" x2="36" y2="20" stroke="#5E4332" strokeWidth="2" />
+        <line x1="23" y1="27" x2="34" y2="27" stroke="#C8323F" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (icon === 'sleep_vial') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect x="19" y="8" width="10" height="6" rx="1" fill="#C9A462" stroke="#1B2022" strokeWidth="1.8" />
+        <path d="M16,16 H32 L34,36 A4,4 0 0 1 30,40 H18 A4,4 0 0 1 14,36 Z" fill="#1F534C" stroke="#E2C382" strokeWidth="2" />
+        <rect x="17" y="25" width="14" height="8" fill="#EFE4CE" />
+        <line x1="20" y1="29" x2="28" y2="29" stroke="#C8323F" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (icon === 'stopped_watch') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect x="21" y="6" width="6" height="5" fill="#C9A462" />
+        <circle cx="24" cy="26" r="14" fill="#EFE4CE" stroke="#C9A462" strokeWidth="3" />
+        <line x1="24" y1="26" x2="24" y2="16" stroke="#1B2022" strokeWidth="2.2" strokeLinecap="round" />
+        <line x1="24" y1="26" x2="31" y2="22" stroke="#C8323F" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (icon === 'opera_poster') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect x="9" y="7" width="30" height="34" fill="#5A2431" stroke="#E2C382" strokeWidth="2" />
+        <path d="M15,17 Q24,11 33,17 L31,28 Q24,33 17,28 Z" fill="#EFE4CE" />
+        <circle cx="21" cy="21" r="1.8" fill="#1B2022" />
+        <circle cx="27" cy="21" r="1.8" fill="#1B2022" />
+        <path d="M20,26 Q24,23 28,26" fill="none" stroke="#C8323F" strokeWidth="1.8" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
       <path d="M6,14 H42 V21 A3,3 0 0 0 42,27 V34 H6 V27 A3,3 0 0 0 6,21 Z" fill="#C9A462" stroke="#5E4332" strokeWidth="2" />

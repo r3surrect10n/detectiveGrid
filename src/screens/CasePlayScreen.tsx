@@ -162,8 +162,14 @@ export function CasePlayScreen({
   const shouldHighlightClues = useMemo(() => {
     if (settings.clueHighlightMode === 'always') return true;
     if (settings.clueHighlightMode === 'off') return false;
-    // Auto: highlight on intro/easy cases (#01, #02, 5x5); plain prose on harder cases (#03, #04, 7x7+)
-    if (caseDef.id === 's01_c01_lobby' || caseDef.id === 's01_c02_dinner') return true;
+    // Auto: highlight on intro/easy cases (#01, #02, #05 M05 intro, 5x5); plain prose on harder cases
+    if (
+      caseDef.id === 's01_c01_lobby' ||
+      caseDef.id === 's01_c02_dinner' ||
+      caseDef.id === 's02_c01_carriage'
+    ) {
+      return true;
+    }
     return caseDef.floorplan.size <= 5;
   }, [caseDef.floorplan.size, caseDef.id, settings.clueHighlightMode]);
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
-import { areCellsConnected, getBlockedCells, solveCase } from '../src/systems/grid/caseVerify';
+import { EXPRESS_CASES } from '../src/content/campaigns/s01-mirage/s02_express_cases';
+import { areCellsConnected, canSeeCell, getBlockedCells, solveCase } from '../src/systems/grid/caseVerify';
 import {
   computeAutoCrosses,
   createBoardState,
@@ -11,11 +12,13 @@ import {
 } from '../src/systems/grid/gridState';
 
 describe('M01 cases uniqueness (0% guessing pillar)', () => {
-  for (const c of M01_CASES) {
+  for (const c of [...M01_CASES, ...EXPRESS_CASES]) {
     it(`test_case_${c.id}_has_exact_unique_solution_and_killer`, () => {
       const result = solveCase(c, 5);
       expect(result.solutionCount).toBe(1);
       expect(result.killerId).not.toBeNull();
+      const killerSuspect = c.suspects.find((s) => s.id === result.killerId);
+      expect(killerSuspect?.confession).toBeTruthy();
     });
 
     it(`${c.id} needs each follow-up to identify the killer`, () => {
@@ -73,5 +76,16 @@ describe('M01 grid state pure logic', () => {
     expect(areCellsConnected(case2.floorplan, { r: 2, c: 4 }, { r: 3, c: 4 })).toBe(true);
     // Same room cells (A1 and A2 in Lounge)
     expect(areCellsConnected(case2.floorplan, { r: 0, c: 0 }, { r: 1, c: 0 })).toBe(true);
+  });
+
+  it('test_m05_can_see_cell_passes_doors_and_stops_at_solid_walls', () => {
+    const case2 = M01_CASES[1];
+    // Same column E: E1 (0,4 Bar) sees E4 (3,4 Hall) straight through doorway E3-E4!
+    expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 3, c: 4 })).toBe(true);
+    // Same row 3: E3 (2,4 Bar) CANNOT see C3 (2,2 Hall) because solid wall between D3 and E3!
+    expect(canSeeCell(case2.floorplan, { r: 2, c: 4 }, { r: 2, c: 2 })).toBe(false);
+    // Same cell or diagonal is never a straight sightline
+    expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 0, c: 4 })).toBe(false);
+    expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 1, c: 5 })).toBe(false);
   });
 });

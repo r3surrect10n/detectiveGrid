@@ -1,5 +1,11 @@
 import { M01_CASES } from '../content/campaigns/s01-mirage/m01_cases';
-import { mirageComplete, SEASON1_CH1_BOARD } from '../content/campaigns/s01-mirage/evidence_board';
+import { EXPRESS_CASES } from '../content/campaigns/s01-mirage/s02_express_cases';
+import {
+  expressComplete,
+  mirageComplete,
+  SEASON1_CH1_BOARD,
+  SEASON1_CH2_BOARD,
+} from '../content/campaigns/s01-mirage/evidence_board';
 import { playSound, soundEngine } from '../core/audio';
 import { getDetectiveRank, getTotalStars, type SaveData } from '../core/save';
 
@@ -32,9 +38,13 @@ export function MainMenuScreen({
 }: MainMenuScreenProps) {
   const totalStars = getTotalStars(save);
   const rank = getDetectiveRank(totalStars);
-  const solvedCount = M01_CASES.filter((c) => Boolean(save.solvedCases[c.id])).length;
+  const allCampaignCases = [...M01_CASES, ...EXPRESS_CASES];
+  const solvedCount = allCampaignCases.filter((c) => Boolean(save.solvedCases[c.id])).length;
   const totalOrdinarySolved = Object.values(save.ordinarySolvedByTier).reduce((a, b) => a + b, 0);
-  const complete = mirageComplete(save);
+  const ch1Done = mirageComplete(save);
+  const ch2Done = expressComplete(save);
+  const allDone = ch1Done && ch2Done;
+  const totalBoardLinks = SEASON1_CH1_BOARD.links.length + SEASON1_CH2_BOARD.links.length;
   const hasProgress = save.introSeen || solvedCount > 0 || Boolean(save.activeCaseProgress);
   const hasNewLinkHint =
     save.unlockedEvidenceIds.length >= 2 && save.foundBoardLinks.length === 0;
@@ -82,8 +92,8 @@ export function MainMenuScreen({
         >
           {save.activeCaseProgress
             ? 'Продолжить дело →'
-            : solvedCount === M01_CASES.length
-              ? complete ? 'Перечитать финал →' : 'Завершить главу →'
+            : solvedCount === allCampaignCases.length
+              ? allDone ? 'Перечитать финал →' : 'Завершить главу →'
             : hasProgress
               ? 'Продолжить Сезон 1 →'
               : 'Начать расследование →'}
@@ -98,10 +108,10 @@ export function MainMenuScreen({
         >
           <div className="menu-card-left">
             <span className="menu-card-kicker">СЮЖЕТ · СЕЗОН 1 (1928)</span>
-            <span className="menu-card-title">Гранд-Отель «Мираж»</span>
+            <span className="menu-card-title">Мираж · Ночной экспресс</span>
           </div>
           <span className="menu-card-badge">
-            {complete ? 'Глава 1 ✓' : `${solvedCount}/${M01_CASES.length} дел`}
+            {allDone ? 'Гл. 1–2 ✓' : `${solvedCount}/${allCampaignCases.length} дел`}
           </span>
         </button>
 
@@ -143,7 +153,7 @@ export function MainMenuScreen({
             <span className="menu-card-title">Доска улик Блэквелла</span>
           </div>
           <span className={`menu-card-badge ${hasNewLinkHint ? 'alert' : ''}`}>
-            Нити {save.foundBoardLinks.length}/{SEASON1_CH1_BOARD.links.length}
+            Нити {save.foundBoardLinks.length}/{totalBoardLinks}
           </span>
         </button>
       </nav>

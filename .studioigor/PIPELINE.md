@@ -60,7 +60,7 @@ files:
 files:
 - [x] full loop: menu → game → result → restart/next — check: manual
 - [x] game-ness checklist passed for the vertical slice (references/production.md) — check: manual
-- [ ] post-slice boost ideas (synergies, new mechanics) shown and decided by the user — check: user
+- [x] post-slice boost ideas (synergies, new mechanics) shown and decided by the user — check: user
 - [x] vertical slice with real assets, sound and story delivery — check: manual
 - [ ] user played through the vertical slice, it's fun; verdict recorded — check: user
 

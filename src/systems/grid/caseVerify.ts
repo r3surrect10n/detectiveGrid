@@ -54,6 +54,27 @@ export function areCellsConnected(floorplan: FloorplanSpec, a: CellPos, b: CellP
   return false;
 }
 
+/**
+ * M05 Line of Sight: checks whether `from` has a clear orthogonal sightline
+ * (same row or same column, different cell) to `target`.
+ * Open doorways allow sightlines to pass between rooms; solid walls block them.
+ */
+export function canSeeCell(floorplan: FloorplanSpec, from: CellPos, target: CellPos): boolean {
+  if (from.r === target.r && from.c === target.c) return false;
+  if (from.r !== target.r && from.c !== target.c) return false;
+
+  const dr = Math.sign(target.r - from.r);
+  const dc = Math.sign(target.c - from.c);
+  let cur: CellPos = { r: from.r, c: from.c };
+
+  while (cur.r !== target.r || cur.c !== target.c) {
+    const next: CellPos = { r: cur.r + dr, c: cur.c + dc };
+    if (!areCellsConnected(floorplan, cur, next)) return false;
+    cur = next;
+  }
+  return true;
+}
+
 export function satisfiesUnaryConstraint(
   caseDef: CaseDef,
   pos: CellPos,
@@ -90,6 +111,18 @@ export function satisfiesUnaryConstraint(
         (ev) =>
           ev.kind === constraint.kind &&
           ((ev.r === r && ev.c === c) || areCellsConnected(floorplan, pos, ev)),
+      );
+    case 'sees_evidence':
+      return floorplan.evidence.some(
+        (ev) => ev.kind === constraint.kind && canSeeCell(floorplan, pos, ev),
+      );
+    case 'not_sees_evidence':
+      return floorplan.evidence.every(
+        (ev) => ev.kind !== constraint.kind || !canSeeCell(floorplan, pos, ev),
+      );
+    case 'sees_furniture':
+      return floorplan.furniture.some(
+        (f) => f.kind === constraint.kind && canSeeCell(floorplan, pos, f),
       );
     case 'in_row':
       return r === constraint.row;
