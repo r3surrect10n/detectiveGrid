@@ -15,6 +15,24 @@ import {
 } from '../src/core/save';
 
 describe('SaveData schema & progression', () => {
+  it('keeps positions and inspected clues when resuming the old hotel cast', () => {
+    for (const [index, victim, guest, replacement] of [
+      [1, 'baron', 'ned', 'finch'],
+      [3, 'walter', 'alice', 'sterling'],
+    ] as const) {
+      const progress = {
+        caseId: M01_CASES[index].id, mode: 'campaign', moves: 8,
+        placedTokens: { '1,5': 'henri', '4,3': victim, '0,0': 'moreau' },
+        inspectedEvidence: { '2,4': true },
+      };
+      const saved = parseSaveData(JSON.stringify({ activeCaseProgress: progress }));
+      expect(saved.activeCaseProgress).toEqual({
+        ...progress, placedTokens: { '1,5': guest, '4,3': replacement, '0,0': 'moreau' },
+      });
+      expect(parseSaveData(JSON.stringify(saved))).toEqual(saved);
+    }
+  });
+
   it('restores only the testimony unlocked by reachable floor evidence', () => {
     for (const c of M01_CASES) {
       const inspected: Record<string, boolean> = { '99,99': true };

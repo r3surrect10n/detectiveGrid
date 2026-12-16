@@ -106,6 +106,24 @@ function clamp01(v: unknown, fallback: number): number {
   return Math.max(0, Math.min(1, v));
 }
 
+// Chapter 1 recast two witnesses and gave the victims their own token IDs.
+function restoreProgress(progress: ActiveCaseProgress | null | undefined): ActiveCaseProgress | null {
+  if (!progress || typeof progress !== 'object') return null;
+  if (progress.mode !== 'campaign') return progress;
+  const renamed: Record<string, Record<string, string>> = {
+    s01_c02_dinner: { henri: 'ned', baron: 'finch' },
+    s01_c04_roof: { henri: 'alice', walter: 'sterling' },
+  };
+  const ids = renamed[progress.caseId];
+  if (!ids) return progress;
+  return {
+    ...progress,
+    placedTokens: Object.fromEntries(
+      Object.entries(progress.placedTokens ?? {}).map(([cell, id]) => [cell, ids[id] ?? id]),
+    ),
+  };
+}
+
 export function parseSaveData(raw: string | null | undefined): SaveData {
   const def = createDefaultSave();
   if (!raw) return def;
@@ -165,10 +183,7 @@ export function parseSaveData(raw: string | null | undefined): SaveData {
             ? settingsRaw.clueHighlightMode
             : def.settings.clueHighlightMode,
       },
-      activeCaseProgress:
-        parsed.activeCaseProgress && typeof parsed.activeCaseProgress === 'object'
-          ? parsed.activeCaseProgress
-          : null,
+      activeCaseProgress: restoreProgress(parsed.activeCaseProgress),
     };
   } catch {
     return def;

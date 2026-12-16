@@ -17,6 +17,23 @@ describe('M01 cases uniqueness (0% guessing pillar)', () => {
       expect(result.solutionCount).toBe(1);
       expect(result.killerId).not.toBeNull();
     });
+
+    it(`${c.id} needs each follow-up to identify the killer`, () => {
+      const victim = c.suspects.find((s) => s.isVictim)!;
+      expect(victim.constraints).toEqual([{ type: 'alone_with_killer' }]);
+      for (const note of c.evidenceNotes!) {
+        // The first account contains no placement clue until the item is inspected.
+        const suspects = c.suspects.map((s) =>
+          s.id === note.followUp.suspectId ? { ...s, constraints: [] } : s,
+        );
+        const alternatives = solveCase({ ...c, suspects }, 100).solutions;
+        const killers = alternatives.map((positions) => {
+          const room = (id: string) => c.floorplan.roomGrid[positions[id].r][positions[id].c];
+          return suspects.find((s) => !s.isVictim && room(s.id) === room(victim.id))!.id;
+        });
+        expect(new Set(killers).size).toBeGreaterThan(1);
+      }
+    });
   }
 });
 

@@ -613,17 +613,29 @@ export function FloorplanView({
           const isHoriz = d.side === 'top' || d.side === 'bottom';
           const cx = isHoriz ? x + cell / 2 : d.side === 'left' ? x : x + cell;
           const cy = isHoriz ? (d.side === 'top' ? y : y + cell) : y + cell / 2;
+          const entrance =
+            (d.side === 'left' && d.c === 0) || (d.side === 'right' && d.c === size - 1) ||
+            (d.side === 'top' && d.r === 0) || (d.side === 'bottom' && d.r === size - 1);
+          const angle = { bottom: 0, left: 90, top: 180, right: 270 }[d.side];
           return (
-            <image
-              key={`door-${idx}`}
-              href="./assets/sprites/wall_door.webp"
-              x={cx - cell / 2}
-              y={cy - WALL_DOOR_H / 2}
-              width={cell}
-              height={WALL_DOOR_H}
-              transform={isHoriz ? undefined : `rotate(90 ${cx} ${cy})`}
-              preserveAspectRatio="none"
-            />
+            <g key={`door-${idx}`} transform={`translate(${cx} ${cy}) rotate(${angle})`}>
+              {entrance && (
+                <g>
+                  <title>Вход</title>
+                  <rect x="-32" y="-35" width="64" height="46" rx="4" fill="#632132" stroke="#38221B" strokeWidth="3" />
+                  <path d="M-26 7 V-29 H26 V7" fill="none" stroke="#DAB46A" strokeWidth="2" />
+                  <path d="M-13 -13 L0 -23 L13 -13" stroke="#FFE4A0" strokeWidth="5" fill="none" />
+                </g>
+              )}
+              <image
+                href="./assets/sprites/wall_door.webp"
+                x={-cell / 2}
+                y={-WALL_DOOR_H / 2}
+                width={cell}
+                height={WALL_DOOR_H}
+                preserveAspectRatio="none"
+              />
+            </g>
           );
         })}
 

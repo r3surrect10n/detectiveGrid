@@ -5,10 +5,10 @@ import { computeSmartHint } from '../src/systems/solver/smartHint';
 import { calculateStars, evaluateAccusation, splitSymmetricalRows } from '../src/systems/verdict/verdict';
 
 describe('M02 Smart Hint solver', () => {
-  it('test_smart_hint_on_empty_case2_deduces_moreau_at_A1', () => {
+  it('cross-checks the two possible armchairs for Moreau in case 2', () => {
     const case2 = M01_CASES[1];
     const hint = computeSmartHint(case2, {});
-    expect(hint.kind).toBe('deduce_next');
+    expect(hint.kind).toBe('cross_deduce');
     expect(hint.suspectId).toBe('moreau');
     expect(hint.cell).toEqual({ r: 0, c: 0 });
   });
