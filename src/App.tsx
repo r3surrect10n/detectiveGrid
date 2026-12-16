@@ -49,6 +49,9 @@ const M04StoryBoardGym = lazy(() =>
 const M07DailyGym = lazy(() =>
   import('./gyms/M07DailyGym').then((m) => ({ default: m.M07DailyGym })),
 );
+const AvatarBuilderGym = lazy(() =>
+  import('./gyms/AvatarBuilderGym').then((m) => ({ default: m.AvatarBuilderGym })),
+);
 
 type ScreenState =
   | { kind: 'menu' }
@@ -132,6 +135,13 @@ export function App() {
           platform={platform}
           initialMode={args.state === 'opera9' ? 'opera9' : 'hotel6'}
         />
+      </Suspense>
+    );
+  }
+  if (args.gym === 'avatar') {
+    return (
+      <Suspense fallback={null}>
+        <AvatarBuilderGym />
       </Suspense>
     );
   }
