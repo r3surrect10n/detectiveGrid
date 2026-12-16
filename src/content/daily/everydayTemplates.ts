@@ -56,7 +56,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
       main: 'Кофейный зал',
       reading: 'Читальню',
     },
-    evidenceKinds: ['latte', 'glasses', 'key'],
+    evidenceKinds: ['latte', 'glasses', 'notebook'],
     floorplan: {
       size: 5,
       rooms: {
@@ -76,7 +76,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
         { r: 0, c: 0, kind: 'armchair', rot: 315 },
         { r: 0, c: 2, kind: 'plant' },
         { r: 1, c: 1, kind: 'plant' },
-        { r: 0, c: 4, kind: 'bar_counter', rot: 90 },
+        { r: 0, c: 4, kind: 'cafe_counter', rot: 90 },
         { r: 2, c: 0, kind: 'dining_table' },
         { r: 3, c: 1, kind: 'sofa', rot: 180 },
         { r: 4, c: 4, kind: 'bookshelf', rot: 180 },
@@ -125,7 +125,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
       archive: 'Архив',
       entry: 'Прихожую',
     },
-    evidenceKinds: ['monocle', 'key', 'opera_glasses'],
+    evidenceKinds: ['pocket_watch', 'monocle', 'key', 'dagger'],
     floorplan: {
       size: 5,
       rooms: {
@@ -144,7 +144,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
       furniture: [
         { r: 0, c: 0, kind: 'piano', rot: 0 },
         { r: 1, c: 0, kind: 'armchair', rot: 270 },
-        { r: 0, c: 4, kind: 'round_table' },
+        { r: 0, c: 4, kind: 'fireplace', rot: 0 },
         { r: 2, c: 0, kind: 'bookshelf', rot: 270 },
         { r: 2, c: 3, kind: 'sofa', rot: 180 },
         { r: 3, c: 4, kind: 'desk', rot: 90 },
@@ -192,7 +192,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
       showcase: 'Витринный зал',
       office: 'Приёмную',
     },
-    evidenceKinds: ['latte', 'glasses', 'key'],
+    evidenceKinds: ['latte', 'notebook', 'glasses', 'key'],
     floorplan: {
       size: 6,
       rooms: {
@@ -214,8 +214,8 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
         { r: 1, c: 0, kind: 'plant' },
         { r: 2, c: 0, kind: 'plant' },
         { r: 2, c: 1, kind: 'armchair', rot: 180 },
-        { r: 0, c: 3, kind: 'bar_counter', rot: 270 },
-        { r: 1, c: 3, kind: 'bar_counter', rot: 270 },
+        { r: 0, c: 3, kind: 'cafe_counter', rot: 270 },
+        { r: 1, c: 3, kind: 'cafe_counter', rot: 270 },
         { r: 3, c: 0, kind: 'dining_table' },
         { r: 5, c: 0, kind: 'sofa', rot: 180 },
         { r: 4, c: 5, kind: 'bookshelf', rot: 90 },
@@ -268,7 +268,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
       buffet: 'Буфет',
       meeting: 'Переговорную',
     },
-    evidenceKinds: ['glasses', 'key', 'latte'],
+    evidenceKinds: ['notebook', 'letter', 'glasses', 'latte'],
     floorplan: {
       size: 6,
       rooms: {
@@ -290,7 +290,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
         { r: 0, c: 0, kind: 'bookshelf', rot: 0 },
         { r: 1, c: 0, kind: 'armchair', rot: 270 },
         { r: 0, c: 5, kind: 'desk', rot: 90 },
-        { r: 3, c: 0, kind: 'bar_counter', rot: 270 },
+        { r: 3, c: 0, kind: 'cafe_counter', rot: 270 },
         { r: 5, c: 1, kind: 'dining_table' },
         { r: 4, c: 4, kind: 'round_table' },
         { r: 5, c: 5, kind: 'sofa', rot: 180 },
@@ -342,7 +342,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
       artlib: 'Библиотеку искусств',
       curator: 'Кабинет куратора',
     },
-    evidenceKinds: ['opera_glasses', 'rose', 'glasses', 'monocle'],
+    evidenceKinds: ['necklace', 'glove', 'opera_glasses', 'rose'],
     floorplan: {
       size: 7,
       rooms: {
@@ -365,9 +365,10 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
         { r: 0, c: 0, kind: 'armchair', rot: 315 },
         { r: 0, c: 1, kind: 'plant' },
         { r: 1, c: 2, kind: 'plant' },
-        { r: 0, c: 6, kind: 'round_table' },
+        { r: 0, c: 6, kind: 'pedestal' },
         { r: 1, c: 4, kind: 'armchair', rot: 270 },
         { r: 3, c: 0, kind: 'piano', rot: 0 },
+        { r: 4, c: 1, kind: 'rug' },
         { r: 5, c: 2, kind: 'sofa', rot: 180 },
         { r: 4, c: 6, kind: 'bookshelf', rot: 90 },
         { r: 6, c: 3, kind: 'desk', rot: 180 },
@@ -423,7 +424,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
       lounge: 'Зал отдыха',
       director: 'Кабинет директора',
     },
-    evidenceKinds: ['glasses', 'key', 'monocle', 'latte'],
+    evidenceKinds: ['letter', 'pocket_watch', 'notebook', 'glasses', 'dagger'],
     floorplan: {
       size: 8,
       rooms: {
@@ -452,7 +453,7 @@ export const EVERYDAY_TEMPLATES: EverydayTemplate[] = [
         { r: 2, c: 6, kind: 'armchair', rot: 180 },
         { r: 3, c: 0, kind: 'bookshelf', rot: 270 },
         { r: 5, c: 1, kind: 'sofa', rot: 180 },
-        { r: 3, c: 3, kind: 'bar_counter', rot: 0 },
+        { r: 3, c: 3, kind: 'cafe_counter', rot: 0 },
         { r: 4, c: 7, kind: 'billiard_table', rot: 90 },
         { r: 6, c: 5, kind: 'sofa', rot: 270 },
         { r: 6, c: 0, kind: 'desk', rot: 270 },
@@ -606,6 +607,66 @@ export const EVERYDAY_ACTORS: EverydayActor[] = [
     ringColor: '#B79CED',
     confession:
       '«Олег прятал улики нашего общего расследования — я просто хотел забрать их силой, но переборщил.»',
+  },
+  {
+    id: 'vera',
+    name: 'Вера',
+    nameInstrumental: 'Верой',
+    nameNominative: 'Вера',
+    gender: 'f',
+    role: 'Флорист',
+    voiceTone: 'observant',
+    initial: 'В',
+    portrait: './assets/portraits/m_florist.webp',
+    accent: '#3F5A45',
+    ringColor: '#8ED9A0',
+    confession:
+      '«Олег сорвал мою поставку редких орхидей и отказался платить неустойку. Я просто не выдержала!»',
+  },
+  {
+    id: 'gleb',
+    name: 'Глеб',
+    nameInstrumental: 'Глебом',
+    nameNominative: 'Глеб',
+    gender: 'm',
+    role: 'Шеф-повар',
+    voiceTone: 'formal',
+    initial: 'Г',
+    portrait: './assets/portraits/m_chef.webp',
+    accent: '#7D4636',
+    ringColor: '#FF9E6D',
+    confession:
+      '«Олег хотел заменить всю кухню полуфабрикатами и убрать моё имя из меню. Разговор вышел слишком резким.»',
+  },
+  {
+    id: 'sofia',
+    name: 'София',
+    nameInstrumental: 'Софией',
+    nameNominative: 'София',
+    gender: 'f',
+    role: 'Художница',
+    voiceTone: 'casual',
+    initial: 'С',
+    portrait: './assets/portraits/m_student.webp',
+    accent: '#3C3254',
+    ringColor: '#C5A8FF',
+    confession:
+      '«Это был мой эскиз, а Олег выдал его за находку из частной коллекции! Я пришла забрать своё.»',
+  },
+  {
+    id: 'boris',
+    name: 'Борис',
+    nameInstrumental: 'Борисом',
+    nameNominative: 'Борис',
+    gender: 'm',
+    role: 'Часовщик',
+    voiceTone: 'observant',
+    initial: 'Б',
+    portrait: './assets/portraits/m_watchmaker.webp',
+    accent: '#5C4430',
+    ringColor: '#F3C969',
+    confession:
+      '«Механизм этих часов принадлежал моей семье полвека — Олег выманил его обманом, и я вернул долг.»',
   },
 ];
 

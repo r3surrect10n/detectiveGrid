@@ -77,6 +77,22 @@ function evidenceLabelGenitive(kind: EvidenceKind): string {
       return '**театрального бинокля**';
     case 'letter':
       return '**письма с печатью**';
+    case 'necklace':
+      return '**жемчужного ожерелья**';
+    case 'ticket':
+      return '**золотого билета**';
+    case 'vial':
+      return '**стеклянного флакона**';
+    case 'pocket_watch':
+      return '**карманных часов**';
+    case 'glove':
+      return '**белой перчатки**';
+    case 'notebook':
+      return '**тетради рецептов**';
+    case 'dagger':
+      return '**ножа для писем**';
+    case 'badge':
+      return '**визитной карточки**';
   }
 }
 

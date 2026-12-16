@@ -24,6 +24,14 @@ const DIORAMA_SPRITES: Partial<Record<FurnitureKind, { src: string; inset: numbe
   billiard_table: { src: './assets/sprites/furn_billiard_table.webp', inset: 2 },
   bed: { src: './assets/sprites/furn_bed.webp', inset: 2 },
   piano: { src: './assets/sprites/furn_piano.webp', inset: 1 },
+  cafe_counter: { src: './assets/sprites/furn_cafe_counter.webp', inset: 3 },
+  pedestal: { src: './assets/sprites/furn_pedestal.webp', inset: 11 },
+  fireplace: { src: './assets/sprites/furn_fireplace.webp', inset: 4 },
+  wardrobe_vanity: { src: './assets/sprites/furn_wardrobe_vanity.webp', inset: 6 },
+  train_seat: { src: './assets/sprites/furn_train_seat.webp', inset: 8 },
+  luggage_rack: { src: './assets/sprites/furn_luggage_rack.webp', inset: 9 },
+  opera_seat: { src: './assets/sprites/furn_opera_seat.webp', inset: 16 },
+  rug: { src: './assets/sprites/furn_rug.webp', inset: 4 },
 };
 
 export function FurnitureSvg({ kind, x, y, rot = 0 }: FurnitureProps) {

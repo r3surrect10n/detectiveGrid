@@ -60,6 +60,22 @@ function defaultEvidenceLabel(kind: string): string {
       return 'Очки';
     case 'letter':
       return 'Письмо';
+    case 'necklace':
+      return 'Ожерелье';
+    case 'ticket':
+      return 'Билет';
+    case 'vial':
+      return 'Флакон';
+    case 'pocket_watch':
+      return 'Часы';
+    case 'glove':
+      return 'Перчатка';
+    case 'notebook':
+      return 'Тетрадь';
+    case 'dagger':
+      return 'Нож';
+    case 'badge':
+      return 'Визитка';
     default:
       return 'Улика';
   }

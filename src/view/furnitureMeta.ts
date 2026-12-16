@@ -11,7 +11,14 @@ export type FurnitureKind =
   | 'rug'
   | 'chair'
   | 'desk'
-  | 'bed';
+  | 'bed'
+  | 'cafe_counter'
+  | 'pedestal'
+  | 'fireplace'
+  | 'wardrobe_vanity'
+  | 'train_seat'
+  | 'luggage_rack'
+  | 'opera_seat';
 
 export function isBlockingFurniture(kind: FurnitureKind): boolean {
   return (
@@ -23,6 +30,11 @@ export function isBlockingFurniture(kind: FurnitureKind): boolean {
     kind === 'bookshelf' ||
     kind === 'billiard_table' ||
     kind === 'desk' ||
-    kind === 'bed'
+    kind === 'bed' ||
+    kind === 'cafe_counter' ||
+    kind === 'pedestal' ||
+    kind === 'fireplace' ||
+    kind === 'wardrobe_vanity' ||
+    kind === 'luggage_rack'
   );
 }
