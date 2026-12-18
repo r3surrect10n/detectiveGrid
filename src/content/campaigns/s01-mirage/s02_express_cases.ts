@@ -2,30 +2,32 @@ import type { CaseDef } from '../../../systems/grid/types';
 
 export const EXPRESS_CASES: CaseDef[] = [
   // =========================================================================
-  // CASE #05 (Chapter 2, Case 1 · 6×6) — Intro to M05 Line of Sight through doors
+  // CASE #05 (Chapter 2, Case 1 · 6×6) — Intro to M05 Doorway Sightline
   // =========================================================================
   {
     id: 's02_c01_carriage',
     title: 'Дело #05 · Билет до полуночи',
-    subtitle: 'Глава 2 · 6×6 · Новое правило: прямой обзор через двери',
+    subtitle: 'Глава 2 · 6×6 · Новое правило: обзор сквозь открытую дверь',
     intro:
-      '«Ночной экспресс» едва миновал первый семафор, когда в вагоне первого класса нашли тело нотариуса Гектора. Новое правило главы — прямой взгляд: свидетель видит предмет по горизонтали или вертикали сквозь открытую дверь, а глухая стена перегородки перекрывает обзор.',
+      '«Ночной экспресс» едва миновал первый семафор, когда в вагоне первого класса нашли тело нотариуса Гектора. В поезде купе разделены глухими перегородками: внутри своей комнаты пассажир видит всё, а из соседнего купе — только по прямой сквозь распахнутую дверь. Нажми на улику на полу, чтобы увидеть золотой луч обзора через двери.',
     floorplan: {
       size: 6,
+      environment: 'train',
+      trainAxis: 'horizontal',
       rooms: {
         coupe_a: { id: 'coupe_a', name: 'Купе № 1', theme: 'navy' },
         coupe_b: { id: 'coupe_b', name: 'Купе № 2', theme: 'emerald' },
         corridor: { id: 'corridor', name: 'Коридор', theme: 'parquet' },
         buffet: { id: 'buffet', name: 'Буфет', theme: 'burgundy' },
-        vestibule: { id: 'vestibule', name: 'Тамбур', theme: 'cream' },
+        coupe_c: { id: 'coupe_c', name: 'Купе № 3', theme: 'ochre' },
       },
       roomGrid: [
         ['coupe_a', 'coupe_a', 'coupe_a', 'coupe_b', 'coupe_b', 'coupe_b'],
         ['coupe_a', 'coupe_a', 'coupe_a', 'coupe_b', 'coupe_b', 'coupe_b'],
         ['corridor', 'corridor', 'corridor', 'corridor', 'corridor', 'corridor'],
         ['corridor', 'corridor', 'corridor', 'corridor', 'corridor', 'corridor'],
-        ['buffet', 'buffet', 'buffet', 'vestibule', 'vestibule', 'vestibule'],
-        ['buffet', 'buffet', 'buffet', 'vestibule', 'vestibule', 'vestibule'],
+        ['buffet', 'buffet', 'buffet', 'coupe_c', 'coupe_c', 'coupe_c'],
+        ['buffet', 'buffet', 'buffet', 'coupe_c', 'coupe_c', 'coupe_c'],
       ],
       furniture: [
         { r: 0, c: 0, kind: 'train_seat', rot: 90 },
@@ -35,26 +37,26 @@ export const EXPRESS_CASES: CaseDef[] = [
         { r: 0, c: 4, kind: 'train_seat', rot: 180 },
         { r: 1, c: 5, kind: 'train_seat', rot: 270 },
         { r: 2, c: 0, kind: 'luggage_rack', rot: 270 },
-        { r: 3, c: 5, kind: 'round_table' },
+        { r: 3, c: 5, kind: 'luggage_rack', rot: 90 },
         { r: 4, c: 0, kind: 'cafe_counter', rot: 0 },
-        { r: 5, c: 0, kind: 'armchair', rot: 45 },
+        { r: 5, c: 0, kind: 'train_seat', rot: 90 },
         { r: 5, c: 2, kind: 'dining_table' },
-        { r: 4, c: 3, kind: 'armchair', rot: 315 },
-        { r: 4, c: 5, kind: 'plant' },
-        { r: 5, c: 4, kind: 'sofa', rot: 180 },
+        { r: 4, c: 3, kind: 'luggage_rack', rot: 180 },
+        { r: 4, c: 5, kind: 'bed', rot: 270 },
+        { r: 5, c: 4, kind: 'train_seat', rot: 0 },
       ],
       doors: [
         { r: 1, c: 1, side: 'bottom' },
         { r: 1, c: 4, side: 'bottom' },
         { r: 3, c: 1, side: 'bottom' },
         { r: 3, c: 4, side: 'bottom' },
-        { r: 5, c: 5, side: 'right' },
+        { r: 2, c: 5, side: 'right' },
       ],
       windows: [
         { r: 0, c: 0, side: 'top' },
-        { r: 0, c: 5, side: 'top' },
+        { r: 0, c: 4, side: 'top' },
         { r: 5, c: 0, side: 'bottom' },
-        { r: 5, c: 3, side: 'bottom' },
+        { r: 5, c: 4, side: 'bottom' },
       ],
       evidence: [{ r: 2, c: 4, kind: 'ticket', ownerId: 'marcel' }],
     },
@@ -67,10 +69,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         followUp: {
           suspectId: 'marcel',
           initialClue:
-            '«Компостер щёлкнул у меня в руках, когда поезд дёрнулся. Мой билет улетел в коридор — осмотрите его сначала.»',
+            '«Когда поезд дёрнулся у семафора, компостер выскочил из рук — и пробитый билет улетел в коридор. Сначала подберите его с пола.»',
         },
         inspectionNote:
-          'На обороте билета штамп **«Купе № 2»** и свежий след сургуча от **красной ленты**. Прямая линия отсюда ведёт сквозь открытую дверь прямо в **Купе № 2** — и в другую сторону в **Тамбур**.',
+          'На корешке штамп **«Купе № 2»** и свежий след сургуча от **красной ленты**. Прямо через открытую дверь отсюда просматриваются места в **Купе № 2** и **Купе № 3**.',
       },
     ],
     suspects: [
@@ -82,7 +84,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#214663',
         ringColor: '#90C2FF',
         evidenceKind: 'ticket',
-        clue: '«Да, это мой корешок! Я сидел **на кресле купе** в **Купе № 2** и прямо сквозь открытую дверь **видел этот билет** на полу коридора.»',
+        clue: '«Да, это мой корешок! Я сидел **на сиденье в Купе № 2** прямо напротив открытой двери — сквозь проём **видел этот билет** на ковре коридора.»',
         constraints: [
           { type: 'in_room', roomId: 'coupe_b' },
           { type: 'on_furniture', kind: 'train_seat' },
@@ -96,7 +98,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/madame_lucienne.webp',
         accent: '#5A2431',
         ringColor: '#E88DA4',
-        clue: '«Я сидела **на пассажирском сиденье** в **Купе № 2**, но с моего места коридорный билет **не было видно** — закрывала перегородка.»',
+        clue: '«Я дремала **на сиденье в Купе № 2**, но в стороне за глухой перегородкой — дверь в коридор оставалась сбоку, так что **пробитый билет** я оттуда не видела.»',
         constraints: [
           { type: 'in_room', roomId: 'coupe_b' },
           { type: 'on_furniture', kind: 'train_seat' },
@@ -110,11 +112,11 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/diva_aurora.webp',
         accent: '#1F4E46',
         ringColor: '#67D5B5',
-        clue: '«Я шла по **Коридору** вплотную к **багажной полке** и по прямой вдоль прохода **видела пробитый билет** на полу.»',
+        clue: '«Вагон качнуло, и я едва не ударилась о **багажную полку** в **Коридоре** — прямо у выхода из Купе № 1.»',
         constraints: [
           { type: 'in_room', roomId: 'corridor' },
           { type: 'adjacent_to_furniture', kind: 'luggage_rack' },
-          { type: 'sees_evidence', kind: 'ticket' },
+          { type: 'in_row', row: 2 },
         ],
       },
       {
@@ -124,10 +126,9 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/engineer_clark.webp',
         accent: '#543A23',
         ringColor: '#E2C382',
-        clue: '«Я стоял в **Коридоре** в стороне — **билет на полу мне виден не был**, и в **Коридоре** кроме меня и Авроры никого не было.»',
+        clue: '«Я шёл по **Коридору** проверять тормозной кран — кроме меня и Авроры, никого в проходе не было, нотариуса я там не встречал.»',
         constraints: [
           { type: 'in_room', roomId: 'corridor' },
-          { type: 'not_sees_evidence', kind: 'ticket' },
           { type: 'not_same_room_as', targetId: 'hector' },
         ],
       },
@@ -139,11 +140,12 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#4C3B69',
         ringColor: '#C9A8FF',
         confession:
-          '«Гектор вёз в портфеле мой контракт с Бароном — кабальный на десять лет! В конверте с красной лентой написали, в какой минуте он останется один у буфета...»',
-        clue: '«Я грела руки **в кресле** у **окна** — из моего уголка **билет в коридоре не просматривался**.»',
+          '«Гектор вёз в портфеле мой кабальный контракт с Бароном! В конверте с красной лентой написали, что он ждёт кофе в Буфете совсем один...»',
+        clue: '«Я грелась с чашкой чая **на сиденье у окна**, но не в Купе № 1. Дверь в коридор выходила в другую сторону, и **пробитого билета** из-за перегородки я не видела.»',
         constraints: [
-          { type: 'on_furniture', kind: 'armchair' },
+          { type: 'on_furniture', kind: 'train_seat' },
           { type: 'adjacent_to_window' },
+          { type: 'not_in_room', roomId: 'coupe_a' },
           { type: 'not_sees_evidence', kind: 'ticket' },
         ],
       },
@@ -155,7 +157,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#2B3A42',
         ringColor: '#7CB8FF',
         isVictim: true,
-        clue: '«Осмотр тела: нотариус консорциума Гектор погиб **наедине с убийцей** в одной из комнат вагона. Убери остальных по показаниям — и увидишь, в какой комнате он остался с виновником.»',
+        clue: '«Осмотр тела: нотариус консорциума Гектор погиб **наедине с убийцей** в одном из помещений вагона. Расставь остальных пассажиров — и увидишь, кто остался с ним один на один.»',
         constraints: [{ type: 'alone_with_killer' }],
       },
     ],
@@ -181,28 +183,30 @@ export const EXPRESS_CASES: CaseDef[] = [
           proof: 'Гастроли',
           label: 'Гектор отменил гастроли оперной дивы Авроры',
           correct: false,
-          wrongFeedback: 'Аврора ехала в Оперу без спора с нотариусом — в Буфете с ним осталась Клара.',
+          wrongFeedback: 'Аврора шла по Коридору — в Буфете с нотариусом осталась Клара.',
         },
       ],
     },
   },
 
   // =========================================================================
-  // CASE #06 (Chapter 2, Case 2 · 6×6) — Dining Car: Dual Sightlines (Sees vs Blocked)
+  // CASE #06 (Chapter 2, Case 2 · 6×6) — Dining Car: Doorway Sightlines from Kitchen & Salon
   // =========================================================================
   {
     id: 's02_c02_dining',
     title: 'Дело #06 · Вагон-ресторан',
-    subtitle: 'Глава 2 · 6×6 · Две улики и перекрытый обзор',
+    subtitle: 'Глава 2 · 6×6 · Две открытые двери и две скрытые улики',
     intro:
-      'В полночь вагон-ресторан опустел, а утром у стойки нашли управляющего буфетом Антона без дыхания. На ковре зала катается пустой флакон снотворного, а в баре блестит сорванное жемчужное ожерелье. Проследи линии взгляда через двери кухни и салона!',
+      'В полночь вагон-ресторан опустел, а после прохода тоннеля в зале нашли управляющего Антона. На ковре зала катается пустой флакон снотворного, а у стойки буфета блестит порванное ожерелье. Проследи, кто из соседних отсеков мог видеть улики сквозь открытые двери.',
     floorplan: {
       size: 6,
+      environment: 'train',
+      trainAxis: 'horizontal',
       rooms: {
-        kitchen: { id: 'kitchen', name: 'Кухня', theme: 'cream' },
+        kitchen: { id: 'kitchen', name: 'Камбуз', theme: 'cream' },
         dining: { id: 'dining', name: 'Ресторан', theme: 'burgundy' },
-        bar: { id: 'bar', name: 'Бар', theme: 'emerald' },
-        salon: { id: 'salon', name: 'Салон', theme: 'ochre' },
+        bar: { id: 'bar', name: 'Буфет', theme: 'emerald' },
+        salon: { id: 'salon', name: 'Купе-салон', theme: 'navy' },
       },
       roomGrid: [
         ['kitchen', 'kitchen', 'dining', 'dining', 'dining', 'dining'],
@@ -218,23 +222,24 @@ export const EXPRESS_CASES: CaseDef[] = [
         { r: 0, c: 3, kind: 'dining_table' },
         { r: 0, c: 5, kind: 'dining_table' },
         { r: 2, c: 3, kind: 'round_table' },
-        { r: 2, c: 4, kind: 'plant' },
+        { r: 2, c: 4, kind: 'luggage_rack', rot: 90 },
         { r: 3, c: 0, kind: 'bar_counter', rot: 0 },
-        { r: 5, c: 1, kind: 'sofa', rot: 180 },
-        { r: 5, c: 5, kind: 'armchair', rot: 225 },
-        { r: 5, c: 4, kind: 'plant' },
+        { r: 5, c: 1, kind: 'train_seat', rot: 0 },
+        { r: 5, c: 5, kind: 'train_seat', rot: 270 },
+        { r: 5, c: 4, kind: 'luggage_rack', rot: 180 },
       ],
       doors: [
         { r: 1, c: 1, side: 'right' },
         { r: 3, c: 2, side: 'bottom' },
         { r: 3, c: 3, side: 'bottom' },
         { r: 4, c: 2, side: 'right' },
-        { r: 5, c: 3, side: 'bottom' },
+        { r: 2, c: 5, side: 'right' },
       ],
       windows: [
         { r: 0, c: 1, side: 'top' },
         { r: 0, c: 4, side: 'top' },
         { r: 5, c: 0, side: 'bottom' },
+        { r: 5, c: 3, side: 'bottom' },
       ],
       evidence: [
         { r: 1, c: 3, kind: 'vial', ownerId: 'henri' },
@@ -250,10 +255,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         followUp: {
           suspectId: 'henri',
           initialClue:
-            '«С кухни я слышал звон стекла в зале. Покажете мне этот пузырёк — скажу, откуда точно его заметил.»',
+            '«С камбуза я слышал звон стекла в обеденном зале. Поднимите пузырёк — и я скажу, откуда именно его заметил.»',
         },
         inspectionNote:
-          'На этикетке — **поварская пометка** и следы **красной сургучной печати**. Прямая линия взгляда отсюда уходит через дверь на **Кухню** и вниз через проём в **Салон**.',
+          'На этикетке — **поварская пометка** и след **красной сургучной печати**. Сквозь открытые двери отсюда видны места прямо в **Камбузе** и в **Купе-салоне**.',
       },
       {
         r: 4,
@@ -263,10 +268,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         followUp: {
           suspectId: 'lucienne',
           initialClue:
-            '«Моё жемчужное колье лопнуло, когда я отшатнулась в дверях! Найдите его — и я вспомню, где именно стояла.»',
+            '«Когда состав затормозил, застёжка моего колье лопнула у двери буфета! Осмотрите бусины — я вспомню, где стояла.»',
         },
         inspectionNote:
-          'Застёжка погнута о дверной косяк **Бара**; бусины раскатились вдоль прямой линии, ведущей сквозь проём в **Салон**.',
+          'Жемчужины рассыпались по полу **Буфета** прямо напротив распахнутой двери, ведущей в **Купе-салон**.',
       },
     ],
     suspects: [
@@ -278,7 +283,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#543A23',
         ringColor: '#E2C382',
         evidenceKind: 'vial',
-        clue: '«Я был на **Кухне** прямо **напротив дверного проёма** — **видел этот флакон** в зале, и при этом стоял **у самой рабочей стойки**.»',
+        clue: '«Я стоял на **Камбузе** прямо **у плиты-стойки** напротив двери — сквозь проём своими глазами **видел этот флакон**, катившийся по ковру зала!»',
         constraints: [
           { type: 'in_room', roomId: 'kitchen' },
           { type: 'sees_evidence', kind: 'vial' },
@@ -292,7 +297,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/diva_aurora.webp',
         accent: '#1F4E46',
         ringColor: '#67D5B5',
-        clue: '«Я присела **на стул** на **Кухне**, чтобы попросить горячего чая — **флакона** с моего места не было видно.»',
+        clue: '«Я забежала на **Камбуз** за горячим чаем с лимоном и присела **на стул** в углу — дверь в зал была сбоку, так что ничего там не видела.»',
         constraints: [
           { type: 'in_room', roomId: 'kitchen' },
           { type: 'on_furniture', kind: 'chair' },
@@ -305,10 +310,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/engineer_clark.webp',
         accent: '#214663',
         ringColor: '#90C2FF',
-        clue: '«Я сидел **в кресле** в **Салоне** у дальней перегородки — **ни флакона, ни ожерелья** я не видел.»',
+        clue: '«Я отдыхал **на сиденье** в дальнем углу **Купе-салона** — обе двери остались за перегородкой, так что **ни флакона, ни ожерелья** я оттуда не видел.»',
         constraints: [
           { type: 'in_room', roomId: 'salon' },
-          { type: 'on_furniture', kind: 'armchair' },
+          { type: 'on_furniture', kind: 'train_seat' },
           { type: 'not_sees_evidence', kind: 'vial' },
           { type: 'not_sees_evidence', kind: 'necklace' },
         ],
@@ -321,7 +326,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#5A2431',
         ringColor: '#E88DA4',
         evidenceKind: 'necklace',
-        clue: '«Вот оно! Я стояла в **Салоне** на пересечении проёмов — по прямой сквозь одну дверь **видела своё ожерелье** в баре, а сквозь другую — **флакон** в ресторане!»',
+        clue: '«Вот оно! Я замерла в **Купе-салоне** прямо напротив двух распахнутых дверей — в одну **видела своё ожерелье** в Буфете, а в другую — **флакон** в Ресторане!»',
         constraints: [
           { type: 'in_room', roomId: 'salon' },
           { type: 'sees_evidence', kind: 'necklace' },
@@ -336,13 +341,12 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#4C3B69',
         ringColor: '#C9A8FF',
         confession:
-          '«Управляющий грозил передать полиции рецепт моего снотворного, которым торговали ещё в «Мираже»! Письмо с красной лентой подсказало, что он в зале совсем один...»',
-        clue: '«Я ужинал в **Ресторане** прямо **у обеденного стола** — но **далеко от окна**, и **флакона** по прямой от меня не было видно.»',
+          '«Управляющий грозил передать полиции рецепт моего снотворного ещё из «Миража»! Письмо с красной лентой подсказало, что он в зале совсем один...»',
+        clue: '«Я задержался в **Ресторане** прямо **у обеденного стола** — но подальше от ночного **окна**, там сильно дуло.»',
         constraints: [
           { type: 'in_room', roomId: 'dining' },
           { type: 'adjacent_to_furniture', kind: 'dining_table' },
           { type: 'not_adjacent_to_window' },
-          { type: 'not_sees_evidence', kind: 'vial' },
         ],
       },
       {
@@ -353,7 +357,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#2B3A42',
         ringColor: '#7CB8FF',
         isVictim: true,
-        clue: '«Осмотр тела: управляющий Антон погиб **наедине с убийцей** в одной из комнат вагона-ресторана.»',
+        clue: '«Осмотр тела: управляющий вагоном-рестораном Антон погиб **наедине с убийцей** в одном из помещений вагона.»',
         constraints: [{ type: 'alone_with_killer' }],
       },
     ],
@@ -363,9 +367,9 @@ export const EXPRESS_CASES: CaseDef[] = [
         {
           id: 'opt_necklace',
           proof: 'Ожерелье',
-          label: 'Жемчужное ожерелье Люсьен, порванное у порога бара',
+          label: 'Жемчужное ожерелье Люсьен, порванное у порога буфета',
           correct: false,
-          wrongFeedback: 'Люсьен оставалась в Салоне — её колье лишь подтвердило её линию взгляда.',
+          wrongFeedback: 'Люсьен оставалась в Купе-салоне — её колье лишь подтвердило обзор сквозь дверь.',
         },
         {
           id: 'opt_vial',
@@ -376,29 +380,31 @@ export const EXPRESS_CASES: CaseDef[] = [
         },
         {
           id: 'opt_menu',
-          proof: 'Кухня',
+          proof: 'Камбуз',
           label: 'Спор Шефа Анри с управляющим из-за поставок',
           correct: false,
-          wrongFeedback: 'Шеф Анри не выходил с Кухни — в Ресторане наедине с жертвой был другой гость.',
+          wrongFeedback: 'Шеф Анри не выходил с Камбуза — в Ресторане наедине с жертвой был другой гость.',
         },
       ],
     },
   },
 
   // =========================================================================
-  // CASE #07 (Chapter 2, Case 3 · 7×7) — Sleeper Car #4: Narrow Corridor & Twin Doors
+  // CASE #07 (Chapter 2, Case 3 · 7×7) — Sleeper Car #4: Vertical Corridor & Twin Doors
   // =========================================================================
   {
     id: 's02_c03_sleeper',
     title: 'Дело #07 · Спальный вагон № 4',
-    subtitle: 'Глава 2 · 7×7 · Узкий коридор и две линии обзора',
+    subtitle: 'Глава 2 · 7×7 · Узкий коридор и встречные двери купе',
     intro:
-      'В два часа ночи поезд резко замедлил ход у переезда. В спальном вагоне № 4 обнаружили тело ревизора консорциума Карла. В узком коридоре лежат остановившиеся карманные часы и белая перчатка — прямо напротив дверей двух купе.',
+      'В два часа ночи состав резко сбросил ход перед мостом. В спальном вагоне № 4 нашли тело ревизора Карла. На ковре узкого коридора лежат остановившиеся карманные часы и белая перчатка — прямо напротив распахнутых дверей двух спальных купе.',
     floorplan: {
       size: 7,
+      environment: 'train',
+      trainAxis: 'vertical',
       rooms: {
         coupe1: { id: 'coupe1', name: 'Купе № 1', theme: 'navy' },
-        coupe2: { id: 'coupe2', name: 'Кладовая', theme: 'burgundy' },
+        coupe2: { id: 'coupe2', name: 'Багажное', theme: 'burgundy' },
         corridor: { id: 'corridor', name: 'Коридор', theme: 'parquet' },
         lux: { id: 'lux', name: 'Люкс', theme: 'emerald' },
         service: { id: 'service', name: 'Служебное', theme: 'cream' },
@@ -415,7 +421,7 @@ export const EXPRESS_CASES: CaseDef[] = [
       furniture: [
         { r: 0, c: 0, kind: 'bed', rot: 90 },
         { r: 1, c: 0, kind: 'train_seat', rot: 90 },
-        { r: 2, c: 1, kind: 'sofa', rot: 180 },
+        { r: 2, c: 1, kind: 'train_seat', rot: 180 },
         { r: 4, c: 0, kind: 'luggage_rack', rot: 0 },
         { r: 0, c: 6, kind: 'bed', rot: 270 },
         { r: 1, c: 5, kind: 'round_table' },
@@ -425,7 +431,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         { r: 6, c: 1, kind: 'luggage_rack', rot: 0 },
         { r: 5, c: 3, kind: 'desk', rot: 0 },
         { r: 5, c: 4, kind: 'chair', rot: 90 },
-        { r: 6, c: 6, kind: 'plant' },
+        { r: 6, c: 6, kind: 'luggage_rack', rot: 180 },
       ],
       doors: [
         { r: 1, c: 2, side: 'right' },
@@ -435,10 +441,11 @@ export const EXPRESS_CASES: CaseDef[] = [
         { r: 0, c: 3, side: 'top' },
       ],
       windows: [
-        { r: 0, c: 1, side: 'top' },
-        { r: 2, c: 0, side: 'left' },
+        { r: 1, c: 0, side: 'left' },
+        { r: 3, c: 0, side: 'left' },
         { r: 1, c: 6, side: 'right' },
-        { r: 6, c: 4, side: 'bottom' },
+        { r: 4, c: 6, side: 'right' },
+        { r: 5, c: 6, side: 'right' },
       ],
       evidence: [
         { r: 1, c: 3, kind: 'pocket_watch', ownerId: 'marcel' },
@@ -454,10 +461,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         followUp: {
           suspectId: 'marcel',
           initialClue:
-            '«Стрелки встали ровно в два часа, но сперва поднимите часы с ковра — там на крышке номер купе.»',
+            '«Стрелки встали ровно в два часа ночи — сперва поднимите часы с ковра коридора, там на крышке номер купе.»',
         },
         inspectionNote:
-          'Крышка часов помята у порога **Купе № 1**; внутри прижата записка с **красной лентой**: *«02:00 — вагон № 4»*. Отсюда прямая линия уходит в **Купе № 1** и вдоль всего **Коридора**.',
+          'Крышка часов помята прямо у порога **Купе № 1**; внутри вложена записка с **красной лентой**: *«02:00 — вагон № 4»*. Сквозь открытую дверь часы видны прямо вглубь **Купе № 1**.',
       },
       {
         r: 4,
@@ -467,10 +474,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         followUp: {
           suspectId: 'beatrice',
           initialClue:
-            '«Кажется, я обронила перчатку, когда приоткрыла дверь Люкс-купе. Осмотрите её — там вышита моя монограмма.»',
+            '«Я вздрогнула от тормозов и обронила перчатку в проём! Осмотрите её — там вышита моя монограмма.»',
         },
         inspectionNote:
-          'Шёлковая перчатка лежит ровно напротив двери **Люкс-купе** — изнутри её видно по прямой, если сидеть на пассажирском сиденье напротив проёма.',
+          'Шёлковая перчатка лежит прямо напротив двери **Люкса** — её видно изнутри купе, если сидеть на сиденье ровно напротив проёма.',
       },
     ],
     suspects: [
@@ -482,7 +489,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#214663',
         ringColor: '#90C2FF',
         evidenceKind: 'pocket_watch',
-        clue: '«Я проверял замок, присев **на сиденье** в **Купе № 1**, и прямо через открытую дверь **видел эти карманные часы** в коридоре.»',
+        clue: '«Я проверял защёлку окна, присев **на сиденье в Купе № 1**, и прямо через распахнутую дверь **видел эти карманные часы** в коридоре.»',
         constraints: [
           { type: 'in_room', roomId: 'coupe1' },
           { type: 'on_furniture', kind: 'train_seat' },
@@ -497,7 +504,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#5A2431',
         ringColor: '#E88DA4',
         evidenceKind: 'glove',
-        clue: '«Да, моя перчатка! Я сидела **на пассажирском сиденье** в **Люкс-купе** и прямо сквозь проём **видела свою перчатку** в коридоре.»',
+        clue: '«Да, моя перчатка! Я сидела **на пассажирском сиденье в Люксе** и сквозь приоткрытую дверь **видела её на ковре** в коридоре.»',
         constraints: [
           { type: 'in_room', roomId: 'lux' },
           { type: 'on_furniture', kind: 'train_seat' },
@@ -511,7 +518,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/diva_aurora.webp',
         accent: '#1F4E46',
         ringColor: '#67D5B5',
-        clue: '«Я сидела в **Люкс-купе** **в кресле** — ни часов, ни перчатки из-за стены не видела.»',
+        clue: '«Я читала партитуру **в кресле в Люксе** — перегородка закрывала мне коридор, так что ни часов, ни перчатки я не видела.»',
         constraints: [
           { type: 'in_room', roomId: 'lux' },
           { type: 'on_furniture', kind: 'armchair' },
@@ -524,10 +531,12 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/pianist_leon.webp',
         accent: '#543A23',
         ringColor: '#E2C382',
-        clue: '«Я ждал проводника на **диване** в **Купе № 1** — проём оставался в стороне, и **часов мне видно не было**.»',
+        clue: '«Я присел **на сиденье в Купе № 1**, подальше от ночного **окна** — дверь оставалась сбоку за перегородкой, так что **часов** я не видел.»',
         constraints: [
           { type: 'in_room', roomId: 'coupe1' },
-          { type: 'on_furniture', kind: 'sofa' },
+          { type: 'on_furniture', kind: 'train_seat' },
+          { type: 'not_adjacent_to_window' },
+          { type: 'not_sees_evidence', kind: 'pocket_watch' },
         ],
       },
       {
@@ -537,11 +546,9 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/engineer_clark.webp',
         accent: '#4C3B69',
         ringColor: '#C9A8FF',
-        clue: '«Я стоял у самого входа в **Коридоре** — прямо вдоль всего прохода были **видны и часы, и перчатка**.»',
+        clue: '«Я только-только шагнул в **Коридор** через **переходную дверь** из соседнего вагона — и сразу увидел впереди рассыпанные вещи.»',
         constraints: [
           { type: 'in_room', roomId: 'corridor' },
-          { type: 'sees_evidence', kind: 'pocket_watch' },
-          { type: 'sees_evidence', kind: 'glove' },
           { type: 'in_row', row: 0 },
         ],
       },
@@ -554,12 +561,11 @@ export const EXPRESS_CASES: CaseDef[] = [
         ringColor: '#A9DF9C',
         confession:
           '«Ревизор Карл узнал, что я передавал копии планов «Миража»! В конверте с красной лентой написали, что он ждёт ревизию в служебном купе один...»',
-        clue: '«Я разбирал почту в **Служебном** прямо **у письменного стола**, стоя на полу, в стороне от стула и окна.»',
+        clue: '«Я разбирал путевые ведомости в **Служебном**, стоя **у письменного стола** — но на стул не садился, остался на ногах.»',
         constraints: [
           { type: 'in_room', roomId: 'service' },
           { type: 'empty_floor' },
           { type: 'adjacent_to_furniture', kind: 'desk' },
-          { type: 'not_adjacent_to_window' },
         ],
       },
       {
@@ -570,7 +576,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#2B3A42',
         ringColor: '#7CB8FF',
         isVictim: true,
-        clue: '«Осмотр тела: ревизор Карл погиб **наедине с убийцей** в одной из комнат спального вагона.»',
+        clue: '«Осмотр тела: ревизор Карл погиб **наедине с убийцей** в одном из помещений спального вагона.»',
         constraints: [{ type: 'alone_with_killer' }],
       },
     ],
@@ -596,25 +602,27 @@ export const EXPRESS_CASES: CaseDef[] = [
           proof: 'Перчатка',
           label: 'Беатрис поссорилась с ревизором из-за билета в Люкс',
           correct: false,
-          wrongFeedback: 'Беатрис не покидала Купе № 2 — в Служебном купе с Карлом был Поль.',
+          wrongFeedback: 'Беатрис не покидала Люкс — в Служебном купе с Карлом был Поль.',
         },
       ],
     },
   },
 
   // =========================================================================
-  // CASE #08 (Chapter 2 Finale · 7×7) — Emergency Brake before the Bridge (Sightline to Furniture + Clues)
+  // CASE #08 (Chapter 2 Finale · 7×7) — Emergency Brake before the Bridge
   // =========================================================================
   {
     id: 's02_c04_engine',
     title: 'Дело #08 · Стоп-кран перед мостом',
-    subtitle: 'Финал Главы 2 · 7×7 · Обзор на рояль и след в Оперу',
+    subtitle: 'Финал Главы 2 · 7×7 · Последний вагон и след в Оперу',
     intro:
-      'Перед самым виадуком кто-то рванул стоп-кран. В темноте вагона-салона погиб начальник поезда Ришар, а из его портфеля пропала телеграмма о следующей остановке. На полу лежат служебный жетон и блокнот с расписанием — раскрой последнее дело «Ночного экспресса»!',
+      'Перед самым виадуком кто-то рванул стоп-кран — состав с визгом замер над рекой. В темноте погиб начальник поезда Ришар, а из его портфеля пропала телеграмма о следующей остановке. Осмотри жетон проводника и блокнот с расписанием, чтобы закрыть рейс «Ночного экспресса»!',
     floorplan: {
       size: 7,
+      environment: 'train',
+      trainAxis: 'horizontal',
       rooms: {
-        luggage: { id: 'luggage', name: 'Багажный', theme: 'ochre' },
+        luggage: { id: 'luggage', name: 'Багажное', theme: 'ochre' },
         lounge: { id: 'lounge', name: 'Салон-вагон', theme: 'burgundy' },
         corridor: { id: 'corridor', name: 'Коридор', theme: 'parquet' },
         office: { id: 'office', name: 'Кабинет', theme: 'navy' },
@@ -632,7 +640,7 @@ export const EXPRESS_CASES: CaseDef[] = [
       furniture: [
         { r: 0, c: 0, kind: 'luggage_rack', rot: 0 },
         { r: 0, c: 2, kind: 'luggage_rack', rot: 0 },
-        { r: 1, c: 2, kind: 'armchair', rot: 225 },
+        { r: 1, c: 2, kind: 'train_seat', rot: 270 },
         { r: 0, c: 6, kind: 'piano', rot: 0 },
         { r: 1, c: 4, kind: 'round_table' },
         { r: 2, c: 6, kind: 'armchair', rot: 270 },
@@ -640,7 +648,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         { r: 5, c: 0, kind: 'desk', rot: 90 },
         { r: 5, c: 2, kind: 'bookshelf', rot: 0 },
         { r: 4, c: 1, kind: 'chair', rot: 0 },
-        { r: 6, c: 3, kind: 'armchair', rot: 315 },
+        { r: 6, c: 3, kind: 'train_seat', rot: 0 },
         { r: 4, c: 6, kind: 'luggage_rack', rot: 90 },
         { r: 5, c: 5, kind: 'train_seat', rot: 180 },
       ],
@@ -650,11 +658,12 @@ export const EXPRESS_CASES: CaseDef[] = [
         { r: 2, c: 3, side: 'bottom' },
         { r: 4, c: 1, side: 'bottom' },
         { r: 4, c: 3, side: 'right' },
-        { r: 6, c: 6, side: 'right' },
+        { r: 3, c: 0, side: 'left' },
+        { r: 5, c: 6, side: 'right' },
       ],
       windows: [
         { r: 0, c: 4, side: 'top' },
-        { r: 1, c: 6, side: 'right' },
+        { r: 0, c: 5, side: 'top' },
         { r: 6, c: 0, side: 'bottom' },
         { r: 6, c: 4, side: 'bottom' },
       ],
@@ -672,10 +681,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         followUp: {
           suspectId: 'marcel',
           initialClue:
-            '«Жетон сорвало, когда вагон рванул стоп-краном! Посмотрите, где он упал — и я точно назову, откуда его видел.»',
+            '«При рывке стоп-крана жетон сорвало с лацкана! Подберите его в салоне — и я скажу, откуда точно его видел.»',
         },
         inspectionNote:
-          'Медный жетон лежит у порога **Салон-вагона** прямо на линии двери из **Багажного отсека** — его видно из глубины Багажного по прямой горизонтали.',
+          'Медный жетон лежит у порога **Салон-вагона** прямо на линии открытых дверей из **Багажного** и **Коридора**.',
       },
       {
         r: 2,
@@ -685,10 +694,10 @@ export const EXPRESS_CASES: CaseDef[] = [
         followUp: {
           suspectId: 'clark',
           initialClue:
-            '«В моём блокноте отмечен перегон перед мостом. Поднимите его — и поймёте, откуда я смотрел в багажный отсек.»',
+            '«В моём блокноте отмечен перегон перед мостом. Поднимите его в багажном отсеке — сразу поймёте, откуда я его заметил.»',
         },
         inspectionNote:
-          'На развороте под **красной лентой** вклеена афиша: **«Оперный театр — премьера завтра в 20:00»**. От блокнота открыт прямой обзор вниз через дверь прямо в **Коридор**.',
+          'На развороте под **красной лентой** вклеена афиша: **«Оперный театр — премьера завтра в 20:00»**. От блокнота открыт прямой обзор вниз сквозь дверь в **Коридор**.',
       },
     ],
     suspects: [
@@ -700,7 +709,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#214663',
         ringColor: '#90C2FF',
         evidenceKind: 'badge',
-        clue: '«Я проверял чемоданы в **Багажном отсеке**, и прямо через открытую дверь в салон **видел свой жетон** на ковре.»',
+        clue: '«Я проверял пломбы на чемоданах в **Багажном** — и прямо сквозь открытую дверь в салон **видел свой жетон** на ковре.»',
         constraints: [
           { type: 'in_room', roomId: 'luggage' },
           { type: 'sees_evidence', kind: 'badge' },
@@ -715,7 +724,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#543A23',
         ringColor: '#E2C382',
         evidenceKind: 'notebook',
-        clue: '«Я присел **на откидной стул** в **Коридоре** и прямо сквозь открытую дверь вверх **видел свой блокнот** в багажном отсеке.»',
+        clue: '«Я переводил дух на **откидном стуле в Коридоре** — прямо передо мной была распахнута дверь в Багажное, и я **видел свой блокнот** на полу.»',
         constraints: [
           { type: 'in_room', roomId: 'corridor' },
           { type: 'on_furniture', kind: 'chair' },
@@ -729,11 +738,11 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/diva_aurora.webp',
         accent: '#1F4E46',
         ringColor: '#67D5B5',
-        clue: '«Я стояла в **Салон-вагоне** **у окна** и прямо по прямой вдоль стены **видела рояль**, но **рядом с креслами не стояла**.»',
+        clue: '«Я смотрела в ночное **окно Салон-вагона**, поближе к **круглому столику** — начальника поезда в Салон-вагоне со мной не было.»',
         constraints: [
           { type: 'in_room', roomId: 'lounge' },
           { type: 'adjacent_to_window' },
-          { type: 'sees_furniture', kind: 'piano' },
+          { type: 'adjacent_to_furniture', kind: 'round_table' },
           { type: 'not_same_room_as', targetId: 'richard' },
         ],
       },
@@ -744,10 +753,11 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/madame_lucienne.webp',
         accent: '#5A2431',
         ringColor: '#E88DA4',
-        clue: '«Я пережидала толчок **в кресле** в **Багажном отсеке**, прижавшись к **багажной полке**.»',
+        clue: '«Я пережидала толчок **на сиденье в Багажном** — дверь в салон осталась сбоку за перегородкой, так что **жетон** я оттуда не видела.»',
         constraints: [
           { type: 'in_room', roomId: 'luggage' },
-          { type: 'on_furniture', kind: 'armchair' },
+          { type: 'on_furniture', kind: 'train_seat' },
+          { type: 'not_sees_evidence', kind: 'badge' },
         ],
       },
       {
@@ -757,7 +767,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         portrait: './assets/portraits/lord_ashby.webp',
         accent: '#4C3B69',
         ringColor: '#C9A8FF',
-        clue: '«Я стоял в **Коридоре** у самой двери в салон — прямо сквозь проём **видел жетон**, а **блокнот был скрыт перегородкой**.»',
+        clue: '«Я стоял в **Коридоре** прямо на пороге Салон-вагона — **вплотную к медному жетону**, а вот в сторону Багажного стена закрывала **блокнот**.»',
         constraints: [
           { type: 'in_room', roomId: 'corridor' },
           { type: 'on_or_adjacent_evidence', kind: 'badge' },
@@ -773,7 +783,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         ringColor: '#F07A84',
         confession:
           '«Ришар вёз в Оперу чемодан с подлинными расписками консорциума! Письмо с красной лентой указало на Тамбур у стоп-крана — я хотела только остановить поезд...»',
-        clue: '«Я присела **на пассажирское сиденье** в **Тамбуре**, подальше от окна.»',
+        clue: '«Когда рванул стоп-кран, я схватилась за **сиденье в Тамбуре**, в шаге от переходной двери.»',
         constraints: [
           { type: 'in_room', roomId: 'vestibule' },
           { type: 'on_furniture', kind: 'train_seat' },
@@ -787,7 +797,7 @@ export const EXPRESS_CASES: CaseDef[] = [
         accent: '#2B3A42',
         ringColor: '#7CB8FF',
         isVictim: true,
-        clue: '«Осмотр тела: начальник поезда Ришар погиб **наедине с убийцей** в одной из комнат состава перед самым мостом.»',
+        clue: '«Осмотр тела: начальник поезда Ришар погиб **наедине с убийцей** в одном из помещений последнего вагона перед мостом.»',
         constraints: [{ type: 'alone_with_killer' }],
       },
     ],
@@ -806,14 +816,14 @@ export const EXPRESS_CASES: CaseDef[] = [
           proof: 'Рояль',
           label: 'Аврора спорила с начальником поезда о репетиции в салоне',
           correct: false,
-          wrongFeedback: 'Аврора оставалась в Салон-вагоне с Люсьен — убийство случилось не там.',
+          wrongFeedback: 'Аврора оставалась в Салон-вагоне одна — убийство случилось не там.',
         },
         {
           id: 'opt_schedule',
           proof: 'Расписание',
           label: 'Инженер Кларк перепутал расписание перегона',
           correct: false,
-          wrongFeedback: 'Кларк сидел в Кабинете один — ищи того, кто остался в Тамбуре с Ришаром.',
+          wrongFeedback: 'Кларк сидел в Коридоре с Эшби — ищи того, кто остался в Тамбуре с Ришаром.',
         },
       ],
     },

@@ -55,12 +55,17 @@ export function areCellsConnected(floorplan: FloorplanSpec, a: CellPos, b: CellP
 }
 
 /**
- * M05 Line of Sight: checks whether `from` has a clear orthogonal sightline
- * (same row or same column, different cell) to `target`.
- * Open doorways allow sightlines to pass between rooms; solid walls block them.
+ * M05 Line of Sight (common-sense doorway rule):
+ * - Inside the SAME room, a witness naturally sees every other cell in that room.
+ * - Across DIFFERENT rooms, a witness can see `target` ONLY along a straight
+ *   orthogonal line (same row or same column) passing through open doorways
+ *   with no solid walls in between.
  */
 export function canSeeCell(floorplan: FloorplanSpec, from: CellPos, target: CellPos): boolean {
   if (from.r === target.r && from.c === target.c) return false;
+  if (floorplan.roomGrid[from.r][from.c] === floorplan.roomGrid[target.r][target.c]) {
+    return true;
+  }
   if (from.r !== target.r && from.c !== target.c) return false;
 
   const dr = Math.sign(target.r - from.r);
@@ -73,6 +78,54 @@ export function canSeeCell(floorplan: FloorplanSpec, from: CellPos, target: Cell
     cur = next;
   }
   return true;
+}
+
+export interface SightlineRay {
+  from: CellPos;
+  to: CellPos;
+  cells: CellPos[];
+  passesDoor: boolean;
+}
+
+/**
+ * Computes the 4 orthogonal sightline rays radiating from `origin` until each hits
+ * a solid wall or board edge. Used to render the golden sightline beam in Chapter 2
+ * when the player taps an evidence prop.
+ */
+export function getSightlineRays(floorplan: FloorplanSpec, origin: CellPos): SightlineRay[] {
+  const rays: SightlineRay[] = [];
+  const originRoom = floorplan.roomGrid[origin.r][origin.c];
+  for (const [dr, dc] of ORTHO_DIRS) {
+    const cells: CellPos[] = [];
+    let cur: CellPos = { r: origin.r, c: origin.c };
+    let passesDoor = false;
+    while (true) {
+      const next: CellPos = { r: cur.r + dr, c: cur.c + dc };
+      if (
+        next.r < 0 ||
+        next.c < 0 ||
+        next.r >= floorplan.size ||
+        next.c >= floorplan.size
+      ) {
+        break;
+      }
+      if (!areCellsConnected(floorplan, cur, next)) break;
+      if (floorplan.roomGrid[next.r][next.c] !== originRoom) {
+        passesDoor = true;
+      }
+      cells.push(next);
+      cur = next;
+    }
+    if (cells.length > 0) {
+      rays.push({
+        from: origin,
+        to: cells[cells.length - 1],
+        cells,
+        passesDoor,
+      });
+    }
+  }
+  return rays;
 }
 
 export function satisfiesUnaryConstraint(

@@ -3402,6 +3402,31 @@ details.verdict-clues-reminder { display: block; max-height: none; }
   .verdict-formula div { overflow-wrap: anywhere; }
 }
 .chapter-letter { flex: none; }
+.case-play-shell.env-train {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(36, 68, 102, 0.34), transparent 64%),
+    linear-gradient(180deg, #09131e 0%, #0d1a29 52%, #071019 100%);
+}
+
+.case-play-shell.env-train .deco-header {
+  background: linear-gradient(180deg, rgba(16, 30, 46, 0.92), rgba(10, 20, 32, 0.96));
+  border-color: rgba(154, 184, 212, 0.42);
+}
+
+.case-play-shell.env-train .room-legend-pill {
+  background: rgba(13, 25, 39, 0.88);
+  border-color: rgba(154, 184, 212, 0.32);
+}
+
+.sightline-overlay line {
+  animation: sightlinePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes sightlinePulse {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 0.48; }
+}
+
 .mirage-ending {
   margin: auto;
   width: min(100%, 560px);

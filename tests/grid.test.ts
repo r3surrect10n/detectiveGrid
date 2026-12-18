@@ -84,8 +84,29 @@ describe('M01 grid state pure logic', () => {
     expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 3, c: 4 })).toBe(true);
     // Same row 3: E3 (2,4 Bar) CANNOT see C3 (2,2 Hall) because solid wall between D3 and E3!
     expect(canSeeCell(case2.floorplan, { r: 2, c: 4 }, { r: 2, c: 2 })).toBe(false);
-    // Same cell or diagonal is never a straight sightline
+    // Common sense: inside the SAME open room, diagonal visibility IS true!
+    expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 1, c: 5 })).toBe(true);
+    // Across DIFFERENT rooms diagonally is blocked (no direct doorway line)
+    expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 3, c: 5 })).toBe(false);
+    // Same cell is never a sightline
     expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 0, c: 4 })).toBe(false);
-    expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 1, c: 5 })).toBe(false);
+  });
+
+  it('test_ch2_never_uses_not_sees_evidence_in_same_room_as_clue', () => {
+    for (const c of EXPRESS_CASES) {
+      const sol = solveCase(c, 1).solutions[0];
+      expect(sol).toBeTruthy();
+      for (const s of c.suspects) {
+        const pos = sol[s.id];
+        const suspectRoom = c.floorplan.roomGrid[pos.r][pos.c];
+        for (const con of s.constraints) {
+          if (con.type === 'not_sees_evidence') {
+            const ev = c.floorplan.evidence.find((e) => e.kind === con.kind)!;
+            const evRoom = c.floorplan.roomGrid[ev.r][ev.c];
+            expect(suspectRoom).not.toBe(evRoom);
+          }
+        }
+      }
+    }
   });
 });

@@ -1,5 +1,6 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import palette from '../data/palette.json';
+import { getSightlineRays } from '../systems/grid/caseVerify';
 import { EvidenceSvg, type EvidenceKind } from './EvidenceSvg';
 import { FurnitureSvg } from './FurnitureSvg';
 import { isBlockingFurniture, type FurnitureKind } from './furnitureMeta';
@@ -45,6 +46,8 @@ export interface SuspectView {
 
 export interface FloorplanSpec {
   size: number;
+  environment?: 'hotel' | 'train';
+  trainAxis?: 'horizontal' | 'vertical';
   rooms: Record<string, FloorRoom>;
   roomGrid: string[][];
   furniture: FloorFurniture[];
@@ -67,6 +70,7 @@ export interface FloorplanViewProps {
   highlightCells?: Record<string, boolean>;
   highlightRoomId?: string | null;
   inspectedEvidenceKeys?: Record<string, boolean>;
+  sightlineOrigin?: { r: number; c: number } | null;
   onCellClick?: (r: number, c: number) => void;
   onCellRightClick?: (r: number, c: number) => void;
   onCellPointerDown?: (r: number, c: number, button: number) => void;
@@ -94,6 +98,7 @@ export function FloorplanView({
   highlightCells,
   highlightRoomId = null,
   inspectedEvidenceKeys,
+  sightlineOrigin = null,
   onCellClick,
   onCellRightClick,
   onCellPointerDown,
@@ -101,14 +106,17 @@ export function FloorplanView({
   onBoardPointerUp,
 }: FloorplanViewProps) {
   const { size, rooms, roomGrid, furniture, doors, windows, evidence } = spec;
-  const padLeft = 36;
-  const padTop = 36;
-  const padRight = 16;
-  const padBottom = 16;
+  const isTrain = spec.environment === 'train';
+  const trainAxis = spec.trainAxis ?? 'horizontal';
+  const padLeft = isTrain ? 62 : 36;
+  const padTop = isTrain ? 62 : 36;
+  const padRight = isTrain ? 42 : 16;
+  const padBottom = isTrain ? 42 : 16;
   const cell = 100;
   const boardPx = size * cell;
   const viewW = padLeft + boardPx + padRight;
   const viewH = padTop + boardPx + padBottom;
+  const sightlineRays = sightlineOrigin ? getSightlineRays(spec, sightlineOrigin) : [];
 
   const blockedSet = new Set<string>(
     furniture.filter((f) => isBlockingFurniture(f.kind)).map((f) => `${f.r},${f.c}`),
@@ -340,18 +348,154 @@ export function FloorplanView({
         })}
       </defs>
 
+      {/* Night Express exterior shell: drawn UNDER coordinate labels so A-G and 1-7 never get overlapped */}
+      {isTrain && (
+        <g className="train-exterior-shell" style={{ pointerEvents: 'none' }}>
+          {trainAxis === 'horizontal' ? (
+            <>
+              {/* Dark gravel railway trackbed */}
+              <rect x={padLeft - 42} y={padTop - 36} width={boardPx + 78} height={boardPx + 72} rx={8} fill="#070E17" opacity={0.86} />
+              {/* Wooden sleepers (шпалы) */}
+              {Array.from({ length: size * 3 + 3 }, (_, idx) => {
+                const sx = padLeft - 32 + idx * 32;
+                return (
+                  <g key={`sl-h-${idx}`} opacity={0.82}>
+                    <rect x={sx} y={padTop - 33} width={12} height={22} rx={1.5} fill="#4A3628" />
+                    <rect x={sx} y={padTop + boardPx + 11} width={12} height={22} rx={1.5} fill="#4A3628" />
+                  </g>
+                );
+              })}
+              {/* Gleaming steel rails along top & bottom */}
+              <line x1={padLeft - 42} y1={padTop - 22} x2={padLeft + boardPx + 36} y2={padTop - 22} stroke="#8FAAC0" strokeWidth={4.5} opacity={0.92} />
+              <line x1={padLeft - 42} y1={padTop - 22} x2={padLeft + boardPx + 36} y2={padTop - 22} stroke="#EBF4FC" strokeWidth={1.3} opacity={0.75} />
+              <line x1={padLeft - 42} y1={padTop + boardPx + 22} x2={padLeft + boardPx + 36} y2={padTop + boardPx + 22} stroke="#8FAAC0" strokeWidth={4.5} opacity={0.92} />
+              <line x1={padLeft - 42} y1={padTop + boardPx + 22} x2={padLeft + boardPx + 36} y2={padTop + boardPx + 22} stroke="#EBF4FC" strokeWidth={1.3} opacity={0.75} />
+
+              {/* Left & right accordion gangway couplers + brass buffers */}
+              {[padLeft - 34, padLeft + boardPx + 10].map((gx, gi) => (
+                <g key={`gangway-h-${gi}`}>
+                  <rect x={gx} y={padTop + boardPx / 2 - 72} width={24} height={144} rx={3} fill="#18222D" stroke="#859DB3" strokeWidth={2.2} />
+                  {[0, 1, 2, 3, 4, 5, 6].map((rib) => (
+                    <line
+                      key={rib}
+                      x1={gx + 2}
+                      y1={padTop + boardPx / 2 - 60 + rib * 20}
+                      x2={gx + 22}
+                      y2={padTop + boardPx / 2 - 60 + rib * 20}
+                      stroke="#394B5C"
+                      strokeWidth={3.2}
+                    />
+                  ))}
+                  <rect x={gi === 0 ? gx - 6 : gx + 23} y={padTop + 42} width={7} height={28} rx={2} fill="#E2C382" stroke="#1B2022" strokeWidth={1} />
+                  <rect x={gi === 0 ? gx - 6 : gx + 23} y={padTop + boardPx - 70} width={7} height={28} rx={2} fill="#E2C382" stroke="#1B2022" strokeWidth={1} />
+                </g>
+              ))}
+            </>
+          ) : (
+            <>
+              <rect x={padLeft - 36} y={padTop - 42} width={boardPx + 72} height={boardPx + 78} rx={8} fill="#070E17" opacity={0.86} />
+              {Array.from({ length: size * 3 + 3 }, (_, idx) => {
+                const sy = padTop - 32 + idx * 32;
+                return (
+                  <g key={`sl-v-${idx}`} opacity={0.82}>
+                    <rect x={padLeft - 33} y={sy} width={22} height={12} rx={1.5} fill="#4A3628" />
+                    <rect x={padLeft + boardPx + 11} y={sy} width={22} height={12} rx={1.5} fill="#4A3628" />
+                  </g>
+                );
+              })}
+              <line x1={padLeft - 22} y1={padTop - 42} x2={padLeft - 22} y2={padTop + boardPx + 36} stroke="#8FAAC0" strokeWidth={4.5} opacity={0.92} />
+              <line x1={padLeft - 22} y1={padTop - 42} x2={padLeft - 22} y2={padTop + boardPx + 36} stroke="#EBF4FC" strokeWidth={1.3} opacity={0.75} />
+              <line x1={padLeft + boardPx + 22} y1={padTop - 42} x2={padLeft + boardPx + 22} y2={padTop + boardPx + 36} stroke="#8FAAC0" strokeWidth={4.5} opacity={0.92} />
+              <line x1={padLeft + boardPx + 22} y1={padTop - 42} x2={padLeft + boardPx + 22} y2={padTop + boardPx + 36} stroke="#EBF4FC" strokeWidth={1.3} opacity={0.75} />
+
+              {[padTop - 34, padTop + boardPx + 10].map((gy, gi) => (
+                <g key={`gangway-v-${gi}`}>
+                  <rect x={padLeft + boardPx / 2 - 72} y={gy} width={144} height={24} rx={3} fill="#18222D" stroke="#859DB3" strokeWidth={2.2} />
+                  {[0, 1, 2, 3, 4, 5, 6].map((rib) => (
+                    <line
+                      key={rib}
+                      x1={padLeft + boardPx / 2 - 60 + rib * 20}
+                      y1={gy + 2}
+                      x2={padLeft + boardPx / 2 - 60 + rib * 20}
+                      y2={gy + 22}
+                      stroke="#394B5C"
+                      strokeWidth={3.2}
+                    />
+                  ))}
+                  <rect x={padLeft + 42} y={gi === 0 ? gy - 6 : gy + 23} width={28} height={7} rx={2} fill="#E2C382" stroke="#1B2022" strokeWidth={1} />
+                  <rect x={padLeft + boardPx - 70} y={gi === 0 ? gy - 6 : gy + 23} width={28} height={7} rx={2} fill="#E2C382" stroke="#1B2022" strokeWidth={1} />
+                </g>
+              ))}
+            </>
+          )}
+
+          {/* Riveted midnight-steel carriage body with golden Orient-Express pinstripe */}
+          <rect
+            x={padLeft - 14}
+            y={padTop - 14}
+            width={boardPx + 28}
+            height={boardPx + 28}
+            rx={16}
+            fill="#142436"
+            stroke="#E2C382"
+            strokeWidth={2.8}
+            filter="url(#softShadow)"
+          />
+          <rect
+            x={padLeft - 10}
+            y={padTop - 10}
+            width={boardPx + 20}
+            height={boardPx + 20}
+            rx={11}
+            fill="#0F1B28"
+            stroke="#506F8B"
+            strokeWidth={1.6}
+          />
+          {[
+            [padLeft - 8, padTop - 8],
+            [padLeft + boardPx + 8, padTop - 8],
+            [padLeft - 8, padTop + boardPx + 8],
+            [padLeft + boardPx + 8, padTop + boardPx + 8],
+          ].map(([rx, ry], ri) => (
+            <circle key={`rv-${ri}`} cx={rx} cy={ry} r={2.6} fill="#F2D28B" opacity={0.92} />
+          ))}
+
+          {/* Warm amber night-window light spilling outward onto the railway sleepers */}
+          {windows.map((w, wi) => {
+            const wx = padLeft + w.c * cell + cell / 2;
+            const wy = padTop + w.r * cell + cell / 2;
+            const gx = w.side === 'left' ? padLeft - 28 : w.side === 'right' ? padLeft + boardPx + 28 : wx;
+            const gy = w.side === 'top' ? padTop - 28 : w.side === 'bottom' ? padTop + boardPx + 28 : wy;
+            return (
+              <ellipse
+                key={`wglow-${wi}`}
+                cx={gx}
+                cy={gy}
+                rx={w.side === 'top' || w.side === 'bottom' ? 42 : 18}
+                ry={w.side === 'top' || w.side === 'bottom' ? 18 : 42}
+                fill="#F7CC6B"
+                opacity={0.28}
+              />
+            );
+          })}
+        </g>
+      )}
+
       {/* Column & row coordinates */}
       {Array.from({ length: size }, (_, c) => (
         <text
           key={`col-${c}`}
           x={padLeft + c * cell + cell / 2}
-          y={22}
+          y={isTrain ? 19 : 22}
           textAnchor="middle"
-          fill={palette.brass}
+          fill={palette.brassBright}
+          stroke={isTrain ? '#070E17' : undefined}
+          strokeWidth={isTrain ? 4 : undefined}
+          paintOrder="stroke"
           fontSize={size >= 8 ? 20 : 22}
           fontFamily="var(--font-display)"
           fontWeight={700}
-          opacity={0.92}
+          opacity={0.95}
         >
           {COLS[c]}
         </text>
@@ -359,29 +503,34 @@ export function FloorplanView({
       {Array.from({ length: size }, (_, r) => (
         <text
           key={`row-${r}`}
-          x={16}
+          x={isTrain ? 15 : 16}
           y={padTop + r * cell + cell / 2 + 7}
           textAnchor="middle"
-          fill={palette.brass}
+          fill={palette.brassBright}
+          stroke={isTrain ? '#070E17' : undefined}
+          strokeWidth={isTrain ? 4 : undefined}
+          paintOrder="stroke"
           fontSize={size >= 8 ? 20 : 22}
           fontFamily="var(--font-display)"
           fontWeight={700}
-          opacity={0.92}
+          opacity={0.95}
         >
           {r + 1}
         </text>
       ))}
 
       {/* Outer recessed shadow backing behind painted carved walnut walls */}
-      <rect
-        x={padLeft - 6}
-        y={padTop - 6}
-        width={boardPx + 12}
-        height={boardPx + 12}
-        rx={3}
-        fill="#1E1510"
-        filter="url(#softShadow)"
-      />
+      {!isTrain && (
+        <rect
+          x={padLeft - 6}
+          y={padTop - 6}
+          width={boardPx + 12}
+          height={boardPx + 12}
+          rx={3}
+          fill="#1E1510"
+          filter="url(#softShadow)"
+        />
+      )}
 
       {/* Cells */}
       {roomGrid.map((row, r) =>
@@ -653,6 +802,54 @@ export function FloorplanView({
           />
         ))}
       </g>
+
+      {/* M05 Golden Sightline Beam overlay (shows exactly which cells in neighboring compartments see an evidence prop through open doors) */}
+      {sightlineOrigin && sightlineRays.length > 0 && (
+        <g className="sightline-overlay" style={{ pointerEvents: 'none' }}>
+          {sightlineRays
+            .filter((ray) => ray.passesDoor)
+            .map((ray, idx) => {
+              const originRoom = roomGrid[sightlineOrigin.r][sightlineOrigin.c];
+              const x1 = padLeft + ray.from.c * cell + cell / 2;
+              const y1 = padTop + ray.from.r * cell + cell / 2;
+              const x2 = padLeft + ray.to.c * cell + cell / 2;
+              const y2 = padTop + ray.to.r * cell + cell / 2;
+              return (
+                <g key={`ray-${idx}`}>
+                  {ray.cells
+                    .filter((pos) => roomGrid[pos.r][pos.c] !== originRoom)
+                    .map((pos) => (
+                      <rect
+                        key={`rc-${pos.r}-${pos.c}`}
+                        x={padLeft + pos.c * cell + 5}
+                        y={padTop + pos.r * cell + 5}
+                        width={cell - 10}
+                        height={cell - 10}
+                        rx={5}
+                        fill="#F7D57E"
+                        fillOpacity={0.22}
+                        stroke="#F7D57E"
+                        strokeWidth={2.5}
+                        strokeDasharray="8 6"
+                      />
+                    ))}
+                  <line
+                    x1={x1}
+                    y1={y1}
+                    x2={x2}
+                    y2={y2}
+                    stroke="#FFF0B8"
+                    strokeWidth={4.5}
+                    strokeDasharray="12 8"
+                    strokeLinecap="round"
+                    opacity={0.9}
+                  />
+                  <circle cx={x2} cy={y2} r={7} fill="#FFF0B8" stroke="#1B2022" strokeWidth={2} />
+                </g>
+              );
+            })}
+        </g>
+      )}
 
       {/* Placed circular suspect portrait medallions */}
       {Object.entries(placedTokens).map(([key, suspectId]) => {

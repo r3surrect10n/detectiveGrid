@@ -155,9 +155,12 @@ export function CasePlayScreen({
   const [openEvidenceNote, setOpenEvidenceNote] = useState<FloorEvidenceNote | null>(null);
   const [highlightedRoomId, setHighlightedRoomId] = useState<string | null>(null);
   const [highlightedEvidenceKey, setHighlightedEvidenceKey] = useState<string | null>(null);
+  const [sightlineOrigin, setSightlineOrigin] = useState<{ r: number; c: number } | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
   const roomHighlightTimerRef = useRef<number | null>(null);
   const evidenceHighlightTimerRef = useRef<number | null>(null);
+  const sightlineTimerRef = useRef<number | null>(null);
+  const isTrainCase = caseDef.floorplan.environment === 'train';
 
   const shouldHighlightClues = useMemo(() => {
     if (settings.clueHighlightMode === 'always') return true;
@@ -191,7 +194,18 @@ export function CasePlayScreen({
     setHighlightedEvidenceKey(evKey);
     evidenceHighlightTimerRef.current = window.setTimeout(() => {
       setHighlightedEvidenceKey(null);
-    }, 1800);
+    }, 2400);
+
+    if (isTrainCase) {
+      const [er, ec] = evKey.split(',').map(Number);
+      if (sightlineTimerRef.current !== null) {
+        window.clearTimeout(sightlineTimerRef.current);
+      }
+      setSightlineOrigin({ r: er, c: ec });
+      sightlineTimerRef.current = window.setTimeout(() => {
+        setSightlineOrigin(null);
+      }, 4000);
+    }
   };
 
   // M02 Smart Hint
@@ -405,9 +419,16 @@ export function CasePlayScreen({
       setInspectedEvidence((prev) => ({ ...prev, [key]: true }));
       setCheckedClues((prev) => ({ ...prev, [evNote.followUp.suspectId]: false }));
       setOpenEvidenceNote(evNote);
+      if (isTrainCase) {
+        pulseEvidenceCell(key);
+      }
       playSound('clue_ping');
       platform.haptic('medium');
       return;
+    }
+    // On train cases, tapping an already-inspected floor evidence prop (when empty & X tool active) pulses its golden doorway sightline!
+    if (evNote && inspectedEvidence[key] && isTrainCase && button !== 2 && activeSlot === 'x' && !board.placedTokens[key]) {
+      pulseEvidenceCell(key);
     }
 
     if (button === 2 || activeSlot === 'x') {
@@ -609,7 +630,7 @@ export function CasePlayScreen({
       : null;
 
   return (
-    <main className="lookdev-shell case-play-shell">
+    <main className={`lookdev-shell case-play-shell ${isTrainCase ? 'env-train' : ''}`}>
       <div className="deco-corners" aria-hidden="true" />
 
       <header className="deco-header">
@@ -713,6 +734,7 @@ export function CasePlayScreen({
                 highlightCells={hintHighlight}
                 highlightRoomId={highlightedRoomId}
                 inspectedEvidenceKeys={totalEvidenceNotes > 0 ? inspectedEvidence : undefined}
+                sightlineOrigin={sightlineOrigin}
                 onCellPointerDown={handleCellPointerDown}
                 onCellPointerEnter={handleCellPointerEnter}
                 onBoardPointerUp={() => {
@@ -1094,7 +1116,11 @@ export function CasePlayScreen({
               type="button"
               className="briefing-start-btn"
               onClick={() => {
+                const closedKey = `${openEvidenceNote.r},${openEvidenceNote.c}`;
                 setOpenEvidenceNote(null);
+                if (isTrainCase) {
+                  pulseEvidenceCell(closedKey);
+                }
                 if (witness) {
                   setActiveSlot(witness.id);
                   setInspectedId(witness.id);
