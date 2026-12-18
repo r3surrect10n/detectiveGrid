@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { mirageComplete, SEASON1_CH1_BOARD } from '../src/content/campaigns/s01-mirage/evidence_board';
+import {
+  expressComplete,
+  mirageComplete,
+  operaComplete,
+  SEASON1_CH1_BOARD,
+  SEASON1_CH2_BOARD,
+  SEASON1_CH3_BOARD,
+  SEASON1_CH4_BOARD,
+  villaComplete,
+} from '../src/content/campaigns/s01-mirage/evidence_board';
 import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
+import { EXPRESS_CASES } from '../src/content/campaigns/s01-mirage/s02_express_cases';
+import { OPERA_CASES } from '../src/content/campaigns/s01-mirage/s03_opera_cases';
+import { VILLA_CASES } from '../src/content/campaigns/s01-mirage/s04_villa_cases';
 import { getBlockedCells } from '../src/systems/grid/caseVerify';
 import { investigationState } from '../src/systems/story/investigation';
 import {
@@ -33,8 +45,8 @@ describe('SaveData schema & progression', () => {
     }
   });
 
-  it('restores only the testimony unlocked by reachable floor evidence', () => {
-    for (const c of M01_CASES) {
+  it('restores only the testimony unlocked by reachable floor evidence across all 16 Season 1 cases', () => {
+    for (const c of [...M01_CASES, ...EXPRESS_CASES, ...OPERA_CASES, ...VILLA_CASES]) {
       const inspected: Record<string, boolean> = { '99,99': true };
       for (const note of c.evidenceNotes!) {
         const key = `${note.r},${note.c}`;
@@ -101,6 +113,32 @@ describe('SaveData schema & progression', () => {
     expect(save.unlockedEvidenceIds).toEqual(['ev_baton_card', 'ev_blueprint']);
     expect(getTotalStars(save)).toBe(6);
     expect(getDetectiveRank(getTotalStars(save))).toBe('Старший инспектор');
+  });
+
+  it('completes all 4 Season 1 chapters without duplicating evidence unlocks', () => {
+    let save = createDefaultSave();
+    const allCases = [...M01_CASES, ...EXPRESS_CASES, ...OPERA_CASES, ...VILLA_CASES];
+    for (const c of allCases) {
+      save = recordCampaignCaseSolved(save, c.id, 3, 10);
+      // Replay must not duplicate unlockedEvidenceIds
+      save = recordCampaignCaseSolved(save, c.id, 2, 12);
+    }
+    expect(save.unlockedEvidenceIds).toHaveLength(16);
+    expect(new Set(save.unlockedEvidenceIds).size).toBe(16);
+    expect(getTotalStars(save)).toBe(48);
+    expect(getDetectiveRank(getTotalStars(save))).toBe('Легенда дедукции');
+
+    save.foundBoardLinks = [
+      ...SEASON1_CH1_BOARD.links.map((l) => l.id),
+      ...SEASON1_CH2_BOARD.links.map((l) => l.id),
+      ...SEASON1_CH3_BOARD.links.map((l) => l.id),
+      ...SEASON1_CH4_BOARD.links.map((l) => l.id),
+    ];
+    const roundTripped = parseSaveData(JSON.stringify(save));
+    expect(mirageComplete(roundTripped)).toBe(true);
+    expect(expressComplete(roundTripped)).toBe(true);
+    expect(operaComplete(roundTripped)).toBe(true);
+    expect(villaComplete(roundTripped)).toBe(true);
   });
 
   it('tracks Daily calendar streak strictly (+1 only on consecutive day) and Ordinary counters separately', () => {

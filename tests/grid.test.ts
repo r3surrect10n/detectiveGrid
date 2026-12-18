@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
 import { EXPRESS_CASES } from '../src/content/campaigns/s01-mirage/s02_express_cases';
+import { OPERA_CASES } from '../src/content/campaigns/s01-mirage/s03_opera_cases';
+import { VILLA_CASES } from '../src/content/campaigns/s01-mirage/s04_villa_cases';
 import { areCellsConnected, canSeeCell, getBlockedCells, solveCase } from '../src/systems/grid/caseVerify';
 import {
   computeAutoCrosses,
@@ -12,7 +14,7 @@ import {
 } from '../src/systems/grid/gridState';
 
 describe('M01 cases uniqueness (0% guessing pillar)', () => {
-  for (const c of [...M01_CASES, ...EXPRESS_CASES]) {
+  for (const c of [...M01_CASES, ...EXPRESS_CASES, ...OPERA_CASES, ...VILLA_CASES]) {
     it(`test_case_${c.id}_has_exact_unique_solution_and_killer`, () => {
       const result = solveCase(c, 5);
       expect(result.solutionCount).toBe(1);
@@ -92,8 +94,8 @@ describe('M01 grid state pure logic', () => {
     expect(canSeeCell(case2.floorplan, { r: 0, c: 4 }, { r: 0, c: 4 })).toBe(false);
   });
 
-  it('test_ch2_never_uses_not_sees_evidence_in_same_room_as_clue', () => {
-    for (const c of EXPRESS_CASES) {
+  it('test_season1_never_uses_not_sees_evidence_in_same_room_as_clue', () => {
+    for (const c of [...M01_CASES, ...EXPRESS_CASES, ...OPERA_CASES, ...VILLA_CASES]) {
       const sol = solveCase(c, 1).solutions[0];
       expect(sol).toBeTruthy();
       for (const s of c.suspects) {
@@ -107,6 +109,34 @@ describe('M01 grid state pure logic', () => {
           }
         }
       }
+    }
+  });
+
+  it('test_season1_character_continuity_zero_resurrected_victims_or_freed_killers', () => {
+    const allCases = [...M01_CASES, ...EXPRESS_CASES, ...OPERA_CASES, ...VILLA_CASES];
+    expect(allCases).toHaveLength(16);
+    const deadOrArrested = new Set<string>();
+    for (const c of allCases) {
+      for (const s of c.suspects) {
+        expect(s.portrait).toMatch(/^\.\/assets\/portraits\/[a-z0-9_]+\.webp$/);
+        expect(
+          deadOrArrested.has(s.id),
+          `Continuity violation: ${s.id} (${s.name}) reappeared in ${c.id} after being killed or arrested earlier!`,
+        ).toBe(false);
+      }
+      const res = solveCase(c, 1);
+      expect(res.killerId).toBeTruthy();
+      const victim = c.suspects.find((s) => s.isVictim)!;
+      deadOrArrested.add(victim.id);
+      deadOrArrested.add(res.killerId!);
+
+      // Motive prompt must exist, have exactly 1 correct answer, and never leak killer's name
+      expect(c.motiveQuestion).toBeTruthy();
+      const correctCount = c.motiveQuestion!.options.filter((o) => o.correct).length;
+      expect(correctCount).toBe(1);
+      const killerSuspect = c.suspects.find((s) => s.id === res.killerId)!;
+      const killerToken = killerSuspect.name.split(' ').pop()!.toLowerCase();
+      expect(c.motiveQuestion!.prompt.toLowerCase()).not.toContain(killerToken);
     }
   });
 });

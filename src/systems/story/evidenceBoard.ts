@@ -11,7 +11,15 @@ export interface EvidenceNode {
     | 'punched_ticket'
     | 'sleep_vial'
     | 'stopped_watch'
-    | 'opera_poster';
+    | 'opera_poster'
+    | 'opera_mask'
+    | 'torn_score'
+    | 'stage_contract'
+    | 'villa_invite'
+    | 'broken_compass'
+    | 'vineyard_claim'
+    | 'judge_book'
+    | 'consortium_ring';
   /** Normalized board coordinates (0..100) for responsive SVG threads */
   x: number;
   y: number;

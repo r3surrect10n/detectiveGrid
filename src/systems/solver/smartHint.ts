@@ -131,7 +131,21 @@ export function computeSmartHint(
   const placedMap = parsePlacedToMap(placedTokens);
   const conflicts = findRowColConflicts(placedTokens);
 
-  // 1. First flag any row/column conflict
+  // Identify suspects whose full testimony is still locked behind an uninspected Story floor clue
+  const lockedByClue = new Map<string, { r: number; c: number; title: string }>();
+  if (inspectedEvidence && caseDef.evidenceNotes) {
+    for (const note of caseDef.evidenceNotes) {
+      if (!inspectedEvidence[`${note.r},${note.c}`]) {
+        lockedByClue.set(note.followUp.suspectId, {
+          r: note.r,
+          c: note.c,
+          title: note.title,
+        });
+      }
+    }
+  }
+
+  // 1. First flag any row/column conflict (always visible from basic rules)
   const conflictKeys = Object.keys(conflicts);
   if (conflictKeys.length > 0) {
     const key = conflictKeys[0];
@@ -147,83 +161,149 @@ export function computeSmartHint(
     };
   }
 
-  // 2. Flag any suspect currently placed on the wrong cell
-  for (const s of caseDef.suspects) {
-    const current = placedMap[s.id];
-    const expected = solution[s.id];
-    if (current && (current.r !== expected.r || current.c !== expected.c)) {
-      return {
-        kind: 'fix_mistake',
-        suspectId: s.id,
-        cell: current,
-        title: `Перепроверь «${s.name}»`,
-        explanation: `Позиция ${formatCoord(current)} не сходится с показаниями «${s.name}» или других гостей. Сними фишку и перечитай показание.`,
-      };
+  // Build the player's currently known case (locked suspects have no placement constraints yet!)
+  const knownCaseDef: CaseDef =
+    lockedByClue.size > 0
+      ? {
+          ...caseDef,
+          suspects: caseDef.suspects.map((s) =>
+            lockedByClue.has(s.id) ? { ...s, constraints: [] } : s,
+          ),
+        }
+      : caseDef;
+
+  // 2. Flag any suspect placed in direct violation of ALREADY-KNOWN constraints
+  // (In M06 killerLies cases, skip single-suspect constraint checks while clues are locked
+  // so we never falsely flag the killer's true position as a mistake!)
+  if (!caseDef.killerLies) {
+    for (const s of knownCaseDef.suspects) {
+      const current = placedMap[s.id];
+      if (!current) continue;
+      const validForKnown = getCandidateCells(knownCaseDef, s).some(
+        (pos) =>
+          pos.r === current.r &&
+          pos.c === current.c &&
+          s.constraints.every((con) => fitsRelativeToPlaced(knownCaseDef, pos, con, placedMap)),
+      );
+      if (!validForKnown) {
+        return {
+          kind: 'fix_mistake',
+          suspectId: s.id,
+          cell: current,
+          title: `Перепроверь «${s.name}»`,
+          explanation: `Позиция ${formatCoord(current)} противоречит уже открытому показанию «${s.name}». Сними фишку и перечитай показание.`,
+        };
+      }
     }
   }
 
-  // 3. All placed correctly!
-  if (Object.keys(placedMap).length === caseDef.suspects.length) {
+  // If all clues are inspected, also flag any subtle deduction error against the unique solution
+  if (lockedByClue.size === 0) {
+    for (const s of caseDef.suspects) {
+      const current = placedMap[s.id];
+      const expected = solution[s.id];
+      if (current && (current.r !== expected.r || current.c !== expected.c)) {
+        return {
+          kind: 'fix_mistake',
+          suspectId: s.id,
+          cell: current,
+          title: `Перепроверь «${s.name}»`,
+          explanation: `Позиция ${formatCoord(current)} не сходится с показаниями «${s.name}» или других гостей. Сними фишку и перечитай показание.`,
+        };
+      }
+    }
+  }
+
+  // 3. All placed correctly (and all clues inspected)!
+  if (Object.keys(placedMap).length === caseDef.suspects.length && lockedByClue.size === 0) {
     return {
       kind: 'ready_for_verdict',
       suspectId: null,
       cell: null,
       title: 'План полностью верен!',
-      explanation:
-        'Все персонажи стоят на своих местах! Посмотри, кто остался наедине с жертвой в одной комнате, и нажми «ВЕРДИКТ», чтобы вынести обвинение.',
+      explanation: caseDef.killerLies
+        ? 'Все персонажи на местах! Проверь, кто остался наедине с жертвой и чьё показание полностью ложно — и жми «ВЕРДИКТ».'
+        : 'Все персонажи стоят на своих местах! Посмотри, кто остался наедине с жертвой в одной комнате, и нажми «ВЕРДИКТ», чтобы вынести обвинение.',
     };
   }
 
-  // 4. Compute valid candidate cells for every unplaced suspect
+  // 4. Compute valid candidate cells using ONLY ALREADY-KNOWN constraints (never leak locked testimonies!)
   const usedRows = new Set<number>(Object.values(placedMap).map((p) => p.r));
   const usedCols = new Set<number>(Object.values(placedMap).map((p) => p.c));
-  const blocked = getBlockedCells(caseDef);
-  const unplaced = caseDef.suspects.filter((s) => !placedMap[s.id]);
+  const blocked = getBlockedCells(knownCaseDef);
+  const unplaced = knownCaseDef.suspects.filter((s) => !placedMap[s.id]);
 
-  // Identify suspects whose full testimony is still locked behind an uninspected Story floor clue
-  const lockedByClue = new Map<string, { r: number; c: number; title: string }>();
-  if (inspectedEvidence && caseDef.evidenceNotes) {
-    for (const note of caseDef.evidenceNotes) {
-      if (!inspectedEvidence[`${note.r},${note.c}`]) {
-        lockedByClue.set(note.followUp.suspectId, {
-          r: note.r,
-          c: note.c,
-          title: note.title,
-        });
+  // For M06 killerLies cases: if clues are still uninspected, guide to inspect them first!
+  if (caseDef.killerLies && lockedByClue.size > 0) {
+    const [lockedSuspectId, pendingClue] = Array.from(lockedByClue.entries())[0];
+    const lockedSuspect = caseDef.suspects.find((s) => s.id === lockedSuspectId);
+    return {
+      kind: 'inspect_clue',
+      suspectId: lockedSuspectId,
+      cell: { r: pendingClue.r, c: pendingClue.c },
+      title: `Осмотри улику на полу: ${formatCoord(pendingClue)}`,
+      explanation: `Нажми на предмет в клетке ${formatCoord(pendingClue)} — в деле с лжецом без осмотра показания «${lockedSuspect?.name ?? 'свидетеля'}» нельзя поймать противоречие. Лупа не потрачена.`,
+    };
+  }
+
+  // For M06 killerLies cases (all clues open): guide toward innocent witnesses with 1 valid cell,
+  // or reveal the caught liar if only liar/victim remain!
+  if (caseDef.killerLies) {
+    for (const s of unplaced) {
+      if (s.isVictim || s.id === solved.killerId) continue;
+      const validNow = getCandidateCells(knownCaseDef, s).filter((pos) => {
+        if (usedRows.has(pos.r) || usedCols.has(pos.c)) return false;
+        if (blocked.has(`${pos.r},${pos.c}`)) return false;
+        return s.constraints.every((con) => fitsRelativeToPlaced(knownCaseDef, pos, con, placedMap));
+      });
+      if (validNow.length === 1) {
+        const target = validNow[0];
+        return {
+          kind: 'deduce_next',
+          suspectId: s.id,
+          cell: target,
+          title: `Правдивый свидетель: ${s.name}`,
+          explanation: `${explainConstraints(knownCaseDef, s, target)} Его показание не противоречит остальным.`,
+        };
       }
     }
+    const targetSuspect =
+      unplaced.find((s) => s.id === solved.killerId) ?? unplaced[0];
+    const expectedCell = solution[targetSuspect.id];
+    const isLiar = targetSuspect.id === solved.killerId;
+    return {
+      kind: 'cross_deduce',
+      suspectId: targetSuspect.id,
+      cell: expectedCell,
+      title: isLiar
+        ? `Пойман на лжи: ${targetSuspect.name}`
+        : `Сопоставь показания: ${targetSuspect.name}`,
+      explanation: isLiar
+        ? `Показание «${targetSuspect.name}» противоречит честным свидетелям — значит он(а) и есть лжец-убийца! С учётом свободных рядов и столбцов его место — ${formatCoord(expectedCell)}.`
+        : `Если сравнить честные показания и исключить противоречие лжеца, для «${targetSuspect.name}» остаётся клетка ${formatCoord(expectedCell)}.`,
+    };
   }
 
   const candidatesById = new Map<string, CellPos[]>();
   let bestFallback: { suspect: CaseSuspect; count: number } | null = null;
 
   for (const s of unplaced) {
-    const validNow = getCandidateCells(caseDef, s).filter((pos) => {
+    const validNow = getCandidateCells(knownCaseDef, s).filter((pos) => {
       if (usedRows.has(pos.r) || usedCols.has(pos.c)) return false;
       if (blocked.has(`${pos.r},${pos.c}`)) return false;
-      return s.constraints.every((con) => fitsRelativeToPlaced(caseDef, pos, con, placedMap));
+      return s.constraints.every((con) => fitsRelativeToPlaced(knownCaseDef, pos, con, placedMap));
     });
     candidatesById.set(s.id, validNow);
 
-    // 4a. Direct 1-step naked single
-    if (validNow.length === 1) {
-      const pendingClue = lockedByClue.get(s.id);
-      if (pendingClue) {
-        return {
-          kind: 'inspect_clue',
-          suspectId: s.id,
-          cell: { r: pendingClue.r, c: pendingClue.c },
-          title: `Осмотри улику на полу: ${formatCoord(pendingClue)}`,
-          explanation: `Нажми на предмет на полу в клетке ${formatCoord(pendingClue)} — эта находка откроет точное показание «${s.name}». Лупа не потрачена.`,
-        };
-      }
+    // 4a. Direct 1-step naked single from ALREADY-UNLOCKED testimonies only
+    if (!lockedByClue.has(s.id) && validNow.length === 1) {
       const target = validNow[0];
       return {
         kind: 'deduce_next',
         suspectId: s.id,
         cell: target,
         title: `Логический шаг: ${s.name}`,
-        explanation: explainConstraints(caseDef, s, target),
+        explanation: explainConstraints(knownCaseDef, s, target),
       };
     }
 
@@ -232,7 +312,7 @@ export function computeSmartHint(
     }
   }
 
-  // If player has uninspected Story floor clues and no immediate 1-step move without them, point to the clue!
+  // If player has uninspected Story floor clues and no immediate unlocked 1-step move, guide to inspect a clue!
   if (lockedByClue.size > 0) {
     const [lockedSuspectId, pendingClue] = Array.from(lockedByClue.entries())[0];
     const lockedSuspect = caseDef.suspects.find((s) => s.id === lockedSuspectId);

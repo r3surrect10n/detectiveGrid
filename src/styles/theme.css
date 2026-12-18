@@ -2812,6 +2812,9 @@ body {
   .case-play-shell .room-legend-bar {
     gap: 8px;
     padding: 2px 4px;
+    flex-wrap: wrap;
+    max-width: 100%;
+    justify-content: center;
   }
 
   .case-play-shell .room-pill {
@@ -3291,6 +3294,11 @@ body {
     width: 100%;
   }
 
+  .hub-tabs.four-ch {
+    grid-template-columns: repeat(4, 1fr);
+    grid-column: 1 / -1;
+  }
+
   .daily-shell .daily-hub {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -3416,6 +3424,72 @@ details.verdict-clues-reminder { display: block; max-height: none; }
 .case-play-shell.env-train .room-legend-pill {
   background: rgba(13, 25, 39, 0.88);
   border-color: rgba(154, 184, 212, 0.32);
+}
+
+.case-play-shell.env-opera {
+  background:
+    radial-gradient(ellipse at 50% 14%, rgba(132, 30, 48, 0.36), transparent 64%),
+    linear-gradient(180deg, #1a0b10 0%, #241016 52%, #13080b 100%);
+}
+
+.case-play-shell.env-opera .deco-header {
+  background: linear-gradient(180deg, rgba(44, 15, 24, 0.92), rgba(24, 9, 14, 0.96));
+  border-color: rgba(226, 195, 130, 0.45);
+}
+
+.case-play-shell.env-villa {
+  background:
+    radial-gradient(ellipse at 50% 16%, rgba(44, 96, 122, 0.32), transparent 64%),
+    linear-gradient(180deg, #091620 0%, #102431 54%, #08131b 100%);
+}
+
+.case-play-shell.env-villa .deco-header {
+  background: linear-gradient(180deg, rgba(16, 36, 49, 0.92), rgba(10, 22, 31, 0.96));
+  border-color: rgba(214, 201, 176, 0.42);
+}
+
+.dock-whisper-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobile-found-clues {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (min-width: 960px) {
+  .mobile-found-clues {
+    display: none;
+  }
+}
+
+.mobile-clue-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--brass);
+  background: rgba(24, 42, 44, 0.92);
+  color: var(--brass-bright);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-clue-pill:active {
+  transform: scale(0.96);
+}
+
+.liar-rule-pill {
+  background: rgba(132, 37, 54, 0.9) !important;
+  border-color: #f0606d !important;
+  color: #fff2d6 !important;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sightline-overlay line {

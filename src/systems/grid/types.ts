@@ -61,6 +61,8 @@ export interface CaseDef {
   title: string;
   subtitle: string;
   intro: string;
+  /** M06 rule (Chapters 3–4): strictly ONE living suspect (the killer) lies completely about their placement */
+  killerLies?: boolean;
   floorplan: FloorplanSpec;
   suspects: CaseSuspect[];
   evidenceNotes?: FloorEvidenceNote[];

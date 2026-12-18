@@ -108,7 +108,7 @@ export const SEASON1_CH2_BOARD: EvidenceBoardSpec = {
       id: 'ev_exp_watch',
       caseId: 's02_c03_sleeper',
       title: 'Часы на 02:00',
-      caption: 'Остановились в спальном вагоне № 4. Внутри — маршрутный лист посыльного.',
+      caption: 'Остановились в спальном вагоне № 4. Внутри — вырезка газетной гранки о деле Вэнс.',
       icon: 'stopped_watch',
       x: 26,
       y: 60,
@@ -155,6 +155,160 @@ export const SEASON1_CH2_BOARD: EvidenceBoardSpec = {
   ],
 };
 
+export const SEASON1_CH3_BOARD: EvidenceBoardSpec = {
+  seasonId: 's01-mirage',
+  chapterTitle: 'Оперный театр',
+  nodes: [
+    {
+      id: 'ev_op_mask',
+      caseId: 's03_c01_box7',
+      title: 'Золотая маска',
+      caption: 'Из фойе ложи № 7. На изнанке расписка Лоренцо о срыве контракта в пользу консорциума.',
+      icon: 'opera_mask',
+      x: 26,
+      y: 40,
+      tiltDeg: -2.4,
+      unlockLabel: 'Дело #09',
+    },
+    {
+      id: 'ev_op_score',
+      caseId: 's03_c02_backstage',
+      title: 'Порванная партитура',
+      caption: 'На полях пометка красной лентой: «Лорд Кромвель оплатил три года молчания».',
+      icon: 'torn_score',
+      x: 74,
+      y: 40,
+      tiltDeg: 2.3,
+      unlockLabel: 'Дело #10',
+    },
+    {
+      id: 'ev_op_contract',
+      caseId: 's03_c03_orchestra',
+      title: 'Счёт Дюбуа',
+      caption: 'Переводы из банка «Миража» шли прямо на счёт островной виллы Кромвеля.',
+      icon: 'stage_contract',
+      x: 26,
+      y: 60,
+      tiltDeg: 1.9,
+      unlockLabel: 'Дело #11',
+    },
+    {
+      id: 'ev_op_invite',
+      caseId: 's03_c04_curtain',
+      title: 'Приглашение на остров',
+      caption: 'Из кармана Леона: «00:30, причал виллы Кромвеля. Финал партитуры — М. В.»',
+      icon: 'villa_invite',
+      x: 74,
+      y: 60,
+      tiltDeg: -2.1,
+      unlockLabel: 'Дело #12',
+    },
+  ],
+  links: [
+    {
+      id: 'link_op_patron',
+      from: 'ev_op_mask',
+      to: 'ev_op_score',
+      insightTitle: 'Покровитель театра',
+      insightBody:
+        'И Лоренцо, и Освальд работали на одного человека — лорда Кромвеля, главу консорциума «Миража».',
+    },
+    {
+      id: 'link_op_money',
+      from: 'ev_op_score',
+      to: 'ev_op_contract',
+      insightTitle: 'Касса консорциума',
+      insightBody:
+        'Деньги от украденного патента Марты Вэнс осели на счетах островной виллы Кромвеля.',
+    },
+    {
+      id: 'link_op_villa',
+      from: 'ev_op_contract',
+      to: 'ev_op_invite',
+      insightTitle: 'Финальный сбор',
+      insightBody:
+        'Марта Вэнс собрала всех уцелевших участников консорциума на острове. Катер отходит в 00:30!',
+    },
+  ],
+};
+
+export const SEASON1_CH4_BOARD: EvidenceBoardSpec = {
+  seasonId: 's01-mirage',
+  chapterTitle: 'Островная вилла',
+  nodes: [
+    {
+      id: 'ev_vl_compass',
+      caseId: 's04_c01_pier',
+      title: 'Судовая ведомость',
+      caption: 'Из разбитого компаса: Арнольд топил суда ради страхового фонда консорциума.',
+      icon: 'broken_compass',
+      x: 26,
+      y: 40,
+      tiltDeg: -2.2,
+      unlockLabel: 'Дело #13',
+    },
+    {
+      id: 'ev_vl_claim',
+      caseId: 's04_c02_cellar',
+      title: 'Подложный отказ',
+      caption: 'Страховщик Гордон сфабриковал дело о поджоге мастерской Марты Вэнс в 1924 году.',
+      icon: 'vineyard_claim',
+      x: 74,
+      y: 40,
+      tiltDeg: 2.1,
+      unlockLabel: 'Дело #14',
+    },
+    {
+      id: 'ev_vl_book',
+      caseId: 's04_c03_terrace',
+      title: 'Судебная тетрадь',
+      caption: 'Судья Харгрейв утвердил кражу чертежей и упрятал неугодных свидетелей за решётку.',
+      icon: 'judge_book',
+      x: 26,
+      y: 60,
+      tiltDeg: 1.7,
+      unlockLabel: 'Дело #15',
+    },
+    {
+      id: 'ev_vl_ring',
+      caseId: 's04_c04_finale',
+      title: 'Перстень и чертёж',
+      caption: 'Расписка лорда Эшби и подпись Марты Вэнс: «Я лишь вернула всем правду».',
+      icon: 'consortium_ring',
+      x: 74,
+      y: 60,
+      tiltDeg: -2.3,
+      unlockLabel: 'Дело #16',
+    },
+  ],
+  links: [
+    {
+      id: 'link_vl_conspiracy',
+      from: 'ev_vl_compass',
+      to: 'ev_vl_claim',
+      insightTitle: 'Цепь поджогов и страховок',
+      insightBody:
+        'Арнольд и Гордон действовали в связке: подложные страховые отказы финансировали захват «Миража».',
+    },
+    {
+      id: 'link_vl_coverup',
+      from: 'ev_vl_claim',
+      to: 'ev_vl_book',
+      insightTitle: 'Судебное прикрытие',
+      insightBody:
+        'Харгрейв закрыл жалобу Марты Вэнс в 1924 году, лишив её имени, мастерской и авторских прав.',
+    },
+    {
+      id: 'link_vl_mastermind',
+      from: 'ev_vl_book',
+      to: 'ev_vl_ring',
+      insightTitle: 'Последняя партитура',
+      insightBody:
+        'Тайным финансистом с первой ночи в «Мираже» был лорд Эшби! Весь консорциум раскрыт — пора взглянуть на эпилог.',
+    },
+  ],
+};
+
 export function mirageComplete(save: SaveData): boolean {
   return (
     SEASON1_CH1_BOARD.nodes.every(
@@ -168,5 +322,21 @@ export function expressComplete(save: SaveData): boolean {
     SEASON1_CH2_BOARD.nodes.every(
       (node) => save.solvedCases[node.caseId] && save.unlockedEvidenceIds.includes(node.id),
     ) && SEASON1_CH2_BOARD.links.every((link) => save.foundBoardLinks.includes(link.id))
+  );
+}
+
+export function operaComplete(save: SaveData): boolean {
+  return (
+    SEASON1_CH3_BOARD.nodes.every(
+      (node) => save.solvedCases[node.caseId] && save.unlockedEvidenceIds.includes(node.id),
+    ) && SEASON1_CH3_BOARD.links.every((link) => save.foundBoardLinks.includes(link.id))
+  );
+}
+
+export function villaComplete(save: SaveData): boolean {
+  return (
+    SEASON1_CH4_BOARD.nodes.every(
+      (node) => save.solvedCases[node.caseId] && save.unlockedEvidenceIds.includes(node.id),
+    ) && SEASON1_CH4_BOARD.links.every((link) => save.foundBoardLinks.includes(link.id))
   );
 }

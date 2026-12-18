@@ -1,18 +1,83 @@
 import { useState } from 'react';
-import { expressComplete, mirageComplete } from '../content/campaigns/s01-mirage/evidence_board';
+import {
+  expressComplete,
+  mirageComplete,
+  operaComplete,
+  villaComplete,
+} from '../content/campaigns/s01-mirage/evidence_board';
 import { M01_CASES } from '../content/campaigns/s01-mirage/m01_cases';
 import { EXPRESS_CASES } from '../content/campaigns/s01-mirage/s02_express_cases';
+import { OPERA_CASES } from '../content/campaigns/s01-mirage/s03_opera_cases';
+import { VILLA_CASES } from '../content/campaigns/s01-mirage/s04_villa_cases';
 import { playSound } from '../core/audio';
 import type { SaveData } from '../core/save';
 
+export type Season1Chapter = 1 | 2 | 3 | 4;
+export type Season1CutsceneId = 'CS01' | 'CS02' | 'CS03' | 'CS04' | 'CS05';
+
 interface CampaignScreenProps {
   save: SaveData;
-  initialChapter?: 1 | 2;
+  initialChapter?: Season1Chapter;
   onBack: () => void;
-  onPlayIntro: (cutsceneId: 'CS01' | 'CS02') => void;
+  onPlayIntro: (cutsceneId: Season1CutsceneId) => void;
   onSelectCase: (caseIdx: number) => void;
-  onOpenBoard: (chapter: 1 | 2) => void;
+  onOpenBoard: (chapter: Season1Chapter) => void;
 }
+
+const CHAPTER_META: Record<
+  Season1Chapter,
+  {
+    shortTab: string;
+    brandSub: string;
+    kickerActive: string;
+    title: string;
+    cutsceneId: Season1CutsceneId;
+    baseIdx: number;
+    doneText: string;
+    boardPrompt: string;
+  }
+> = {
+  1: {
+    shortTab: 'Гл. 1 · Мираж',
+    brandSub: 'Гранд-Отель «Мираж» · 1928',
+    kickerActive: 'ЗАВЯЗКА',
+    title: 'Убийства в отеле «Мираж»',
+    cutsceneId: 'CS01',
+    baseIdx: 0,
+    doneText: 'В архиве Блэквелла хранится билет на Ночной экспресс — Глава 2 открыта.',
+    boardPrompt: 'Кто свёл этих людей в отеле? Найди три связи между четырьмя уликами на доске.',
+  },
+  2: {
+    shortTab: 'Гл. 2 · Экспресс',
+    brandSub: 'Ночной экспресс · 23:00',
+    kickerActive: 'ОБЗОР ЧЕРЕЗ ДВЕРИ',
+    title: 'Ночной экспресс',
+    cutsceneId: 'CS02',
+    baseIdx: M01_CASES.length,
+    doneText: 'Все нити поезда сходятся в ложе № 7 Оперного театра — Глава 3 открыта.',
+    boardPrompt: 'Собери три связи между уликами «Ночного экспресса» на Доске улик.',
+  },
+  3: {
+    shortTab: 'Гл. 3 · Опера',
+    brandSub: 'Оперный театр · 20:00',
+    kickerActive: 'УБИЙЦА ЛЖЁТ ВО ВСЁМ',
+    title: 'Оперный театр',
+    cutsceneId: 'CS03',
+    baseIdx: M01_CASES.length + EXPRESS_CASES.length,
+    doneText: 'Приглашение из кармана Леона ведёт на Островную виллу Кромвеля — Глава 4 открыта.',
+    boardPrompt: 'Соедини три связи из оперных улик, чтобы узнать, где скрывается «Дирижёр».',
+  },
+  4: {
+    shortTab: 'Гл. 4 · Вилла',
+    brandSub: 'Островная вилла · 00:30',
+    kickerActive: 'ФИНАЛ СЕЗОНА 1 · 7×7 – 8×8',
+    title: 'Островная вилла',
+    cutsceneId: 'CS04',
+    baseIdx: M01_CASES.length + EXPRESS_CASES.length + OPERA_CASES.length,
+    doneText: 'Консорциум «Миража» полностью раскрыт! Открой Доску улик или пересмотри Эпилог Сезона 1.',
+    boardPrompt: 'Собери три финальные связи на Доске улик и открой Эпилог Сезона 1.',
+  },
+};
 
 export function CampaignScreen({
   save,
@@ -22,19 +87,40 @@ export function CampaignScreen({
   onSelectCase,
   onOpenBoard,
 }: CampaignScreenProps) {
-  const ch1AllSolved = M01_CASES.every((c) => Boolean(save.solvedCases[c.id]));
-  const ch2AllSolved = EXPRESS_CASES.every((c) => Boolean(save.solvedCases[c.id]));
-  const ch1Complete = mirageComplete(save);
-  const ch2Complete = expressComplete(save);
+  const chSolved: Record<Season1Chapter, boolean> = {
+    1: M01_CASES.every((c) => Boolean(save.solvedCases[c.id])),
+    2: EXPRESS_CASES.every((c) => Boolean(save.solvedCases[c.id])),
+    3: OPERA_CASES.every((c) => Boolean(save.solvedCases[c.id])),
+    4: VILLA_CASES.every((c) => Boolean(save.solvedCases[c.id])),
+  };
+  const chComplete: Record<Season1Chapter, boolean> = {
+    1: mirageComplete(save),
+    2: expressComplete(save),
+    3: operaComplete(save),
+    4: villaComplete(save),
+  };
 
-  const [chapter, setChapter] = useState<1 | 2>(
-    initialChapter ?? (ch1Complete ? 2 : 1),
-  );
+  const defaultChapter: Season1Chapter = !chComplete[1]
+    ? 1
+    : !chComplete[2]
+      ? 2
+      : !chComplete[3]
+        ? 3
+        : 4;
 
-  const cases = chapter === 1 ? M01_CASES : EXPRESS_CASES;
-  const baseIdx = chapter === 1 ? 0 : M01_CASES.length;
-  const allSolved = chapter === 1 ? ch1AllSolved : ch2AllSolved;
-  const complete = chapter === 1 ? ch1Complete : ch2Complete;
+  const [chapter, setChapter] = useState<Season1Chapter>(initialChapter ?? defaultChapter);
+
+  const casesByChapter: Record<Season1Chapter, typeof M01_CASES> = {
+    1: M01_CASES,
+    2: EXPRESS_CASES,
+    3: OPERA_CASES,
+    4: VILLA_CASES,
+  };
+
+  const meta = CHAPTER_META[chapter];
+  const cases = casesByChapter[chapter];
+  const allSolved = chSolved[chapter];
+  const complete = chComplete[chapter];
 
   return (
     <main className="lookdev-shell campaign-shell">
@@ -53,9 +139,7 @@ export function CampaignScreen({
         </button>
         <div className="header-center">
           <h1 className="brand-title">СЕЗОН 1</h1>
-          <p className="brand-sub">
-            {chapter === 1 ? 'Гранд-Отель «Мираж» · 1928' : 'Ночной экспресс · 23:00'}
-          </p>
+          <p className="brand-sub">{meta.brandSub}</p>
         </div>
         <button
           type="button"
@@ -70,56 +154,57 @@ export function CampaignScreen({
       </header>
 
       <section className="campaign-list">
-        <div className="hub-tabs" role="tablist" aria-label="Выбор главы">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={chapter === 1}
-            className={`hub-tab-btn ${chapter === 1 ? 'active' : ''}`}
-            onClick={() => {
-              playSound('select');
-              setChapter(1);
-            }}
-          >
-            Глава 1 · Мираж {ch1Complete ? '✓' : ''}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={chapter === 2}
-            className={`hub-tab-btn ${chapter === 2 ? 'active' : ''}`}
-            onClick={() => {
-              playSound('select');
-              setChapter(2);
-            }}
-          >
-            Глава 2 · Экспресс {ch2Complete ? '✓' : 'NEW'}
-          </button>
+        <div className="hub-tabs four-ch" role="tablist" aria-label="Выбор главы">
+          {([1, 2, 3, 4] as Season1Chapter[]).map((ch) => (
+            <button
+              key={ch}
+              type="button"
+              role="tab"
+              aria-selected={chapter === ch}
+              className={`hub-tab-btn ${chapter === ch ? 'active' : ''}`}
+              onClick={() => {
+                playSound('select');
+                setChapter(ch);
+              }}
+            >
+              {CHAPTER_META[ch].shortTab} {chComplete[ch] ? '✓' : ''}
+            </button>
+          ))}
         </div>
 
         <div className="chapter-header-card">
           <span className="chapter-kicker">
-            {chapter === 1
-              ? `ГЛАВА 1 · ${complete ? 'ЗАВЕРШЕНА' : 'ЗАВЯЗКА'}`
-              : `ГЛАВА 2 · ${complete ? 'ЗАВЕРШЕНА' : 'НОВОЕ ПРАВИЛО · ОБЗОР ЧЕРЕЗ ДВЕРИ'}`}
+            ГЛАВА {chapter} · {complete ? 'ЗАВЕРШЕНА' : meta.kickerActive}
           </span>
-          <h2 className="chapter-title">
-            {chapter === 1 ? 'Убийства в отеле «Мираж»' : 'Ночной экспресс'}
-          </h2>
-          <button
-            type="button"
-            className="mini-tab"
-            onClick={() => {
-              playSound('select');
-              onPlayIntro(chapter === 1 ? 'CS01' : 'CS02');
-            }}
-          >
-            ▶ Вступление
-          </button>
+          <h2 className="chapter-title">{meta.title}</h2>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button
+              type="button"
+              className="mini-tab"
+              onClick={() => {
+                playSound('select');
+                onPlayIntro(meta.cutsceneId);
+              }}
+            >
+              ▶ Вступление
+            </button>
+            {chapter === 4 && chComplete[4] && (
+              <button
+                type="button"
+                className="mini-tab"
+                onClick={() => {
+                  playSound('verdict');
+                  onPlayIntro('CS05');
+                }}
+              >
+                ★ Эпилог Сезона 1
+              </button>
+            )}
+          </div>
         </div>
 
         {cases.map((c, localIdx) => {
-          const globalIdx = baseIdx + localIdx;
+          const globalIdx = meta.baseIdx + localIdx;
           const solved = save.solvedCases[c.id];
           const isInProgress = save.activeCaseProgress?.caseId === c.id;
           return (
@@ -137,6 +222,7 @@ export function CampaignScreen({
                   <span className="case-grid-pill">
                     {c.floorplan.size}×{c.floorplan.size}
                   </span>
+                  {c.killerLies && <span className="case-progress-pill">🎭 Лжец</span>}
                   {isInProgress && <span className="case-progress-pill">В процессе</span>}
                 </div>
                 <div className="case-row-title">{c.title}</div>
@@ -163,19 +249,9 @@ export function CampaignScreen({
         {allSolved && (
           <div className="slice-complete-banner">
             <div className="ev-breakthrough-tag">
-              {complete
-                ? `ГЛАВА ${chapter} · ДЕЛО ЗАКРЫТО`
-                : 'ЧЕТЫРЕ ДЕЛА РАСКРЫТЫ'}
+              {complete ? `ГЛАВА ${chapter} · ДЕЛО ЗАКРЫТО` : 'ЧЕТЫРЕ ДЕЛА РАСКРЫТЫ'}
             </div>
-            <p>
-              {chapter === 1
-                ? complete
-                  ? 'В архиве Блэквелла хранится последнее письмо из «Миража» — билет на Ночной экспресс.'
-                  : 'Кто свёл этих людей в отеле? Найди три связи между четырьмя уликами на доске.'
-                : complete
-                  ? 'Все нити поезда сходятся в ложе № 7 Оперного театра.'
-                  : 'Собери три связи между уликами «Ночного экспресса» на Доске улик.'}
-            </p>
+            <p>{complete ? meta.doneText : meta.boardPrompt}</p>
             <button
               type="button"
               className="briefing-start-btn"
@@ -188,14 +264,6 @@ export function CampaignScreen({
             </button>
           </div>
         )}
-
-        <div className="upcoming-chapters">
-          <div className="upcoming-card">
-            <span className="upcoming-lock">🔒 Глава 3 · Скоро</span>
-            <b>Оперный театр</b>
-            <small>Поворот сезона: «Убийца лжёт» (7×7–8×8)</small>
-          </div>
-        </div>
       </section>
     </main>
   );

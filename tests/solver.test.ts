@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { M01_CASES } from '../src/content/campaigns/s01-mirage/m01_cases';
+import { OPERA_CASES } from '../src/content/campaigns/s01-mirage/s03_opera_cases';
+import { VILLA_CASES } from '../src/content/campaigns/s01-mirage/s04_villa_cases';
 import { solveCase } from '../src/systems/grid/caseVerify';
 import { computeSmartHint } from '../src/systems/solver/smartHint';
 import { calculateStars, evaluateAccusation, splitSymmetricalRows } from '../src/systems/verdict/verdict';
@@ -189,6 +191,37 @@ describe('M02 Smart Hint solver', () => {
     expect(pointingHint.suspectId).toBe('b');
     expect(pointingHint.cell).toEqual({ r: 1, c: 3 });
     expect(pointingHint.title).toContain('Связка в 2 шага');
+  });
+
+  it('never leaks locked testimony before the floor clue is inspected', () => {
+    const case1 = M01_CASES[0];
+    // Place Clara on a walkable open-floor cell (2,2) BEFORE inspecting her champagne glass at (1,0)
+    const hint = computeSmartHint(case1, { '2,2': 'clara' }, {});
+    expect(hint.kind).toBe('inspect_clue');
+    expect(hint.cell).toEqual({ r: 1, c: 0 });
+  });
+
+  it('guides M06 killerLies cases cleanly (Opera #09 and Villa 8x8 Finale #16)', () => {
+    const opera1 = OPERA_CASES[0];
+    // Before inspecting floor clues -> asks to inspect
+    const h0 = computeSmartHint(opera1, {}, {});
+    expect(h0.kind).toBe('inspect_clue');
+
+    // After inspecting all clues -> gives an actionable honest witness or liar deduction
+    const allOperaClues: Record<string, true> = {};
+    for (const n of opera1.evidenceNotes ?? []) allOperaClues[`${n.r},${n.c}`] = true;
+    const h1 = computeSmartHint(opera1, {}, allOperaClues);
+    expect(['deduce_next', 'cross_deduce']).toContain(h1.kind);
+    expect(h1.cell).toBeTruthy();
+
+    // 8x8 Finale: when fully solved -> ready_for_verdict
+    const finale = VILLA_CASES[3];
+    const sol = solveCase(finale, 1).solutions[0];
+    const tokens: Record<string, string> = {};
+    for (const [id, pos] of Object.entries(sol)) tokens[`${pos.r},${pos.c}`] = id;
+    const allFinaleClues: Record<string, true> = {};
+    for (const n of finale.evidenceNotes ?? []) allFinaleClues[`${n.r},${n.c}`] = true;
+    expect(computeSmartHint(finale, tokens, allFinaleClues).kind).toBe('ready_for_verdict');
   });
 });
 

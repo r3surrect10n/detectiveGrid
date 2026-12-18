@@ -83,6 +83,80 @@ function EvidenceCardIcon({ icon }: { icon: EvidenceNode['icon'] }) {
       </svg>
     );
   }
+  if (icon === 'opera_mask') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <path d="M6,20 Q15,12 24,18 Q33,12 42,20 Q40,34 30,36 Q26,31 24,27 Q22,31 18,36 Q8,34 6,20 Z" fill="#EFE4CE" stroke="#E2C382" strokeWidth="2" />
+        <ellipse cx="16" cy="24" rx="4.5" ry="2.6" fill="#1B2022" />
+        <ellipse cx="32" cy="24" rx="4.5" ry="2.6" fill="#1B2022" />
+      </svg>
+    );
+  }
+  if (icon === 'torn_score') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <path d="M8,8 H40 V36 L30,40 L20,35 L8,40 Z" fill="#EFE4CE" stroke="#5E4332" strokeWidth="2" />
+        <line x1="13" y1="16" x2="35" y2="16" stroke="#5E4332" strokeWidth="1.4" />
+        <line x1="13" y1="22" x2="35" y2="22" stroke="#5E4332" strokeWidth="1.4" />
+        <line x1="13" y1="28" x2="35" y2="28" stroke="#5E4332" strokeWidth="1.4" />
+        <circle cx="22" cy="25" r="3" fill="#C8323F" />
+        <line x1="25" y1="25" x2="25" y2="13" stroke="#C8323F" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (icon === 'stage_contract') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect x="10" y="7" width="28" height="34" fill="#EFE4CE" stroke="#C9A462" strokeWidth="2" />
+        <line x1="15" y1="15" x2="33" y2="15" stroke="#1B2022" strokeWidth="2" />
+        <line x1="15" y1="22" x2="33" y2="22" stroke="#5E4332" strokeWidth="1.6" />
+        <path d="M15,31 Q22,27 29,32" fill="none" stroke="#C8323F" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (icon === 'villa_invite') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect x="6" y="12" width="36" height="24" rx="2" fill="#17324A" stroke="#E2C382" strokeWidth="2" />
+        <polyline points="6,13 24,26 42,13" fill="none" stroke="#E2C382" strokeWidth="1.8" />
+        <circle cx="24" cy="26" r="4.5" fill="#C8323F" />
+      </svg>
+    );
+  }
+  if (icon === 'broken_compass') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <circle cx="24" cy="25" r="15" fill="#C9A462" stroke="#1B2022" strokeWidth="2" />
+        <circle cx="24" cy="25" r="11" fill="#EFE4CE" />
+        <polygon points="24,15 27,25 24,35 21,25" fill="#C8323F" />
+      </svg>
+    );
+  }
+  if (icon === 'vineyard_claim') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect x="9" y="8" width="30" height="32" fill="#EFE4CE" stroke="#5E4332" strokeWidth="2" />
+        <path d="M14,18 L34,30 M34,18 L14,30" stroke="#C8323F" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+  if (icon === 'judge_book') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect x="10" y="7" width="28" height="34" rx="2" fill="#214663" stroke="#E2C382" strokeWidth="2" />
+        <line x1="16" y1="7" x2="16" y2="41" stroke="#E2C382" strokeWidth="1.6" />
+        <rect x="20" y="15" width="12" height="8" fill="#EFE4CE" />
+      </svg>
+    );
+  }
+  if (icon === 'consortium_ring') {
+    return (
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <circle cx="24" cy="27" r="12" fill="none" stroke="#E2C382" strokeWidth="4" />
+        <polygon points="24,9 32,16 24,23 16,16" fill="#C8323F" stroke="#EFE4CE" strokeWidth="1.5" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
       <path d="M6,14 H42 V21 A3,3 0 0 0 42,27 V34 H6 V27 A3,3 0 0 0 6,21 Z" fill="#C9A462" stroke="#5E4332" strokeWidth="2" />

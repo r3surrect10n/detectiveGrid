@@ -32,8 +32,12 @@ import { renderNarrativeClue } from './clueText';
 import { SettingsModal } from './SettingsCreditsModal';
 
 function formatRoomPillName(raw: string): string {
-  const lower = raw.toLowerCase();
-  return lower.charAt(0).toUpperCase() + lower.slice(1);
+  // Preserve mixed-case proper nouns like "Кабинет Кромвеля"; only normalize ALL CAPS strings like "ГОСТИНАЯ"
+  if (raw === raw.toUpperCase()) {
+    const lower = raw.toLowerCase();
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  }
+  return raw;
 }
 
 function formatElapsedClock(totalSec: number): string {
@@ -75,7 +79,15 @@ function defaultEvidenceLabel(kind: string): string {
     case 'dagger':
       return 'Нож';
     case 'badge':
-      return 'Визитка';
+      return 'Жетон';
+    case 'mask':
+      return 'Маска';
+    case 'sheet_music':
+      return 'Партитура';
+    case 'compass':
+      return 'Компас';
+    case 'signet_ring':
+      return 'Перстень';
     default:
       return 'Улика';
   }
@@ -161,15 +173,17 @@ export function CasePlayScreen({
   const evidenceHighlightTimerRef = useRef<number | null>(null);
   const sightlineTimerRef = useRef<number | null>(null);
   const isTrainCase = caseDef.floorplan.environment === 'train';
+  const envClass = caseDef.floorplan.environment ? `env-${caseDef.floorplan.environment}` : '';
 
   const shouldHighlightClues = useMemo(() => {
     if (settings.clueHighlightMode === 'always') return true;
     if (settings.clueHighlightMode === 'off') return false;
-    // Auto: highlight on intro/easy cases (#01, #02, #05 M05 intro, 5x5); plain prose on harder cases
+    // Auto: highlight on intro/easy cases (#01, #02, #05 M05 intro, #09 M06 intro, 5x5); plain prose on harder cases
     if (
       caseDef.id === 's01_c01_lobby' ||
       caseDef.id === 's01_c02_dinner' ||
-      caseDef.id === 's02_c01_carriage'
+      caseDef.id === 's02_c01_carriage' ||
+      caseDef.id === 's03_c01_box7'
     ) {
       return true;
     }
@@ -630,7 +644,7 @@ export function CasePlayScreen({
       : null;
 
   return (
-    <main className={`lookdev-shell case-play-shell ${isTrainCase ? 'env-train' : ''}`}>
+    <main className={`lookdev-shell case-play-shell ${envClass}`}>
       <div className="deco-corners" aria-hidden="true" />
 
       <header className="deco-header">
@@ -687,6 +701,20 @@ export function CasePlayScreen({
                 </button>
               );
             })}
+            {caseDef.killerLies && (
+              <button
+                type="button"
+                className="room-legend-pill liar-rule-pill"
+                title="В этом деле убийца лжёт в показании о своём месте — все невиновные говорят правду"
+                onClick={() => {
+                  setDossierTab('story');
+                  setShowBriefing(true);
+                  playSound('select');
+                }}
+              >
+                🎭 Убийца лжёт
+              </button>
+            )}
           </div>
 
           <div className="board-with-evidence-row">
@@ -963,13 +991,38 @@ export function CasePlayScreen({
             </div>
 
             {!cardOpen && (
-              <p className="dock-whisper">
-                {totalEvidenceNotes > 0 && inspectedEvidenceCount < totalEvidenceNotes
-                  ? `Осмотрено улик: ${inspectedEvidenceCount}/${totalEvidenceNotes} · ищи предметы на полу · На плане ${placedCount}/${totalSuspects}`
-                  : activeSlot === 'x'
-                    ? `Режим ✕ · проведи пальцем по пустым клеткам (${placedCount}/${totalSuspects})`
-                    : `Выбери жетон персонажа для допроса (${placedCount}/${totalSuspects})`}
-              </p>
+              <div className="dock-whisper-wrap">
+                <p className="dock-whisper">
+                  {totalEvidenceNotes > 0 && inspectedEvidenceCount < totalEvidenceNotes
+                    ? `Осмотрено улик: ${inspectedEvidenceCount}/${totalEvidenceNotes} · ищи предметы на полу · На плане ${placedCount}/${totalSuspects}`
+                    : activeSlot === 'x'
+                      ? `Режим ✕ · проведи пальцем по пустым клеткам (${placedCount}/${totalSuspects})`
+                      : `Выбери жетон персонажа для допроса (${placedCount}/${totalSuspects})`}
+                </p>
+                {totalEvidenceNotes > 0 && inspectedEvidenceCount > 0 && (
+                  <div className="mobile-found-clues" aria-label="Осмотренные улики">
+                    {(caseDef.evidenceNotes ?? [])
+                      .filter((n) => inspectedEvidence[`${n.r},${n.c}`])
+                      .map((n) => {
+                        const evKey = `${n.r},${n.c}`;
+                        return (
+                          <button
+                            key={evKey}
+                            type="button"
+                            className="mobile-clue-pill"
+                            onClick={() => {
+                              playSound('clue_ping');
+                              pulseEvidenceCell(evKey);
+                              setOpenEvidenceNote(n);
+                            }}
+                          >
+                            🔍 {n.title}
+                          </button>
+                        );
+                      })}
+                  </div>
+                )}
+              </div>
             )}
           </section>
 

@@ -16,7 +16,11 @@ export type EvidenceKind =
   | 'glove'
   | 'notebook'
   | 'dagger'
-  | 'badge';
+  | 'badge'
+  | 'mask'
+  | 'sheet_music'
+  | 'compass'
+  | 'signet_ring';
 
 interface EvidenceSvgProps {
   kind: EvidenceKind;
@@ -45,6 +49,10 @@ const DIORAMA_CLUE_SPRITES: Partial<Record<EvidenceKind, string>> = {
   notebook: './assets/sprites/clue_notebook.webp',
   dagger: './assets/sprites/clue_dagger.webp',
   badge: './assets/sprites/clue_badge.webp',
+  mask: './assets/sprites/clue_mask.webp',
+  sheet_music: './assets/sprites/clue_sheet_music.webp',
+  compass: './assets/sprites/clue_compass.webp',
+  signet_ring: './assets/sprites/clue_signet_ring.webp',
 };
 
 export function EvidenceSvg({

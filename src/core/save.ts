@@ -74,6 +74,14 @@ const CASE_TO_EVIDENCE: Record<string, string> = {
   s02_c02_dining: 'ev_exp_vial',
   s02_c03_sleeper: 'ev_exp_watch',
   s02_c04_engine: 'ev_exp_poster',
+  s03_c01_box7: 'ev_op_mask',
+  s03_c02_backstage: 'ev_op_score',
+  s03_c03_orchestra: 'ev_op_contract',
+  s03_c04_curtain: 'ev_op_invite',
+  s04_c01_pier: 'ev_vl_compass',
+  s04_c02_cellar: 'ev_vl_claim',
+  s04_c03_terrace: 'ev_vl_book',
+  s04_c04_finale: 'ev_vl_ring',
 };
 
 export function createDefaultSave(): SaveData {
@@ -308,6 +316,8 @@ export function getTotalStars(save: SaveData): number {
 }
 
 export function getDetectiveRank(totalStars: number): string {
+  if (totalStars >= 36) return 'Легенда дедукции';
+  if (totalStars >= 24) return 'Главный инспектор';
   if (totalStars >= 12) return 'Маэстро дедукции';
   if (totalStars >= 6) return 'Старший инспектор';
   if (totalStars >= 3) return 'Частный сыщик';

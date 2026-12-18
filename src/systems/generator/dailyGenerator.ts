@@ -93,6 +93,14 @@ function evidenceLabelGenitive(kind: EvidenceKind): string {
       return '**ножа для писем**';
     case 'badge':
       return '**визитной карточки**';
+    case 'mask':
+      return '**венецианской маски**';
+    case 'sheet_music':
+      return '**нотной партитуры**';
+    case 'compass':
+      return '**морского компаса**';
+    case 'signet_ring':
+      return '**золотого перстня**';
   }
 }
 

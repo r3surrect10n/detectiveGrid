@@ -46,7 +46,7 @@ export interface SuspectView {
 
 export interface FloorplanSpec {
   size: number;
-  environment?: 'hotel' | 'train';
+  environment?: 'hotel' | 'train' | 'opera' | 'villa';
   trainAxis?: 'horizontal' | 'vertical';
   rooms: Record<string, FloorRoom>;
   roomGrid: string[][];
@@ -106,12 +106,17 @@ export function FloorplanView({
   onBoardPointerUp,
 }: FloorplanViewProps) {
   const { size, rooms, roomGrid, furniture, doors, windows, evidence } = spec;
-  const isTrain = spec.environment === 'train';
+  const env = spec.environment ?? 'hotel';
+  const isTrain = env === 'train';
+  const isOpera = env === 'opera';
+  const isVilla = env === 'villa';
+  const hasThemedExterior = isTrain || isOpera || isVilla;
+  const wallPrefix = isTrain ? 'train_wall' : 'wall';
   const trainAxis = spec.trainAxis ?? 'horizontal';
-  const padLeft = isTrain ? 62 : 36;
-  const padTop = isTrain ? 62 : 36;
-  const padRight = isTrain ? 42 : 16;
-  const padBottom = isTrain ? 42 : 16;
+  const padLeft = isTrain ? 62 : hasThemedExterior ? 48 : 36;
+  const padTop = isTrain ? 62 : isOpera ? 58 : isVilla ? 48 : 36;
+  const padRight = isTrain ? 42 : hasThemedExterior ? 32 : 16;
+  const padBottom = isTrain ? 42 : isVilla ? 46 : hasThemedExterior ? 28 : 16;
   const cell = 100;
   const boardPx = size * cell;
   const viewW = padLeft + boardPx + padRight;
@@ -202,23 +207,23 @@ export function FloorplanView({
       const vx = padLeft + vc * cell;
       const vy = padTop + vr * cell;
       if (mask === 15) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_x.webp', rot: 0 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_x.webp`, rot: 0 });
       } else if (mask === 14) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 0 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_t.webp`, rot: 0 });
       } else if (mask === 13) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 90 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_t.webp`, rot: 90 });
       } else if (mask === 11) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 180 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_t.webp`, rot: 180 });
       } else if (mask === 7) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_t.webp', rot: 270 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_t.webp`, rot: 270 });
       } else if (mask === 6) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 0 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_l.webp`, rot: 0 });
       } else if (mask === 12) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 90 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_l.webp`, rot: 90 });
       } else if (mask === 9) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 180 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_l.webp`, rot: 180 });
       } else if (mask === 3) {
-        wallJoints.push({ vx, vy, src: './assets/sprites/wall_joint_l.webp', rot: 270 });
+        wallJoints.push({ vx, vy, src: `./assets/sprites/${wallPrefix}_joint_l.webp`, rot: 270 });
       }
     }
   }
@@ -481,6 +486,116 @@ export function FloorplanView({
         </g>
       )}
 
+      {/* Grand Opera Theater exterior shell (Chapter 3): gilded proscenium, crimson curtains, warm footlights */}
+      {isOpera && (
+        <g className="opera-exterior-shell" style={{ pointerEvents: 'none' }}>
+          <rect
+            x={padLeft - 18}
+            y={padTop - 22}
+            width={boardPx + 36}
+            height={boardPx + 36}
+            rx={10}
+            fill="#280D14"
+            stroke="#E2C382"
+            strokeWidth={3}
+            filter="url(#softShadow)"
+          />
+          {/* Crimson velvet proscenium drapery along top stage edge */}
+          <path
+            d={`M ${padLeft - 14} ${padTop - 18} Q ${padLeft + boardPx * 0.25} ${padTop - 4} ${padLeft + boardPx * 0.5} ${padTop - 16} Q ${padLeft + boardPx * 0.75} ${padTop - 4} ${padLeft + boardPx + 14} ${padTop - 18} L ${padLeft + boardPx + 14} ${padTop - 6} L ${padLeft - 14} ${padTop - 6} Z`}
+            fill="#7A1A28"
+            opacity={0.92}
+          />
+          {/* Glowing brass stage footlights along top edge */}
+          {Array.from({ length: size }, (_, i) => {
+            const lx = padLeft + i * cell + cell / 2;
+            return (
+              <g key={`fl-${i}`}>
+                <ellipse cx={lx} cy={padTop - 12} rx={18} ry={8} fill="#FFD678" opacity={0.28} />
+                <circle cx={lx} cy={padTop - 12} r={4} fill="#FFF2BA" stroke="#C9A462" strokeWidth={1.5} />
+              </g>
+            );
+          })}
+          {/* Gilded corner theater columns */}
+          {[
+            [padLeft - 12, padTop - 12],
+            [padLeft + boardPx + 12, padTop - 12],
+            [padLeft - 12, padTop + boardPx + 12],
+            [padLeft + boardPx + 12, padTop + boardPx + 12],
+          ].map(([cx, cy], i) => (
+            <circle key={`op-col-${i}`} cx={cx} cy={cy} r={7} fill="#C9A462" stroke="#3B1A1F" strokeWidth={2} />
+          ))}
+        </g>
+      )}
+
+      {/* Moonlit Island Villa exterior shell (Chapter 4): dark Aegean sea ripples, limestone terrace balustrade & pier */}
+      {isVilla && (
+        <g className="villa-exterior-shell" style={{ pointerEvents: 'none' }}>
+          {/* Moonlit dark sea surround */}
+          <rect
+            x={padLeft - 34}
+            y={padTop - 32}
+            width={boardPx + 64}
+            height={boardPx + 72}
+            rx={14}
+            fill="#0A1B2A"
+            opacity={0.9}
+          />
+          {/* Subtle silver sea ripples */}
+          {Array.from({ length: 6 }, (_, i) => (
+            <g key={`wave-${i}`} stroke="#6FA3C7" strokeWidth={1.6} opacity={0.28} fill="none">
+              <path d={`M ${padLeft - 24} ${padTop + 36 + i * (boardPx / 6)} q 7 -4 14 0`} />
+              <path d={`M ${padLeft + boardPx + 10} ${padTop + 56 + i * (boardPx / 6)} q 7 -4 14 0`} />
+            </g>
+          ))}
+          {/* Wooden yacht pier jutting south from the villa terrace */}
+          <rect
+            x={padLeft + boardPx / 2 - 44}
+            y={padTop + boardPx + 8}
+            width={88}
+            height={30}
+            rx={3}
+            fill="#5C402D"
+            stroke="#C9A462"
+            strokeWidth={1.6}
+          />
+          {[0, 1, 2, 3].map((p) => (
+            <line
+              key={`pl-${p}`}
+              x1={padLeft + boardPx / 2 - 40}
+              y1={padTop + boardPx + 14 + p * 7}
+              x2={padLeft + boardPx / 2 + 40}
+              y2={padTop + boardPx + 14 + p * 7}
+              stroke="#3B271B"
+              strokeWidth={1.5}
+            />
+          ))}
+          {/* Pale limestone island terrace foundation & balustrade */}
+          <rect
+            x={padLeft - 14}
+            y={padTop - 14}
+            width={boardPx + 28}
+            height={boardPx + 28}
+            rx={8}
+            fill="#273238"
+            stroke="#D6C9B0"
+            strokeWidth={3}
+            filter="url(#softShadow)"
+          />
+          <rect
+            x={padLeft - 9}
+            y={padTop - 9}
+            width={boardPx + 18}
+            height={boardPx + 18}
+            rx={5}
+            fill="none"
+            stroke="#988B72"
+            strokeWidth={1.2}
+            strokeDasharray="10 8"
+          />
+        </g>
+      )}
+
       {/* Column & row coordinates */}
       {Array.from({ length: size }, (_, c) => (
         <text
@@ -520,7 +635,7 @@ export function FloorplanView({
       ))}
 
       {/* Outer recessed shadow backing behind painted carved walnut walls */}
-      {!isTrain && (
+      {!hasThemedExterior && (
         <rect
           x={padLeft - 6}
           y={padTop - 6}
@@ -712,7 +827,7 @@ export function FloorplanView({
           return (
             <image
               key={`wall-${i}`}
-              href="./assets/sprites/wall_straight.webp"
+              href={`./assets/sprites/${wallPrefix}_straight.webp`}
               x={cx - cell / 2}
               y={cy - WALL_T / 2}
               width={cell}
@@ -744,7 +859,7 @@ export function FloorplanView({
           return (
             <image
               key={`win-${idx}`}
-              href="./assets/sprites/wall_window.webp"
+              href={`./assets/sprites/${wallPrefix}_window.webp`}
               x={cx - cell / 2}
               y={cy - WALL_WIN_H / 2}
               width={cell}
@@ -777,7 +892,7 @@ export function FloorplanView({
                 </g>
               )}
               <image
-                href="./assets/sprites/wall_door.webp"
+                href={`./assets/sprites/${wallPrefix}_door.webp`}
                 x={-cell / 2}
                 y={-WALL_DOOR_H / 2}
                 width={cell}

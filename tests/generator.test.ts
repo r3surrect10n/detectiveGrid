@@ -41,7 +41,7 @@ describe('M07 Daily & 4-Tier Ordinary procedural generator', () => {
     const maleOnlyVerbs = /\b(находился|стоял|сидел|был|оказался|задержался|держался|заходил|пересёкся|устроился|присел|смотрел)\b/;
 
     for (const tier of ['easy', 'medium', 'hard', 'expert'] as EverydayDifficulty[]) {
-      for (let idx = 0; idx < 3; idx++) {
+      for (let idx = 0; idx < 6; idx++) {
         const res = generateOrdinaryCase(tier, 10000 + idx * 733 + expectedSizes[tier]);
         expect(res.caseDef.floorplan.size).toBe(expectedSizes[tier]);
         const solved = solveCase(res.caseDef, 2);
@@ -50,6 +50,7 @@ describe('M07 Daily & 4-Tier Ordinary procedural generator', () => {
 
         const sol = solved.solutions[0];
         for (const s of res.caseDef.suspects) {
+          expect(s.portrait).toMatch(/^\.\/assets\/portraits\/[a-z0-9_]+\.webp$/);
           expect(s.clue).not.toContain('при этом');
           if (femaleIds.has(s.id)) {
             expect(s.clue, `Female actor ${s.id} must not use masculine verb: ${s.clue}`).not.toMatch(

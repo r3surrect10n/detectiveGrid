@@ -265,7 +265,11 @@ function checkGlobalRoomRules(caseDef: CaseDef, placed: PlacementMap): string | 
   return killer;
 }
 
-export function getCandidateCells(caseDef: CaseDef, suspect: CaseSuspect): CellPos[] {
+export function getCandidateCells(
+  caseDef: CaseDef,
+  suspect: CaseSuspect,
+  invertForLiar = false,
+): CellPos[] {
   const blocked = getBlockedCells(caseDef);
   const { size } = caseDef.floorplan;
   const cells: CellPos[] = [];
@@ -273,54 +277,125 @@ export function getCandidateCells(caseDef: CaseDef, suspect: CaseSuspect): CellP
     for (let c = 0; c < size; c++) {
       if (blocked.has(`${r},${c}`)) continue;
       const pos = { r, c };
-      const ok = suspect.constraints.every((con) => satisfiesUnaryConstraint(caseDef, pos, con));
+      const ok = invertForLiar
+        ? suspect.constraints.every((con) => {
+            // Only unary constraints are negated here; relational constraints are negated during placement check
+            const isUnary =
+              con.type === 'in_room' ||
+              con.type === 'not_in_room' ||
+              con.type === 'on_furniture' ||
+              con.type === 'empty_floor' ||
+              con.type === 'adjacent_to_furniture' ||
+              con.type === 'adjacent_to_window' ||
+              con.type === 'not_adjacent_to_window' ||
+              con.type === 'on_or_adjacent_evidence' ||
+              con.type === 'sees_evidence' ||
+              con.type === 'not_sees_evidence' ||
+              con.type === 'sees_furniture' ||
+              con.type === 'in_row' ||
+              con.type === 'in_col';
+            return isUnary ? !satisfiesUnaryConstraint(caseDef, pos, con) : true;
+          })
+        : suspect.constraints.every((con) => satisfiesUnaryConstraint(caseDef, pos, con));
       if (ok) cells.push(pos);
     }
   }
   return cells;
 }
 
-export function solveCase(caseDef: CaseDef, maxSolutions = 2): SolveResult {
+type RelationalConstraint = Extract<
+  ClueConstraint,
+  {
+    type:
+      | 'north_of'
+      | 'south_of'
+      | 'west_of'
+      | 'east_of'
+      | 'adjacent_to_person'
+      | 'same_room_as'
+      | 'not_same_room_as';
+  }
+>;
+
+function isRelationalType(con: ClueConstraint): con is RelationalConstraint {
+  return (
+    con.type === 'north_of' ||
+    con.type === 'south_of' ||
+    con.type === 'west_of' ||
+    con.type === 'east_of' ||
+    con.type === 'adjacent_to_person' ||
+    con.type === 'same_room_as' ||
+    con.type === 'not_same_room_as'
+  );
+}
+
+function satisfiesRelationalForSuspect(
+  caseDef: CaseDef,
+  pos: CellPos,
+  suspect: CaseSuspect,
+  placed: PlacementMap,
+  isLiar: boolean,
+): boolean {
+  return suspect.constraints.every((con) => {
+    if (!isRelationalType(con)) return true;
+    const t = placed[con.targetId];
+    if (!t) return true;
+    const holds = satisfiesRelationalConstraint(caseDef, pos, con, placed);
+    return isLiar ? !holds : holds;
+  });
+}
+
+function solveWithOptionalLiar(
+  caseDef: CaseDef,
+  liarId: string | null,
+  maxSolutions: number,
+  solutions: PlacementMap[],
+  onFirstKiller: (killer: string | null) => void,
+): void {
   const { size } = caseDef.floorplan;
   const suspectsWithCandidates = caseDef.suspects
-    .map((s) => ({ suspect: s, candidates: getCandidateCells(caseDef, s) }))
+    .map((s) => ({
+      suspect: s,
+      isLiar: liarId !== null && s.id === liarId,
+      candidates: getCandidateCells(caseDef, s, liarId !== null && s.id === liarId),
+    }))
     .sort((a, b) => a.candidates.length - b.candidates.length);
 
   const usedRows = new Array<boolean>(size).fill(false);
   const usedCols = new Array<boolean>(size).fill(false);
   const placed: PlacementMap = {};
-  const solutions: PlacementMap[] = [];
-  let killerId: string | null = null;
 
   function backtrack(idx: number): void {
     if (solutions.length >= maxSolutions) return;
     if (idx === suspectsWithCandidates.length) {
       const killer = checkGlobalRoomRules(caseDef, placed);
       if (killer !== null) {
+        if (liarId !== null && killer !== liarId) return;
         solutions.push({ ...placed });
         if (solutions.length === 1) {
-          killerId = killer === 'no-victim' ? null : killer;
+          onFirstKiller(killer === 'no-victim' ? null : killer);
         }
       }
       return;
     }
 
-    const { suspect, candidates } = suspectsWithCandidates[idx];
+    const { suspect, isLiar, candidates } = suspectsWithCandidates[idx];
     for (const pos of candidates) {
       if (usedRows[pos.r] || usedCols[pos.c]) continue;
 
-      // Check relational constraints in BOTH directions (suspect -> already placed, and already placed -> suspect)
-      let ok = suspect.constraints.every((con) =>
-        satisfiesRelationalConstraint(caseDef, pos, con, placed),
-      );
+      let ok = satisfiesRelationalForSuspect(caseDef, pos, suspect, placed, isLiar);
       if (ok) {
         placed[suspect.id] = pos;
         for (let prev = 0; prev < idx; prev++) {
-          const prevSuspect = suspectsWithCandidates[prev].suspect;
-          const prevPos = placed[prevSuspect.id];
+          const prevEntry = suspectsWithCandidates[prev];
+          const prevPos = placed[prevEntry.suspect.id];
           if (
-            !prevSuspect.constraints.every((con) =>
-              satisfiesRelationalConstraint(caseDef, prevPos, con, placed),
+            !satisfiesRelationalForSuspect(
+              caseDef,
+              prevPos,
+              prevEntry.suspect,
+              placed,
+              prevEntry.isLiar,
             )
           ) {
             ok = false;
@@ -343,6 +418,32 @@ export function solveCase(caseDef: CaseDef, maxSolutions = 2): SolveResult {
   }
 
   backtrack(0);
+}
+
+export function solveCase(caseDef: CaseDef, maxSolutions = 2): SolveResult {
+  const solutions: PlacementMap[] = [];
+  let killerId: string | null = null;
+  const setFirstKiller = (k: string | null) => {
+    if (killerId === null) killerId = k;
+  };
+
+  if (caseDef.killerLies) {
+    // M06: Exactly one living suspect (the killer) violates ALL of their placement constraints,
+    // while every innocent suspect satisfies all of theirs.
+    for (const candidate of caseDef.suspects) {
+      if (candidate.isVictim) continue;
+      // Liar must have at least one active placement constraint to lie about (unless unlocked yet)
+      if (candidate.constraints.length === 0) {
+        solveWithOptionalLiar(caseDef, candidate.id, maxSolutions, solutions, setFirstKiller);
+      } else {
+        solveWithOptionalLiar(caseDef, candidate.id, maxSolutions, solutions, setFirstKiller);
+      }
+      if (solutions.length >= maxSolutions) break;
+    }
+  } else {
+    solveWithOptionalLiar(caseDef, null, maxSolutions, solutions, setFirstKiller);
+  }
+
   return {
     solutionCount: solutions.length,
     solutions,
